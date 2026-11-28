@@ -10,6 +10,8 @@ Conflicts=headtracker-portal.socket
 
 [Socket]
 ListenStream=10.42.0.1:80
+# where every name points on the hotspot (headtracker-captive.conf)
+ListenStream=198.18.0.1:80
 FreeBind=yes
 
 [Install]

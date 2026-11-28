@@ -7,7 +7,8 @@
 #     RETRY seconds (without saved ones: the list of networks is renewed)
 # The hotspot is open (no password) and named HeadTracker-XXXX (end of the
 # Wi-Fi address). It has the address 10.42.0.1; headtracker-captive.conf makes
-# every name point there, so phones open the setup page by themselves.
+# every name point to the Pi (198.18.0.1, see there), so phones open the setup
+# page by themselves.
 # Before the hotspot opens, the nearby networks are written to $RUN/networks
 # for the setup page (the Wi-Fi cannot search while it is a hotspot).
 #
@@ -16,6 +17,8 @@
 IFACE="${WIFI_IFACE:-wlan0}"
 HOTSPOT=headtracker-hotspot
 ADDRESS=10.42.0.1
+# The address every name points to on the hotspot (headtracker-captive.conf)
+PORTAL_ADDRESS=198.18.0.1
 RUN=/run/headtracker-wifi
 WAIT_SAVED="${WAIT_SAVED:-90}"
 RETRY="${RETRY:-300}"
@@ -24,6 +27,10 @@ log() { echo "$*"; }
 
 mkdir -p "$RUN"
 chmod 755 "$RUN"
+
+# The Pi answers on PORTAL_ADDRESS too (on lo, so it is there before the hotspot
+# opens); phones reach it through their gateway, the hotspot
+ip address replace "$PORTAL_ADDRESS/32" dev lo || log "Could not add $PORTAL_ADDRESS"
 
 # Waits until NetworkManager knows the Wi-Fi device
 for _ in $(seq 60); do
