@@ -372,7 +372,7 @@ Short help for using the tracker, in parts that open with a click (the chips at 
 
 The **?** next to a heading on the other pages opens the matching part, for example `/help#tuning` from Adjust.
 
-The version is set in `project()` in `CMakeLists.txt` (now 0.1.0); release tags must match it.
+The version is set in `project()` in `CMakeLists.txt` (now 0.1.1); release tags must match it.
 
 ## Checking the joystick on the PC
 
