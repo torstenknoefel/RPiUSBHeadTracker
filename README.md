@@ -39,11 +39,11 @@ The image is Raspberry Pi OS Lite (trixie, 64-bit) with the head tracker and its
 2. Write it with [Raspberry Pi Imager](https://www.raspberrypi.com/software/): **Choose OS → Use custom** and pick the file. Imager may offer to customise it: you can enter your Wi-Fi there (then the tracker joins it right away) and change the Wi-Fi country (the image uses United Kingdom). User and SSH are only needed for development.
 3. Put the card into the Pi, connect the camera, and plug the Pi's USB‑C port into the PC. The first start takes a minute or two (the card is set up and restarts once).
 4. Without Wi-Fi from Imager, the Pi opens its own Wi-Fi **HeadTracker-XXXX**: join it with your phone and pick your network on the page that opens (see [Wi-Fi setup](#8-wi-fi-setup-without-a-terminal-optional)).
-5. Open **http://headtracker.local** on the PC (or `http://<address of the Pi>`). The PC also shows a new game controller "RaspberryPi Head Tracker".
+5. Open **http://headtrack.local** on the PC (or `http://<address of the Pi>`). The PC also shows a new game controller "RaspberryPi Head Tracker".
 
 | The image has | |
 |---|---|
-| Name on the network | `headtracker` (page at `http://headtracker.local`, port 80; the program itself listens on 18080, which works too) |
+| Name on the network | `headtrack` (page at `http://headtrack.local`, port 80; the program itself listens on 18080, which works too) |
 | Packages | `rpi-headtracker` and `rpi-headtracker-wifi` (see below) |
 | Wi-Fi country | United Kingdom (GB), changeable in Imager |
 | Login | none: user `pi` is locked and SSH is off, unless Imager's customisation sets up a user and SSH |

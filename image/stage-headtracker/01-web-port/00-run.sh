@@ -1,5 +1,5 @@
 #!/bin/bash -e
-# The web page on port 80 everywhere, so it is at http://headtracker.local
+# The web page on port 80 everywhere, so it is at http://headtrack.local
 # (the program itself listens on 18080). The Wi-Fi package's portal socket only
 # listens on the hotspot's address; here it listens on all addresses, and its
 # relay passes everything on to the program's port.
