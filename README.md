@@ -35,10 +35,11 @@ The Pi is plugged into the PC with a USB cable. It registers as a USB game contr
 
 The image is Raspberry Pi OS Lite (trixie, 64-bit) with the head tracker and its Wi-Fi setup already installed. No terminal needed:
 
-1. Download `…-headtracker-<version>.img.xz` from the [releases](https://github.com/torstenknoefel/RPiUSBHeadTracker/releases).
-2. Write it with [Raspberry Pi Imager](https://www.raspberrypi.com/software/): **Choose OS → Use custom** and pick the file. Imager may offer to customise it: you can enter your Wi-Fi there (then the tracker joins it right away) and change the Wi-Fi country (the image uses United Kingdom). User and SSH are only needed for development.
+1. Download `rpi-headtracker-imager.json` from the [releases](https://github.com/torstenknoefel/RPiUSBHeadTracker/releases). It tells [Raspberry Pi Imager](https://www.raspberrypi.com/software/) (version 2) where the image `…-headtracker-<version>.img.xz` is and that it can be customised; Imager downloads the image itself.
+2. In Imager: **App Options → Content Repository → Use custom file** and pick `rpi-headtracker-imager.json` (Imager forgets this when it is closed). Then choose **Raspberry Pi 4**, **RPi USB Head Tracker** from the list and your SD card. Imager now offers to customise the card: enter your Wi-Fi there (then the tracker joins it right away) and the Wi-Fi country (the image uses United Kingdom). Leave the hostname empty or `headtrack`. User and SSH are only needed for development.
+   - The image file alone also works (download it and pick it with **Choose OS → Use custom**), but then Imager 2 offers no customisation: the tracker starts with its own Wi-Fi (step 4).
 3. Put the card into the Pi, connect the camera, and plug the Pi's USB‑C port into the PC. The first start takes a minute or two (the card is set up and restarts once).
-4. Without Wi-Fi from Imager, the Pi opens its own Wi-Fi **HeadTracker-XXXX**: join it with your phone and pick your network on the page that opens (see [Wi-Fi setup](#8-wi-fi-setup-without-a-terminal-optional)).
+4. Without Wi-Fi from Imager, the Pi opens its own Wi-Fi **HeadTracker-XXXX**: join it with your phone and pick your network on the page that opens (see [Wi-Fi setup](#8-wi-fi-setup-without-a-terminal-optional)). If the page does not open by itself, open `http://10.42.0.1/setup`.
 5. Open **http://headtrack.local** on the PC (or `http://<address of the Pi>`). The PC also shows a new game controller "RaspberryPi Head Tracker".
 
 | The image has | |
@@ -46,9 +47,9 @@ The image is Raspberry Pi OS Lite (trixie, 64-bit) with the head tracker and its
 | Name on the network | `headtrack` (page at `http://headtrack.local`, port 80; the program itself listens on 18080, which works too) |
 | Packages | `rpi-headtracker` and `rpi-headtracker-wifi` (see below) |
 | Wi-Fi country | United Kingdom (GB), changeable in Imager |
-| Login | none: user `pi` is locked and SSH is off, unless Imager's customisation sets up a user and SSH |
+| Login | none: user `pi` is locked and SSH is off, unless Imager's customisation sets up a user and SSH (for development: user `ht`, SSH with a public key) |
 
-The image is built by `image/build.sh` with [pi-gen](https://github.com/RPi-Distro/pi-gen) (the tool Raspberry Pi builds its own images with, pinned to the release 2026-10-06): stages 0–2 are Raspberry Pi OS Lite, `image/stage-headtracker` installs the packages and puts port 80 on all addresses. GitHub Actions builds it for every version tag (attached to the release) and when the Package workflow is started by hand (kept as an artifact for 7 days).
+The image is built by `image/build.sh` with [pi-gen](https://github.com/RPi-Distro/pi-gen) (the tool Raspberry Pi builds its own images with, pinned to the release 2026-10-06): stages 0–2 are Raspberry Pi OS Lite, `image/stage-headtracker` installs the packages and puts port 80 on all addresses. GitHub Actions builds it for every version tag (attached to the release) and when the Package workflow is started by hand (kept as an artifact for 7 days). `image/imager-json.sh` writes `rpi-headtracker-imager.json` next to it, pointing to the image on the release (`"init_format": "cloudinit-rpi"`, because Imager 2 offers its customisation only for images listed like this). To test an image from a run started by hand, write the file yourself with a local path: `image/imager-json.sh <image>.img.xz file:///C:/path/to/<image>.img.xz > test.json`.
 
 ## Install the package
 

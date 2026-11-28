@@ -155,12 +155,27 @@ jobs:
           cat SHA256SUMS
           ls -lh
 
+      # Raspberry Pi Imager 2.x offers its customisation (Wi-Fi, user, SSH) only
+      # for images from such a file, see image/imager-json.sh. The URL is the
+      # image on the release v<version>, so for a run started by hand it only
+      # works once that release exists (for a local test run the script with a
+      # file:/// URL instead).
+      - name: Raspberry Pi Imager file
+        run: |
+          img=$(ls deploy/*.img.xz)
+          version=$(basename "$img" | sed -n 's/.*-headtracker-\([0-9.]*\)\.img\.xz$/\1/p')
+          bash image/imager-json.sh "$img" \
+            "https://github.com/${GITHUB_REPOSITORY}/releases/download/v$version/$(basename "$img")" \
+            > deploy/rpi-headtracker-imager.json
+          cat deploy/rpi-headtracker-imager.json
+
       - uses: actions/upload-artifact@v7
         with:
           name: headtracker-image
           path: |
             deploy/*.img.xz
             deploy/SHA256SUMS
+            deploy/rpi-headtracker-imager.json
           retention-days: 7
           compression-level: 0  # already xz
 
@@ -188,7 +203,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          ls -l *.deb *.img.xz SHA256SUMS
+          ls -l *.deb *.img.xz SHA256SUMS rpi-headtracker-imager.json
           gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || \
-            gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes "SD card image (write it with Raspberry Pi Imager: Choose OS -> Use custom) and Debian packages for 64-bit Raspberry Pi OS: +deb12 for bookworm, +deb13 for trixie. rpi-headtracker is the head tracker; rpi-headtracker-wifi adds the Wi-Fi setup without a terminal (own hotspot when on no network)."
-          gh release upload "$GITHUB_REF_NAME" *.deb *.img.xz SHA256SUMS --clobber
+            gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes "SD card image (write it with Raspberry Pi Imager 2: App Options -> Content Repository -> Use custom file -> rpi-headtracker-imager.json, then pick the head tracker from the list; see the README) and Debian packages for 64-bit Raspberry Pi OS: +deb12 for bookworm, +deb13 for trixie. rpi-headtracker is the head tracker; rpi-headtracker-wifi adds the Wi-Fi setup without a terminal (own hotspot when on no network)."
+          gh release upload "$GITHUB_REF_NAME" *.deb *.img.xz SHA256SUMS rpi-headtracker-imager.json --clobber
