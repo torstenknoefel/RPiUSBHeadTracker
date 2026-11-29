@@ -39,7 +39,7 @@ The image is Raspberry Pi OS Lite (trixie, 64-bit) with the head tracker and its
 2. In Imager: **App Options → Content Repository → Use custom file** and pick `rpi-headtracker-imager.json` (Imager forgets this when it is closed). Then choose **Raspberry Pi 4**, **RPi USB Head Tracker** from the list and your SD card. Imager now offers to customise the card: enter your Wi-Fi there (then the tracker joins it right away) and the Wi-Fi country (the image uses United Kingdom). Leave the hostname empty or `headtrack`. User and SSH are only needed for development.
    - The image file alone also works (download it and pick it with **Choose OS → Use custom**), but then Imager 2 offers no customisation: the tracker starts with its own Wi-Fi (step 4).
 3. Put the card into the Pi, connect the camera, and plug the Pi's USB‑C port into the PC. The first start takes a minute or two (the card is set up and restarts once).
-4. Without Wi-Fi from Imager, the Pi opens its own Wi-Fi **HeadTracker-XXXX**: join it with your phone and pick your network on the page that opens (see [Wi-Fi setup](#8-wi-fi-setup-without-a-terminal-optional)). If the page does not open by itself, open `http://10.42.0.1/setup`.
+4. Without Wi-Fi from Imager, the Pi opens its own Wi-Fi **HeadTracker-XXXX**: join it with your phone and pick your network on the page that opens (see [Wi-Fi setup](#8-wi-fi-setup-without-a-terminal-optional)). If the page does not open by itself, open `http://10.42.0.1/portal`.
 5. Open **http://headtrack.local** on the PC (or `http://<address of the Pi>`). The PC also shows a new game controller "RaspberryPi Head Tracker".
 
 | The image has | |
@@ -230,7 +230,7 @@ The first argument is the config file (default `/etc/USBHT.json`), the second th
 sudo bash install_wifi.sh ~/USBHT.json
 ```
 
-When the Pi is on no Wi-Fi network – the first time, or when the known network is gone for 90 seconds – it opens its own open Wi-Fi **HeadTracker-XXXX** (the end of its Wi-Fi address). A phone or PC that joins it gets the setup page by itself (like hotel Wi-Fi: "Sign in to network"), or opens `http://10.42.0.1/setup`. Phones send the requests of a normal browser tab over mobile data when the Wi-Fi has no internet, so then mobile data has to be off; the "Sign in to network" window always uses the hotspot. There the user picks the home network and types its password. The setup page is also on the Config page (**Change Wi-Fi**), with **Forget** for the current network.
+When the Pi is on no Wi-Fi network – the first time, or when the known network is gone for 90 seconds – it opens its own open Wi-Fi **HeadTracker-XXXX** (the end of its Wi-Fi address). A phone or PC that joins it gets the setup page by itself (like hotel Wi-Fi: "Sign in to network"), or opens `http://10.42.0.1/portal`. Phones send the requests of a normal browser tab over mobile data when the Wi-Fi has no internet, so then mobile data has to be off; the "Sign in to network" window always uses the hotspot. There the user picks the home network and types its password. That page (`/portal`) has only the Wi-Fi settings, with no menu and no links to the other pages, and no page links to it. The same settings, with the menu and **Forget** for the current network, are on the Config page (**Change Wi-Fi**, `/setup`).
 
 > **Careful:** on a Pi you reach over its Wi-Fi, a lost network makes it open the hotspot instead – it is then reachable only there (or over Ethernet).
 
@@ -425,7 +425,7 @@ GitHub Actions (`.github/workflows/ci.yml`) builds the program and runs these te
 | Web interface does not open | Check the port in the config file and that the program is running. The log shows `Crow/master server is running at …`. |
 | No camera picture | Check the camera cable and that `rpicam-hello --list-cameras` (or `libcamera-hello --list-cameras` on older systems) finds the camera. |
 | The service does not start | `journalctl -u headtracker -u headtracker-gadget -b` shows why. After 5 crashes in 2 minutes systemd stops trying; `sudo systemctl reset-failed headtracker` and `sudo systemctl start headtracker` try again. |
-| Pi not reachable any more after `install_wifi.sh` | It is on no network and has opened its own Wi-Fi **HeadTracker-…**: join it and open `http://10.42.0.1/setup`. `journalctl -u headtracker-wifi -b` shows what it did. |
+| Pi not reachable any more after `install_wifi.sh` | It is on no network and has opened its own Wi-Fi **HeadTracker-…**: join it and open `http://10.42.0.1/portal`. `journalctl -u headtracker-wifi -b` shows what it did. |
 | Setup page says "Insufficient privileges" | The polkit rule is missing or names another user: run `install_wifi.sh` again with sudo from the program's user. |
 
 ## Project layout
