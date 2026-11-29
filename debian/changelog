@@ -1,3 +1,14 @@
+rpi-headtracker (0.1.2) unstable; urgency=medium
+
+  * Hotspot: Samsung phones offer the setup page by themselves (DNS answer
+    198.18.0.1 instead of a private address).
+  * Hotspot: own Wi-Fi page http://10.42.0.1/portal with only the Wi-Fi
+    settings, no menu.
+  * Wi-Fi page: clear message when a network is not found, warning when the
+    name differs only in upper and lower case, network list fallback.
+
+ -- Torsten Knoefel <35496159+torstenknoefel@users.noreply.github.com>  Sun, 29 Nov 2026 12:00:00 +0000
+
 rpi-headtracker (0.1.1) unstable; urgency=medium
 
   * SD card image (Raspberry Pi OS Lite trixie with both packages), name on
