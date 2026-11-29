@@ -86,17 +86,26 @@ namespace wifi
         || out.find("802-11-wireless-security.psk") != std::string::npos
         || out.find("supplicant") != std::string::npos)
       return "The password was not accepted.";
+    // "could not be found": NetworkManager's reason ssid-not-found, e.g. a typed
+    // name in the wrong case ("Parknet" for "ParkNet")
     if (out.find("No network with SSID") != std::string::npos
-        || out.find("not found") != std::string::npos)
-      return "The network was not found. Is the Pi close enough to the router?";
+        || out.find("not found") != std::string::npos
+        || out.find("could not be found") != std::string::npos)
+      return "The network was not found. Check the name (upper and lower case count) "
+             "and that the Pi is close enough to the router.";
     if (out.find("Timeout") != std::string::npos || out.find("timed out") != std::string::npos)
       return "The network did not answer in time.";
-    // Last line of nmcli's message, without "Error: "
+    // Last line of nmcli's message, without "Error: ". nmcli ends failed
+    // activations with "Hint: use 'journalctl -xe ...'", which says nothing to
+    // the user, so that line is skipped.
     std::string last;
     std::istringstream lines(out);
-    for (std::string l; std::getline(lines, l);)
-      if (!l.empty())
+    for (std::string l; std::getline(lines, l);) {
+      if (!l.empty() && l.back() == '\r')
+        l.pop_back();
+      if (!l.empty() && l.rfind("Hint: ", 0) != 0)
         last = l;
+    }
     if (last.rfind("Error: ", 0) == 0)
       last.erase(0, 7);
     return last.empty() ? "The network could not be joined." : last;
@@ -180,17 +189,29 @@ WifiStatus WifiSetup::status() const
 std::vector<WifiNetwork> WifiSetup::networks()
 {
   std::string out;
-  if (status().mode == "hotspot") {
+  std::vector<WifiNetwork> list;
+  const bool hotspot = status().mode == "hotspot";
+  if (hotspot) {
+    // The Wi-Fi cannot search while it is a hotspot: the list headtracker-wifi.sh
+    // wrote just before it opened the hotspot
     std::ifstream file(scan_file_);
     std::ostringstream text;
     text << file.rdbuf();
-    out = text.str();
+    list = wifi::parse_networks(text.str());
   }
-  else if (run_command({ "nmcli", "-t", "-f", "SSID,SIGNAL,SECURITY", "device", "wifi", "list",
-                         "ifname", device_ }, out, 20) != 0) {
-    out.clear();
+  // Not a hotspot, or no list from before the hotspot (it was opened by something
+  // else): what NetworkManager knows. On the hotspot without a new search, which
+  // it would refuse there.
+  if (list.empty()) {
+    std::vector<std::string> cmd{ "nmcli", "-t", "-f", "SSID,SIGNAL,SECURITY", "device", "wifi", "list",
+                                  "ifname", device_ };
+    if (hotspot) {
+      cmd.push_back("--rescan");
+      cmd.push_back("no");
+    }
+    if (run_command(cmd, out, 20) == 0)
+      list = wifi::parse_networks(out);
   }
-  auto list = wifi::parse_networks(out);
   std::lock_guard<std::mutex> lock(mtx_);
   seen_ = list;
   return list;

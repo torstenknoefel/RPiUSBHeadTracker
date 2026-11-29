@@ -78,6 +78,7 @@
         const PORTAL = "{{portal}}" === "1";
         let networks = [];
         let wifiMode = "";
+        let caseWarned = "";  // the typed name the upper/lower case warning was shown for
 
         // A paragraph with plain text; network names can hold any character, so never HTML
         function para(...parts) {
@@ -249,6 +250,17 @@
             const ssid = el("ssid").value;
             if (!ssid) return;
             const n = networks.find(x => x.ssid === ssid);
+            // A typed name that is in the list only in other upper/lower case
+            // ("Parknet" for "ParkNet") would fail: names are case-sensitive.
+            // Say so once; pressing Join again joins the typed name anyway (a hidden network).
+            const other = n ? null : networks.find(x => x.ssid.toLowerCase() === ssid.toLowerCase());
+            if (other && caseWarned !== ssid) {
+                caseWarned = ssid;
+                notice("error", "spellcheck",
+                    para("There is no network ", bold(ssid), " nearby, but there is ", bold(other.ssid), ". Upper and lower case count."),
+                    para("Pick it in the list, or press ", bold("Join"), " again to join ", bold(ssid), " anyway."));
+                return;
+            }
             const password = (n && n.open) ? "" : el("password").value;
             if (!(n && n.open) && password.length > 0 && password.length < 8) {
                 notice("error", "error", para("Wi-Fi passwords have at least 8 characters."));
