@@ -76,10 +76,19 @@ TEST(WifiJoinFailure, ExplainsCommonErrors)
 {
   EXPECT_EQ(wifi::join_failure("Error: Connection activation failed: Secrets were required, but not provided."),
             "The password was not accepted.");
-  EXPECT_EQ(wifi::join_failure("Error: No network with SSID 'Home' found."),
-            "The network was not found. Is the Pi close enough to the router?");
+  const std::string not_found = "The network was not found. Check the name (upper and lower case count) "
+                                "and that the Pi is close enough to the router.";
+  EXPECT_EQ(wifi::join_failure("Error: No network with SSID 'Home' found."), not_found);
+  // a typed name that does not exist (ssid-not-found), as nmcli reports it
+  EXPECT_EQ(wifi::join_failure("Error: Connection activation failed: The Wi-Fi network could not be found\n"
+                               "Hint: use 'journalctl -xe NM_CONNECTION=e6e6c97d + NM_DEVICE=wlan0' to get more details.\n"),
+            not_found);
   EXPECT_EQ(wifi::join_failure("Error: Timeout expired (45 seconds)"), "The network did not answer in time.");
   EXPECT_EQ(wifi::join_failure("Warning: x\nError: Something else.\n"), "Something else.");
+  // nmcli's "Hint:" line is never the message
+  EXPECT_EQ(wifi::join_failure("Error: Connection activation failed: Some reason\n"
+                               "Hint: use 'journalctl -xe NM_CONNECTION=1 + NM_DEVICE=wlan0' to get more details.\n"),
+            "Connection activation failed: Some reason");
   EXPECT_EQ(wifi::join_failure(""), "The network could not be joined.");
 }
 
