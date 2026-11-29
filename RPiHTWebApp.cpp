@@ -189,8 +189,9 @@ static WifiSetup& wifi_setup()
   return wifi;
 }
 
-// Address of the setup page on the hotspot (see wifi/headtracker-wifi.sh)
-static const char* const hotspot_setup_url = "http://10.42.0.1/setup";
+// Address of the Wi-Fi page on the hotspot (see wifi/headtracker-wifi.sh):
+// portal.html, only the Wi-Fi settings
+static const char* const hotspot_setup_url = "http://10.42.0.1/portal";
 
 // Wi-Fi state, nearby networks and the last join as JSON for the setup page
 static crow::json::wvalue wifi_json(bool with_networks)
@@ -449,7 +450,8 @@ public:
           return response;
         });
 
-    // Wi-Fi setup page: on the hotspot the first page a phone sees
+    // Wi-Fi setup page with the menu (Config -> Change Wi-Fi); on the hotspot
+    // phones get /portal instead
     CROW_ROUTE(webapp, "/setup")
       ([this]()
         {
@@ -463,6 +465,25 @@ public:
           auto response = crow::response(page.render(ctx));
           // A phone must not show a stored copy: its requests would then not
           // reach the tracker, and the user would not notice
+          response.set_header("Cache-Control", "no-store");
+          return response;
+        });
+
+    // Wi-Fi page on the hotspot (portal.html): the same Wi-Fi settings as /setup,
+    // but nothing else, so a phone that is still setting up the tracker does not
+    // get the menu and the other pages. No page links to it.
+    CROW_ROUTE(webapp, "/portal")
+      ([this]()
+        {
+          auto page = crow::mustache::load("portal.html");
+          crow::mustache::context ctx({ {"title", "Head Tracker Wi-Fi"} });
+          ctx["hostname"] = host_name();
+          ctx["portal"] = "1";
+          {
+            std::lock_guard<std::mutex> lock(mtx_);
+            ctx["port"] = running_.port;
+          }
+          auto response = crow::response(page.render(ctx));
           response.set_header("Cache-Control", "no-store");
           return response;
         });

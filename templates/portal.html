@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<!-- Wi-Fi setup on the tracker's own Wi-Fi (hotspot): the page a phone opens by
+     itself ("Sign in to network"). Only the Wi-Fi settings, no menu and no links
+     to the other pages; the normal pages link to /setup instead. -->
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    {{> head.html}}
+    <style>
+        .portal-head { display: flex; align-items: center; gap: 16px; margin: 16px 0 24px 0; }
+        .portal-head h5 { margin: 0; }
+    </style>
+</head>
+<body>
+    <main class="responsive">
+        <header class="portal-head">
+            <img src="/static/logo.svg" class="circle extra" alt="">
+            <div>
+                <h5>Head Tracker</h5>
+                <div>Wi-Fi setup</div>
+            </div>
+        </header>
+
+        {{> wifi.html}}
+    </main>
+</body>
+</html>

@@ -67,6 +67,6 @@ systemctl enable headtracker-wifi.service headtracker-portal.socket
 systemctl restart headtracker-portal.socket headtracker-wifi.service
 
 echo "Installed: without a Wi-Fi network the Pi opens its own Wi-Fi \"HeadTracker-...\"."
-echo "  Setup page on the hotspot: http://10.42.0.1/setup (opens by itself on most phones)"
+echo "  Setup page on the hotspot: http://10.42.0.1/portal (opens by itself on most phones)"
 echo "  Log:    journalctl -u headtracker-wifi -f"
 echo "  Remove: sudo bash install_wifi.sh --remove"
