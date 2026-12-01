@@ -1,0 +1,17 @@
+#!/bin/sh
+# Initramfs hook: the programs scripts/local-premount/headtracker-data needs
+PREREQ=""
+prereqs() { echo "$PREREQ"; }
+case "$1" in
+  prereqs)
+    prereqs
+    exit 0
+    ;;
+esac
+
+. /usr/share/initramfs-tools/hook-functions
+
+copy_exec /sbin/sfdisk /bin
+copy_exec /bin/lsblk /bin
+
+exit 0

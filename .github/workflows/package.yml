@@ -76,7 +76,7 @@ jobs:
       - name: Show the packages
         run: |
           ls -l *.deb
-          for p in rpi-headtracker_*_arm64.deb rpi-headtracker-wifi_*_all.deb; do
+          for p in rpi-headtracker_*_arm64.deb rpi-headtracker-wifi_*_all.deb rpi-headtracker-protect_*_all.deb; do
             dpkg-deb -I "$p"
             dpkg-deb -c "$p"
           done
@@ -109,9 +109,26 @@ jobs:
           # (sh -x prints the proxy command before it runs; without a socket it stops at once)
           HEADTRACKER_CONFIG=/tmp/portal/config.json sh -x /usr/lib/rpi-headtracker/headtracker-portal.sh 2>&1 \
             | grep -F "127.0.0.1:18123"
-          apt-get purge -y rpi-headtracker-wifi rpi-headtracker
+          # the read-only system (raspi-config comes from the Raspberry Pi package source)
+          apt-get install -y ./rpi-headtracker-protect_*_all.deb
+          test -x /usr/sbin/rpi-headtracker-protect
+          test -x /usr/lib/rpi-headtracker/headtracker-data.sh
+          test -x /usr/share/initramfs-tools/hooks/headtracker-data
+          test -x /usr/share/initramfs-tools/scripts/local-premount/headtracker-data
+          grep -q '^Mechanism=zram' /etc/rpi/swap.conf.d/rpi-headtracker-protect.conf
+          ls /usr/lib/systemd/system/rpi-headtracker-data.service \
+             /usr/lib/systemd/system/rpi-headtracker-protect-firstboot.service
+          sh -n /usr/sbin/rpi-headtracker-protect
+          sh -n /usr/lib/rpi-headtracker/headtracker-data.sh
+          sh -n /usr/share/initramfs-tools/scripts/local-premount/headtracker-data
+          # no data partition here: nothing is mounted and nothing switched on
+          /usr/lib/rpi-headtracker/headtracker-data.sh | grep -F "No data partition"
+          /usr/sbin/rpi-headtracker-protect firstboot | grep -F "stays writable"
+          test ! -e /var/lib/rpi-headtracker-protect/firstboot-done
+          apt-get purge -y rpi-headtracker-protect rpi-headtracker-wifi rpi-headtracker
           test ! -e /usr/bin/RPiUSBHeadTracker
           test ! -e /usr/share/polkit-1/rules.d/10-rpi-headtracker-wifi.rules
+          test ! -e /usr/sbin/rpi-headtracker-protect
 
       - uses: actions/upload-artifact@v7
         with:
@@ -119,6 +136,7 @@ jobs:
           path: |
             rpi-headtracker_*_arm64.deb
             rpi-headtracker-wifi_*_all.deb
+            rpi-headtracker-protect_*_all.deb
           retention-days: 14
 
   # The SD card image (image/build.sh): Raspberry Pi OS Lite trixie + the trixie

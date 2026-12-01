@@ -38,3 +38,6 @@ override_dh_installsystemd:
 	dh_installsystemd -prpi-headtracker --name=rpi-headtracker
 	dh_installsystemd -prpi-headtracker-wifi --name=rpi-headtracker-wifi
 	dh_installsystemd -prpi-headtracker-wifi --name=rpi-headtracker-portal
+	# Only at the next start: on a running system these would mount /data or restart it
+	dh_installsystemd -prpi-headtracker-protect --name=rpi-headtracker-data --no-start --no-stop-on-upgrade
+	dh_installsystemd -prpi-headtracker-protect --name=rpi-headtracker-protect-firstboot --no-start --no-stop-on-upgrade

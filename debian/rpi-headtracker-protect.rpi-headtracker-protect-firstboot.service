@@ -1,0 +1,15 @@
+# After the first start of the SD card image (cloud-init has applied Raspberry
+# Pi Imager's settings, the data partition is set up): switches the read-only
+# system on and restarts once. Never again after that.
+[Unit]
+Description=RPi head tracker: read-only system after the first start
+Documentation=https://github.com/torstenknoefel/RPiUSBHeadTracker
+After=rpi-headtracker-data.service cloud-final.service cloud-init.target regenerate_ssh_host_keys.service
+ConditionPathExists=!/var/lib/rpi-headtracker-protect/firstboot-done
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/rpi-headtracker-protect firstboot
+
+[Install]
+WantedBy=multi-user.target

@@ -38,14 +38,15 @@ The image is Raspberry Pi OS Lite (trixie, 64-bit) with the head tracker and its
 1. Download `rpi-headtracker-imager.json` from the [releases](https://github.com/torstenknoefel/RPiUSBHeadTracker/releases). It tells [Raspberry Pi Imager](https://www.raspberrypi.com/software/) (version 2) where the image `…-headtracker-<version>.img.xz` is and that it can be customised; Imager downloads the image itself.
 2. In Imager: **App Options → Content Repository → Use custom file** and pick `rpi-headtracker-imager.json` (Imager forgets this when it is closed). Then choose **Raspberry Pi 4**, **RPi USB Head Tracker** from the list and your SD card. Imager now offers to customise the card: enter your Wi-Fi there (then the tracker joins it right away) and the Wi-Fi country (the image uses United Kingdom). Leave the hostname empty or `headtrack`. User and SSH are only needed for development.
    - The image file alone also works (download it and pick it with **Choose OS → Use custom**), but then Imager 2 offers no customisation: the tracker starts with its own Wi-Fi (step 4).
-3. Put the card into the Pi, connect the camera, and plug the Pi's USB‑C port into the PC. The first start takes a minute or two (the card is set up and restarts once).
+3. Put the card into the Pi, connect the camera, and plug the Pi's USB‑C port into the PC. The first start takes a minute or two (the card is set up, then the Pi restarts once with the [read-only system](#read-only-system-safe-to-unplug) switched on). Do not unplug it during this first start.
 4. Without Wi-Fi from Imager, the Pi opens its own Wi-Fi **HeadTracker-XXXX**: join it with your phone and pick your network on the page that opens (see [Wi-Fi setup](#8-wi-fi-setup-without-a-terminal-optional)). If the page does not open by itself, open `http://10.42.0.1/portal`.
 5. Open **http://headtrack.local** on the PC (or `http://<address of the Pi>`). The PC also shows a new game controller "RaspberryPi Head Tracker".
 
 | The image has | |
 |---|---|
 | Name on the network | `headtrack` (page at `http://headtrack.local`, port 80; the program itself listens on 18080, which works too) |
-| Packages | `rpi-headtracker` and `rpi-headtracker-wifi` (see below) |
+| Packages | `rpi-headtracker`, `rpi-headtracker-wifi` and `rpi-headtracker-protect` (see below) |
+| Read-only system | on after the first start: the Pi can be unplugged at any time (see below) |
 | Wi-Fi country | United Kingdom (GB), changeable in Imager |
 | Login | none: user `pi` is locked and SSH is off, unless Imager's customisation sets up a user and SSH (for development: user `ht`, SSH with a public key) |
 
@@ -94,6 +95,23 @@ sudo apt install ./rpi-headtracker-wifi_*_all.deb
 | Permission for the user `headtracker` to change the Wi-Fi | `/usr/share/polkit-1/rules.d/10-rpi-headtracker-wifi.rules` |
 
 `sudo apt purge rpi-headtracker-wifi` removes it again, including the hotspot connection in NetworkManager. A development setup from step 8 (`install_wifi.sh`) is stopped when the package's services start; remove it with `sudo bash install_wifi.sh --remove`.
+
+### Read-only system: safe to unplug
+
+The third package, `rpi-headtracker-protect`, makes the Pi safe to unplug at any time: nothing on the SD card is written while the tracker runs, so a power cut cannot damage the file systems. The SD card image has it; it is not meant for a Pi used for development.
+
+- The system partition is read-only with a RAM overlay (Raspberry Pi OS's overlay file system, the same as `raspi-config` → Performance → Overlay File System): everything written while the Pi runs (logs, temporary files) is in RAM and gone after a restart. The boot partition is read-only too.
+- What has to stay is kept on a small data partition `/data` (64 MB, ext4 with full journalling, so after a power cut a file is either the old or the new one): the tracker's settings (`/var/lib/rpi-headtracker`), the saved Wi-Fi networks (`/etc/NetworkManager/system-connections`) and the Wi-Fi from Raspberry Pi Imager (`/etc/netplan`). They are mounted from there at their usual places.
+- The first start of the image makes `/data` at the end of the card (in the initramfs, right after Raspberry Pi OS has grown the system partition), applies Imager's settings, then switches the read-only system on and restarts once.
+- Swap is in RAM only (zram).
+
+```bash
+rpi-headtracker-protect status          # read-only now and from the next start
+sudo rpi-headtracker-protect off        # writable from the next start (sudo reboot)
+sudo rpi-headtracker-protect on         # read-only again from the next start
+```
+
+To change the system (install packages, edit files), switch it off, restart, make the change, switch it on and restart. On a Pi without `/data` (installed on an existing card) the package switches nothing on.
 
 ### Building the packages
 
@@ -454,6 +472,7 @@ GitHub Actions (`.github/workflows/ci.yml`) builds the program and runs these te
 | `.github/workflows/ci.yml` | Build and unit tests on GitHub Actions. |
 | `WifiSetup.*`, `Command.*` | Wi-Fi state, nearby networks, joining and forgetting (nmcli, without a shell). |
 | `install_wifi.sh`, `wifi/` | Hotspot when the Pi is on no Wi-Fi network, port 80 on the hotspot, the setup page's helpers (development setup; the package `rpi-headtracker-wifi` uses the same scripts). |
+| `protect/` | Read-only system (package `rpi-headtracker-protect`): the data partition, `/data` and the switch. |
 | `tests/` | Unit tests. |
 
 ## Libraries

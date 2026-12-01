@@ -1,0 +1,2 @@
+# The initramfs gets the script that makes the data partition
+activate-noawait update-initramfs

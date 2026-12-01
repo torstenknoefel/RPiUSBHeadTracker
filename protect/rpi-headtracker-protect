@@ -1,0 +1,82 @@
+#!/bin/sh
+# Read-only system for the head tracker, so the Pi can be unplugged at any time:
+# the system partition is read-only with a RAM overlay (Raspberry Pi OS's
+# overlay file system, the same as raspi-config -> Performance -> Overlay File
+# System), the boot partition is read-only, and settings and Wi-Fi are kept on
+# the data partition /data (headtracker-data.sh).
+#
+#   rpi-headtracker-protect status   on/off now, and from the next start
+#   rpi-headtracker-protect on       read-only from the next start (needs /data)
+#   rpi-headtracker-protect off      writable from the next start (for development)
+#   rpi-headtracker-protect firstboot
+#            used by rpi-headtracker-protect-firstboot.service: once the first
+#            start of the SD card image is done, switch on and restart
+#
+# Changes take effect after a restart (sudo reboot).
+
+set -u
+DONE=/var/lib/rpi-headtracker-protect/firstboot-done
+
+now() { grep -q "overlayroot=tmpfs" /proc/cmdline && echo on || echo off; }
+next() {
+  for f in /boot/firmware/cmdline.txt /boot/cmdline.txt; do
+    if [ -f "$f" ]; then
+      grep -q "overlayroot=tmpfs" "$f" && echo on || echo off
+      return
+    fi
+  done
+  echo off
+}
+
+need_root() {
+  [ "$(id -u)" = 0 ] || { echo "Run as root: sudo $0 $*" >&2; exit 1; }
+}
+
+switch_on() {
+  if ! mountpoint -q /data; then
+    echo "No data partition at /data: settings and Wi-Fi would be lost at each start. Not switched on." >&2
+    return 1
+  fi
+  # 0 = on, for the overlay and (while the overlay is not active) the read-only boot partition
+  raspi-config nonint do_overlayfs 0 && sync
+}
+
+switch_off() {
+  raspi-config nonint do_overlayfs 1 && sync
+}
+
+case "${1:-status}" in
+  status)
+    echo "read-only now: $(now)"
+    echo "read-only from the next start: $(next)"
+    if mountpoint -q /data; then echo "data partition: /data"; else echo "data partition: none"; fi
+    ;;
+  on)
+    need_root on
+    switch_on || exit 1
+    echo "Read-only from the next start (sudo reboot)."
+    ;;
+  off)
+    need_root off
+    switch_off || exit 1
+    echo "Writable from the next start (sudo reboot). Switch back on with: sudo $0 on"
+    ;;
+  firstboot)
+    need_root firstboot
+    [ ! -e "$DONE" ] || exit 0
+    if ! mountpoint -q /data; then
+      echo "No data partition: the system stays writable"
+      exit 0
+    fi
+    mkdir -p "$(dirname "$DONE")"
+    touch "$DONE"
+    sync
+    switch_on || exit 1
+    echo "First start done: read-only from now on, restarting"
+    systemctl reboot --no-block
+    ;;
+  *)
+    echo "Usage: $0 status|on|off" >&2
+    exit 2
+    ;;
+esac
