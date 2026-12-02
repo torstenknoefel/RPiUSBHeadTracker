@@ -349,7 +349,10 @@
             }
 
             const t = u.tracker;
-            if (!t.installed) {
+            if (!u.checked) {
+                // no check since the start or the last update: the installed version is not known yet
+                el("u-tracker").textContent = "Version " + u.version + " – not checked yet";
+            } else if (!t.installed) {
                 el("u-tracker").textContent = "Not installed from its package (a development setup): update it from the source code.";
             } else {
                 el("u-tracker").textContent = "Version " + t.installed +
