@@ -1,0 +1,12 @@
+# Looks for updates shortly after each start and then once a day
+[Unit]
+Description=RPi head tracker: look for updates daily
+Documentation=https://github.com/torstenknoefel/RPiUSBHeadTracker
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=1d
+RandomizedDelaySec=10min
+
+[Install]
+WantedBy=timers.target

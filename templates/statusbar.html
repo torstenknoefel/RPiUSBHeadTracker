@@ -34,6 +34,11 @@
     .statusbar.sb-changed { --bar-color: var(--warning); }
     .statusbar.sb-busy { --bar-color: var(--info); }
     .statusbar.sb-error { --bar-color: var(--error); }
+    .upd-note {
+        display: flex; align-items: center; gap: 8px; margin: -8px 0 16px 0; padding: 6px 12px;
+        border-radius: 8px; background: color-mix(in srgb, var(--info) 16%, transparent);
+    }
+    .upd-note > i { color: var(--info); }
     /* Phones: the same row, just tighter */
     @media (max-width: 600px) {
         .topbar { gap: 6px; }
@@ -67,6 +72,10 @@
     </nav>
 </div>
 </div>
+<!-- Updates (only with the update package): a new head tracker, security fixes, an update running -->
+<a class="upd-note" id="upd-note" href="/help#updates" style="display: none">
+    <i id="upd-note-icon">system_update_alt</i><span id="upd-note-text"></span>
+</a>
 <script>
     // Tracker state, like race flags: green = running, yellow = wait, red =
     // stopped. The text says the same, so it does not depend on telling colours apart.
@@ -191,5 +200,33 @@
         });
         if (restartFrom !== null) showRestarting();
         poll();
+    })();
+
+    // Notice about updates, from /update
+    (() => {
+        const note = document.getElementById("upd-note");
+        async function updates() {
+            let running = false;
+            try {
+                const r = await fetch("/update", { cache: "no-store" });
+                if (!r.ok) throw new Error(r.status);
+                const u = await r.json();
+                running = !!u.running;
+                const parts = [];
+                if (u.running) {
+                    parts.push((u.running === "tracker" ? "Updating the head tracker" : "Installing the system updates") +
+                               " – do not unplug the tracker");
+                } else if (u.available) {
+                    if (u.tracker.new) parts.push("Head tracker " + u.tracker.latest + " is available");
+                    if (u.system.security > 0)
+                        parts.push(u.system.security + (u.system.security === 1 ? " security fix" : " security fixes") + " for the system");
+                }
+                document.getElementById("upd-note-icon").textContent = u.running ? "sync" : "system_update_alt";
+                document.getElementById("upd-note-text").textContent = parts.join(" · ");
+                note.style.display = parts.length ? "" : "none";
+            } catch (e) { /* the bar above shows a lost connection */ }
+            setTimeout(updates, running ? 5000 : 60000);
+        }
+        updates();
     })();
 </script>

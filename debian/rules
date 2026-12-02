@@ -1,5 +1,5 @@
 #!/usr/bin/make -f
-# Builds the packages rpi-headtracker and rpi-headtracker-wifi with CMake.
+# Builds the packages rpi-headtracker, -wifi, -protect and -update (CMake for the program).
 # CMake downloads the libraries, the web page styles, the face models and ONNX
 # Runtime at configure time (FetchContent, pinned and checked by SHA256), so the
 # build needs an internet connection - it is not meant for the Debian archive.
@@ -41,3 +41,8 @@ override_dh_installsystemd:
 	# Only at the next start: on a running system these would mount /data or restart it
 	dh_installsystemd -prpi-headtracker-protect --name=rpi-headtracker-data --no-start --no-stop-on-upgrade
 	dh_installsystemd -prpi-headtracker-protect --name=rpi-headtracker-protect-firstboot --no-start --no-stop-on-upgrade
+	# The timer from the next start. Never stopped on an upgrade: an update installs
+	# this package while its own service runs
+	dh_installsystemd -prpi-headtracker-update --name=rpi-headtracker-update-check --no-start --no-stop-on-upgrade
+	dh_installsystemd -prpi-headtracker-update --name=rpi-headtracker-update-resume --no-start --no-stop-on-upgrade
+	dh_installsystemd -prpi-headtracker-update --name=rpi-headtracker-update@ --no-start --no-stop-on-upgrade

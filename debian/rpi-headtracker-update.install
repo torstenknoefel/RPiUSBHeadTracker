@@ -1,0 +1,2 @@
+update/headtracker-update.sh usr/lib/rpi-headtracker/
+debian/polkit/10-rpi-headtracker-update.rules usr/share/polkit-1/rules.d/

@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+
+# The result of the last update; on purge only. With the read-only system the
+# folder is mounted from /data and cannot be removed itself, only emptied.
+if [ "$1" = "purge" ]; then
+    rm -rf /var/lib/rpi-headtracker-update/* /run/rpi-headtracker-update 2>/dev/null || true
+    rmdir /var/lib/rpi-headtracker-update 2>/dev/null || true
+fi
+
+#DEBHELPER#
+
+exit 0

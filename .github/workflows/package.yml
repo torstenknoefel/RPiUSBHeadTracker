@@ -76,7 +76,7 @@ jobs:
       - name: Show the packages
         run: |
           ls -l *.deb
-          for p in rpi-headtracker_*_arm64.deb rpi-headtracker-wifi_*_all.deb rpi-headtracker-protect_*_all.deb; do
+          for p in rpi-headtracker_*_arm64.deb rpi-headtracker-wifi_*_all.deb rpi-headtracker-protect_*_all.deb rpi-headtracker-update_*_all.deb; do
             dpkg-deb -I "$p"
             dpkg-deb -c "$p"
           done
@@ -125,10 +125,27 @@ jobs:
           /usr/lib/rpi-headtracker/headtracker-data.sh | grep -F "No data partition"
           /usr/sbin/rpi-headtracker-protect firstboot | grep -F "stays writable"
           test ! -e /var/lib/rpi-headtracker-protect/firstboot-done
-          apt-get purge -y rpi-headtracker-protect rpi-headtracker-wifi rpi-headtracker
+          # the updates (no systemd here: the script is run directly)
+          apt-get install -y ./rpi-headtracker-update_*_all.deb
+          test -x /usr/lib/rpi-headtracker/headtracker-update.sh
+          sh -n /usr/lib/rpi-headtracker/headtracker-update.sh
+          grep -q 'rpi-headtracker-update@tracker.service' /usr/share/polkit-1/rules.d/10-rpi-headtracker-update.rules
+          ls /usr/lib/systemd/system/rpi-headtracker-update-check.service \
+             /usr/lib/systemd/system/rpi-headtracker-update-check.timer \
+             /usr/lib/systemd/system/rpi-headtracker-update@.service \
+             /usr/lib/systemd/system/rpi-headtracker-update-resume.service
+          # a check: the installed version, the newest release, the system updates
+          /usr/lib/rpi-headtracker/headtracker-update.sh check
+          cat /run/rpi-headtracker-update/check
+          grep -Eq '^tracker_installed=[0-9]' /run/rpi-headtracker-update/check
+          grep -Eq '^tracker_latest=[0-9]' /run/rpi-headtracker-update/check
+          grep -Eq '^system_updates=[0-9]' /run/rpi-headtracker-update/check
+          test ! -e /run/rpi-headtracker-update/apt
+          apt-get purge -y rpi-headtracker-update rpi-headtracker-protect rpi-headtracker-wifi rpi-headtracker
           test ! -e /usr/bin/RPiUSBHeadTracker
           test ! -e /usr/share/polkit-1/rules.d/10-rpi-headtracker-wifi.rules
           test ! -e /usr/sbin/rpi-headtracker-protect
+          test ! -e /usr/lib/rpi-headtracker/headtracker-update.sh
 
       - uses: actions/upload-artifact@v7
         with:
@@ -137,6 +154,7 @@ jobs:
             rpi-headtracker_*_arm64.deb
             rpi-headtracker-wifi_*_all.deb
             rpi-headtracker-protect_*_all.deb
+            rpi-headtracker-update_*_all.deb
           retention-days: 14
 
   # The SD card image (image/build.sh): Raspberry Pi OS Lite trixie + the trixie
@@ -223,5 +241,5 @@ jobs:
         run: |
           ls -l *.deb *.img.xz SHA256SUMS rpi-headtracker-imager.json
           gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || \
-            gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes "SD card image (write it with Raspberry Pi Imager 2: App Options -> Content Repository -> Use custom file -> rpi-headtracker-imager.json, then pick the head tracker from the list; see the README) and Debian packages for 64-bit Raspberry Pi OS: +deb12 for bookworm, +deb13 for trixie. rpi-headtracker is the head tracker; rpi-headtracker-wifi adds the Wi-Fi setup without a terminal (own hotspot when on no network)."
+            gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes "SD card image (write it with Raspberry Pi Imager 2: App Options -> Content Repository -> Use custom file -> rpi-headtracker-imager.json, then pick the head tracker from the list; see the README) and Debian packages for 64-bit Raspberry Pi OS: +deb12 for bookworm, +deb13 for trixie. rpi-headtracker is the head tracker; rpi-headtracker-wifi adds the Wi-Fi setup without a terminal (own hotspot when on no network); rpi-headtracker-protect the read-only system (image); rpi-headtracker-update the update buttons on the Help page."
           gh release upload "$GITHUB_REF_NAME" *.deb *.img.xz SHA256SUMS rpi-headtracker-imager.json --clobber

@@ -1,0 +1,17 @@
+# Goes on with an update after the restart into the writable system (see
+# rpi-headtracker-update@.service): installs it, switches the read-only system
+# on again and restarts. Only when an update is waiting.
+[Unit]
+Description=RPi head tracker: install the waiting update
+Documentation=https://github.com/torstenknoefel/RPiUSBHeadTracker
+ConditionPathExists=/var/lib/rpi-headtracker-update/pending
+Wants=network-online.target
+After=network-online.target rpi-headtracker-data.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/rpi-headtracker/headtracker-update.sh resume
+TimeoutStartSec=45min
+
+[Install]
+WantedBy=multi-user.target
