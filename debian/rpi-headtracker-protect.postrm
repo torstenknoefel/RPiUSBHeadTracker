@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = "purge" ]; then
+    rm -rf /var/lib/rpi-headtracker-protect
+    # /data and its contents (settings, Wi-Fi networks) stay
+fi
+
+#DEBHELPER#
+
+exit 0

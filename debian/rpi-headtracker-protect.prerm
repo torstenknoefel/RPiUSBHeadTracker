@@ -1,0 +1,15 @@
+#!/bin/sh
+set -e
+
+# Without this package the settings are no longer mounted from /data: a
+# read-only system would forget them at each start, so switch it off
+if [ "$1" = "remove" ] && [ -x /usr/sbin/rpi-headtracker-protect ]; then
+    if /usr/sbin/rpi-headtracker-protect status | grep -q "from the next start: on"; then
+        /usr/sbin/rpi-headtracker-protect off || true
+        echo "rpi-headtracker-protect: the read-only system is off from the next start."
+    fi
+fi
+
+#DEBHELPER#
+
+exit 0

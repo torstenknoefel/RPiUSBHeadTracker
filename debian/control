@@ -58,3 +58,25 @@ Description: Wi-Fi setup for the RPi head tracker, without a terminal
  .
  Careful: on a Pi that is reached over its Wi-Fi, a lost network makes it open
  the hotspot instead; it is then reachable only there (or over Ethernet).
+
+Package: rpi-headtracker-protect
+Architecture: all
+Depends: e2fsprogs,
+         fdisk,
+         initramfs-tools,
+         overlayroot,
+         raspi-config,
+         rpi-headtracker (>= ${source:Version}),
+         util-linux,
+         ${misc:Depends}
+Description: read-only system for the RPi head tracker, safe to unplug
+ Makes the head tracker's Pi safe to unplug at any time: the system partition
+ is read-only with a RAM overlay (Raspberry Pi OS's overlay file system), the
+ boot partition is read-only, and the settings and saved Wi-Fi networks are
+ kept on a small data partition (/data, ext4 with full journalling).
+ .
+ Meant for the SD card image (Raspberry Pi OS trixie): on its first start the
+ data partition is made at the end of the card, and once the first start is
+ done the read-only system is switched on with one restart.
+ "rpi-headtracker-protect off" makes the system writable again for development.
+ On a Pi without the data partition it switches nothing on.

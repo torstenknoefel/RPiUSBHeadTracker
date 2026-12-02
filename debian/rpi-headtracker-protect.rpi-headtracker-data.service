@@ -1,0 +1,20 @@
+# Mounts the data partition at /data and the head tracker's settings and the
+# saved Wi-Fi networks from there, before NetworkManager and the tracker start.
+# Without a data partition it does nothing.
+[Unit]
+Description=RPi head tracker: data partition /data (settings and Wi-Fi)
+Documentation=https://github.com/torstenknoefel/RPiUSBHeadTracker
+DefaultDependencies=no
+After=local-fs.target systemd-udev-trigger.service
+Before=sysinit.target cloud-init-local.service network-pre.target NetworkManager.service rpi-headtracker.service
+Wants=network-pre.target
+Conflicts=shutdown.target
+Before=shutdown.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/lib/rpi-headtracker/headtracker-data.sh
+
+[Install]
+WantedBy=sysinit.target

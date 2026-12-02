@@ -1,0 +1,83 @@
+#!/bin/sh
+# Initramfs script (local-premount): on the first start of the SD card image,
+# makes a small partition for the data (/data) at the end of the card.
+#
+# Raspberry Pi OS grows the system partition to the end of the card on the
+# first start (resize_early, before this script; "resize" in cmdline.txt). This
+# script then takes DATA_MIB at the end back for a third partition. Nothing is
+# mounted yet, and the system's file system still has the size of the image (it
+# grows to its partition later, systemd-growfs-root), so it is not touched.
+#
+# The new partition is only made here; rpi-headtracker-data.service formats it
+# (this script leaves a note in /run for it, so it never formats a partition it
+# did not make). If anything does not fit, nothing changes and the system just
+# stays writable.
+
+PREREQ="resize_early"
+prereqs() { echo "$PREREQ"; }
+case "$1" in
+  prereqs)
+    prereqs
+    exit 0
+    ;;
+esac
+
+grep -q ' resize' /proc/cmdline || exit 0
+
+. /scripts/functions
+. /scripts/local
+
+DATA_MIB=64
+# The system partition keeps at least this much room above its file system
+MIN_FREE_MIB=512
+NOTE=/run/rpi-headtracker-data-new
+
+skip() {
+  log_warning_msg "Data partition not made: $*"
+  exit 0
+}
+
+log_begin_msg "Making the head tracker's data partition..."
+
+local_device_setup "$ROOT" "root file system" || skip "root device not found"
+ROOT_PART_NAME="$(lsblk -no kname "$DEV")"
+DISK_NAME="$(lsblk -no pkname "$DEV")"
+DISK="/dev/$DISK_NAME"
+SYS="/sys/block/$DISK_NAME"
+[ -n "$ROOT_PART_NAME" ] && [ -n "$DISK_NAME" ] || skip "root device not found"
+[ "$(cat "$SYS/$ROOT_PART_NAME/partition")" = 2 ] || skip "unexpected partition table"
+for p in "$SYS"/*/partition; do
+  [ "$(cat "$p")" = 3 ] && skip "there is a third partition already"
+done
+
+START2=$(cat "$SYS/$ROOT_PART_NAME/start")
+SIZE2=$(cat "$SYS/$ROOT_PART_NAME/size")
+END2=$((START2 + SIZE2 - 1))
+
+# Size of the file system on the system partition (ext4 superblock at 1024:
+# blocks_count_lo at byte 4, log_block_size at byte 24), in 512-byte sectors
+set -- $(dd if="$DEV" bs=4 skip=256 count=7 2>/dev/null | od -An -tu4 -v)
+[ $# -eq 7 ] || skip "cannot read the root file system"
+FS_SECTORS=$(($2 * (2 << $7)))
+
+# The data partition: the last DATA_MIB of the system partition, start aligned to 4 MiB
+DATA_START=$(( (END2 + 1 - DATA_MIB * 2048) / 8192 * 8192 ))
+NEW_SIZE2=$((DATA_START - START2))
+[ "$NEW_SIZE2" -ge $((FS_SECTORS + MIN_FREE_MIB * 2048)) ] || skip "the card is too small"
+
+# Shrink the system partition (its start stays) and add the data partition
+# behind it. The card may hold an old file system there (an earlier install):
+# wipe its signature, so it is never taken for this card's data.
+echo ",$NEW_SIZE2" | sfdisk -q --no-reread --no-tell-kernel -N 2 "$DISK" || skip "sfdisk -N 2 failed"
+echo "$DATA_START,,83" | sfdisk -q --wipe-partitions always --append "$DISK" || log_warning_msg "sfdisk --append failed"
+wait_for_udev 10
+
+DATA_NAME=""
+for p in "$SYS"/*/partition; do
+  [ "$(cat "$p")" = 3 ] && DATA_NAME="$(basename "$(dirname "$p")")"
+done
+[ -n "$DATA_NAME" ] || skip "the new partition did not show up"
+echo "/dev/$DATA_NAME" > "$NOTE"
+
+log_end_msg
+exit 0

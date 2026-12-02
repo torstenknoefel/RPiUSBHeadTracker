@@ -1,0 +1,5 @@
+protect/rpi-headtracker-protect usr/sbin/
+protect/headtracker-data.sh usr/lib/rpi-headtracker/
+protect/rpi-headtracker-protect.conf etc/rpi/swap.conf.d/
+protect/initramfs/hooks/headtracker-data usr/share/initramfs-tools/hooks/
+protect/initramfs/scripts/local-premount/headtracker-data usr/share/initramfs-tools/scripts/local-premount/

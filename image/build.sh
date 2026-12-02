@@ -4,8 +4,9 @@
 #
 #   image/build.sh <folder with the .deb files> [output folder]
 #
-# The folder must hold rpi-headtracker_*+deb13_arm64.deb and
-# rpi-headtracker-wifi_*+deb13_all.deb (from the Package workflow). Output:
+# The folder must hold rpi-headtracker_*+deb13_arm64.deb,
+# rpi-headtracker-wifi_*+deb13_all.deb and rpi-headtracker-protect_*+deb13_all.deb
+# (from the Package workflow). Output:
 # <date>-headtracker-<version>.img.xz (default folder: deploy/ next to image/).
 #
 # Needs Docker (pi-gen runs in a privileged container), git, about 15 GB of disk
@@ -28,8 +29,9 @@ OUT="$(realpath -m "${2:-$HERE/../deploy}")"
 
 CORE=$(ls "$DEBS"/rpi-headtracker_*+deb13_arm64.deb)
 WIFI=$(ls "$DEBS"/rpi-headtracker-wifi_*+deb13_all.deb)
+PROTECT=$(ls "$DEBS"/rpi-headtracker-protect_*+deb13_all.deb)
 VERSION=$(basename "$CORE" | sed 's/^rpi-headtracker_\([^+_]*\).*/\1/')
-echo "Packages: $(basename "$CORE"), $(basename "$WIFI") (version $VERSION)"
+echo "Packages: $(basename "$CORE"), $(basename "$WIFI"), $(basename "$PROTECT") (version $VERSION)"
 
 WORK="$(mktemp -d)"
 # pi-gen's container leaves files owned by root behind
@@ -43,7 +45,7 @@ fi
 cd "$WORK/pi-gen"
 cp -r "$HERE/stage-headtracker" .
 mkdir -p stage-headtracker/00-install/files
-cp "$CORE" "$WIFI" stage-headtracker/00-install/files/
+cp "$CORE" "$WIFI" "$PROTECT" stage-headtracker/00-install/files/
 touch stage2/SKIP_IMAGES  # only our stage writes an image
 cp "$HERE/config" config
 echo "IMG_NAME=headtracker-$VERSION" >> config
