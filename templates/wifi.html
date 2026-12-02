@@ -5,6 +5,9 @@
     <style>
         /* "hidden" must win over the display values below */
         [hidden] { display: none !important; }
+        /* Help text under a field, in the normal flow (see config.html) */
+        .field:has(+ .field-help) { margin-block-end: 0; }
+        .field-help { margin: 0.25rem 1rem 1.75rem !important; font-size: 0.8125rem; line-height: 1.4; opacity: 0.85; }
         .wifi-now { display: flex; align-items: center; gap: 16px; padding: 16px; margin: 0 0 16px 0;
                     border-radius: 12px; background: var(--surface-container); }
         .wifi-now > i { font-size: 2rem; color: var(--primary); }
@@ -58,8 +61,8 @@
                     <div class="field border label">
                         <input type="text" id="ssid" name="ssid" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false" required maxlength="32">
                         <label for="ssid">Network name</label>
-                        <span class="helper">Pick it above, or type the name of a hidden network.</span>
                     </div>
+                    <p class="field-help">Pick it above, or type the name of a hidden network.</p>
                     <div class="field border label suffix" id="password-field">
                         <input type="password" id="password" name="password" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64">
                         <label for="password">Password</label>
