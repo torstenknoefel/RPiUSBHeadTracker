@@ -186,6 +186,11 @@ install_system() {
 
 # run_update <mode>: installs, writes the result; true if it worked
 run_update() {
+  # The read-only system also mounts the boot partition read-only, and switching
+  # it off leaves it so: kernel, firmware and initramfs updates write there
+  if mountpoint -q /boot/firmware && ! read_only_now; then
+    mount -o remount,rw /boot/firmware || log "The boot partition stays read-only"
+  fi
   dpkg --configure -a >/dev/null 2>&1  # finish what a power cut may have interrupted
   if [ "$1" = tracker ]; then
     msg=$(install_tracker)
@@ -193,7 +198,7 @@ run_update() {
     msg=$(install_system)
   fi
   rc=$?
-  msg=$(printf '%s' "$msg" | tr '\n' ' ' | cut -c1-300)
+  msg=$(printf '%s' "$msg" | tr '\r\n' '  ' | tr -s ' ' | cut -c1-300)
   if [ $rc -eq 0 ]; then
     finish "$1" ok "$msg"
   else
