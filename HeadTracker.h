@@ -5,6 +5,7 @@
 #include <cstdint>
 #include <memory>
 #include <mutex>
+#include <optional>
 #include <string>
 #include <thread>
 
@@ -36,6 +37,7 @@ struct TrackerState
   cv::Rect2f box;
   bool has_points = false;   // only YuNet finds the five points
   FacePoints points{};
+  cv::Rect search;           // YuNet: the crop it searched (empty: the whole frame)
 };
 
 // Reads every camera frame in its own thread, finds the face with the chosen
@@ -69,13 +71,18 @@ private:
   void process(const cv::Mat& frame, std::chrono::steady_clock::time_point captured);
   // The face model to use now: the chosen one, or YuNet if NeuralNet cannot be loaded
   FaceModel usable_model();
-  HeadPose detect_yunet(const cv::Mat& frame, cv::Rect2f& box, FacePoints& points, bool& has_points);
+  HeadPose detect_yunet(const cv::Mat& frame, cv::Rect2f& box, FacePoints& points, bool& has_points, cv::Rect& search);
+  // YuNet on 'region' of 'frame', shrunk to the detector's input size: the best plausible
+  // face, false if none
+  static bool find_face(cv::FaceDetectorYN& detector, const cv::Mat& frame, cv::Rect region,
+                        cv::Size input, cv::Rect2f& box, FacePoints& points);
   HeadPose detect_neural(const cv::Mat& frame, cv::Rect2f& box);
 
   RPiHTCam& cam_;
   const std::string model_dir_;
   TrackerSettings settings_;
   cv::Ptr<cv::FaceDetectorYN> detector_;
+  cv::Ptr<cv::FaceDetectorYN> crop_detector_;  // the same model for crops around the face (settings_.crop_size)
   std::unique_ptr<NeuralPose> neural_;  // loaded when first chosen
   bool neural_failed_ = false;
   FaceModel used_ = FaceModel::YuNet;
@@ -90,6 +97,7 @@ private:
   std::chrono::steady_clock::time_point last_face_{};
   std::chrono::steady_clock::time_point start_ = std::chrono::steady_clock::now();
   int8_t last_x_ = 0, last_y_ = 0;
+  std::optional<cv::Rect2f> last_box_;  // YuNet: the face in the last frame, where the crop is searched
   int fps_count_ = 0;
   double fps_ = 0;
   std::chrono::steady_clock::time_point fps_start_ = std::chrono::steady_clock::now();

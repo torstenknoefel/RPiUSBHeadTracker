@@ -228,6 +228,24 @@ TEST_F(RPiHTConfigTest, TrackingSettingsDefaultWhenMissing)
   EXPECT_EQ(d.track_detect_width, 256);
   EXPECT_EQ(d.track_model, "yunet");
   EXPECT_EQ(d.track_threads, 3);
+  EXPECT_TRUE(d.track_face_crop);
+}
+
+TEST_F(RPiHTConfigTest, FaceCropLoadsSavesAndCountsAsTracking)
+{
+  RPiHTConfig config(path);
+  RPiHTConfigData t = config.get_data();
+  t.track_face_crop = false;
+  EXPECT_FALSE(config.get_data().same_tracking(t));
+  EXPECT_TRUE(config.get_data().same_system(t));  // no restart needed
+  config.set_tracking(t);
+  EXPECT_TRUE(config.get_data().is_active);
+  config.save();
+  RPiHTConfig again(path);
+  EXPECT_FALSE(again.get_data().track_face_crop);
+  RPiHTConfigData copy;
+  copy.copy_tracking(again.get_data());
+  EXPECT_FALSE(copy.track_face_crop);
 }
 
 TEST_F(RPiHTConfigTest, NeuralNetCoresLoadSaveAndCountAsTracking)

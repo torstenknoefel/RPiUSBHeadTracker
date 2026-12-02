@@ -205,6 +205,7 @@ The program reads its settings from `/etc/USBHT.json`, or from the file given wi
 | `track_speed` | How quickly the smoothing lets fast movements through: higher = less lag. Optional, default 0.05. |
 | `track_invert_x`, `track_invert_y` | `true` reverses the direction of X or Y. Optional, default `false`. |
 | `track_detect_width` | Width in pixels the camera picture is shrunk to for face detection with YuNet; the height keeps the camera's aspect ratio. Larger = steadier, above all up/down, but slower. Optional, default 256. |
+| `track_face_crop` | YuNet only: once a face is found, search only a crop around it (2.5 face widths, shrunk to 160 pixels wide) instead of the whole picture. As steady as the whole picture at 256, with less than half the processing time. A face that fills much of the picture, or one not found in the crop, is searched in the whole picture. Optional, default true. Changed on the Config page (Face search), used right away. |
 | `track_model` | Face model: `"yunet"` or `"neuralnet"` (see [Head tracking](#head-tracking)). Optional, default `"yunet"`. |
 | `track_threads` | Processor cores the NeuralNet face model uses. Optional, default 3. All four cores are a little faster on average but give more slow frames (on a Pi 4: 1.4 % of frames over 40 ms instead of 0.5 %), because the camera and the web server need a core too. Changed on the Config page, used right away. |
 
@@ -347,6 +348,7 @@ Setting up the camera, the face model and the connections. At the top is the liv
 |---|---|
 | **Face model** | **YuNet** (default) or **NeuralNet**: NeuralNet measures nodding much better and is steadier, but needs more processing power. After a change the centre is set again; look straight ahead for a moment. With NeuralNet, **Range up/down** (Adjust page) can be about as large as left/right. |
 | **Face detection size (YuNet)** | Size the camera picture is shrunk to for finding the face. Larger = steadier, above all up/down, but more processing time (shown on the Status page). Not used by NeuralNet. |
+| **Face search (YuNet)** | **Around the face** (default): once the face is found, only the area around it is searched (dashed frame in the picture); faster, as steady. **Whole picture**: every frame searched whole, as up to 0.1.7. Not used by NeuralNet. |
 
 **Camera:** used after a restart, see [Trying restart settings](#trying-restart-settings).
 
@@ -418,6 +420,7 @@ On Linux, `jstest /dev/input/js0` (package `joystick`) shows the same.
 - **Smoothing:** a "1€ filter" smooths strongly while the head is still (no jitter) and hardly at all during fast movements (little lag).
 - **Face lost:** the joystick holds its last values for 0.5 s, then returns to the centre within 1 s.
 - **Face detection size (YuNet):** the camera picture is shrunk before the face is searched. The default 256 × 192 keeps the face points steady; at 160 × 120 the up/down value jitters about five times as much when you hold still, but processing is faster. Change it on the Config page.
+- **Face search (YuNet):** once the face is found, only a crop around it is searched: 2.5 face widths wide (YuNet needs room around the face; with 2 it gets unsteady), shrunk to 160 × 120. Measured on 147 camera frames (`tools/face_crop_bench.cpp`): as steady as the whole picture at 256 × 192 (yaw noise 0.66° against 0.72°), in 7.5 instead of 18.6 ms. When the face is not found in the crop, the same frame is searched whole; when the face is so big that the crop would be the whole picture, it is searched whole at the detection size.
 - **False faces (YuNet):** a "face" box wider than 80 % of the picture or taller than the whole picture is ignored. At some sizes the face model reports such boxes on an empty wall or in a dark room.
 - **Speed (YuNet):** on a Pi 4 at 256 × 192 processing takes about 20 ms per frame, so the tracker keeps up with the camera at 30 frames per second. At 160 × 120 it takes about 9 ms, enough for 60 frames per second.
 - **Log:** every 10 s the program writes a line like `Camera: 30.0 frames/s | Tracker: 30.0 frames/s, face 100%, processing 20.5 ms, latency 21.0 ms …`.

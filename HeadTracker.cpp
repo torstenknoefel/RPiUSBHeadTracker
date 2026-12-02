@@ -24,6 +24,7 @@ HeadTracker::HeadTracker(RPiHTCam& cam, const std::string& model_dir, TrackerSet
   const std::string model_path = model_dir + "/" + yunet_model_file;
   try {
     detector_ = cv::FaceDetectorYN::create(model_path, "", settings_.detect_size, settings_.min_score, 0.3f, 5);
+    crop_detector_ = cv::FaceDetectorYN::create(model_path, "", settings_.crop_size, settings_.min_score, 0.3f, 5);
   }
   catch (const cv::Exception& e) {
     std::cerr << "Head tracker: cannot load face model " << model_path << ": " << e.msg << std::endl;
@@ -94,8 +95,17 @@ void HeadTracker::process(const cv::Mat& frame, clock_type::time_point captured)
     std::lock_guard<std::mutex> lock(settings_mtx_);
     if (new_settings_.detect_size != settings_.detect_size)
       detector_->setInputSize(new_settings_.detect_size);
-    if (new_settings_.min_score != settings_.min_score)
+    if (new_settings_.crop_size != settings_.crop_size)
+      crop_detector_->setInputSize(new_settings_.crop_size);
+    // Crop on or off: its angles differ slightly from the whole frame's, so set the centre afresh
+    if (new_settings_.face_crop != settings_.face_crop) {
+      recentre_ = true;
+      last_box_.reset();
+    }
+    if (new_settings_.min_score != settings_.min_score) {
       detector_->setScoreThreshold(new_settings_.min_score);
+      crop_detector_->setScoreThreshold(new_settings_.min_score);
+    }
     // Other number of cores for NeuralNet: load it again with them (when next used)
     if (new_settings_.neural_threads != settings_.neural_threads && neural_) {
       neural_.reset();
@@ -113,6 +123,7 @@ void HeadTracker::process(const cv::Mat& frame, clock_type::time_point captured)
     recentre_ = true;
     if (neural_)
       neural_->reset();
+    last_box_.reset();
     std::cout << "Head tracker: face model " << model_name(model) << std::endl;
   }
 
@@ -121,10 +132,11 @@ void HeadTracker::process(const cv::Mat& frame, clock_type::time_point captured)
   FacePoints pts{};
   bool has_points = false;
   cv::Rect2f box;
+  cv::Rect search;
   if (model == FaceModel::NeuralNet)
     pose = detect_neural(frame, box);
   else
-    pose = detect_yunet(frame, box, pts, has_points);
+    pose = detect_yunet(frame, box, pts, has_points, search);
 
   ++fps_count_;
   const std::chrono::duration<double> fps_elapsed = started - fps_start_;
@@ -201,6 +213,7 @@ void HeadTracker::process(const cv::Mat& frame, clock_type::time_point captured)
     state_.box = box;
     state_.has_points = has_points;
     state_.points = pts;
+    state_.search = search;
   }
   updated_.notify_all();
 }
@@ -238,18 +251,47 @@ HeadPose HeadTracker::detect_neural(const cv::Mat& frame, cv::Rect2f& box)
   return pose;
 }
 
-HeadPose HeadTracker::detect_yunet(const cv::Mat& frame, cv::Rect2f& box, FacePoints& pts, bool& has_points)
+HeadPose HeadTracker::detect_yunet(const cv::Mat& frame, cv::Rect2f& box, FacePoints& pts, bool& has_points,
+                                   cv::Rect& search)
 {
-  // Find the face on a small copy of the frame
-  cv::Mat small, faces;
-  cv::resize(frame, small, settings_.detect_size, 0, 0, cv::INTER_AREA);
-  detector_->detect(small, faces);
+  // Where the face was in the last frame: search a crop around it (see
+  // face_search_region). Empty region: no face yet, crop off, or the face is
+  // too big for a crop to save anything.
+  bool found = false;
+  if (settings_.face_crop && last_box_) {
+    search = face_search_region(*last_box_, frame.size(), settings_.crop_size);
+    if (!search.empty())
+      found = find_face(*crop_detector_, frame, search, settings_.crop_size, box, pts);
+  }
+  // Otherwise, or not found in the crop: the whole frame, as small copy
+  if (!found) {
+    search = {};
+    found = find_face(*detector_, frame, { 0, 0, frame.cols, frame.rows }, settings_.detect_size, box, pts);
+  }
+  if (!found) {
+    last_box_.reset();
+    return {};
+  }
+  last_box_ = box;
+  has_points = true;
+  return solve_head_pose(pts, frame.size());
+}
 
-  // Best face, leaving out boxes no real face has (see plausible_face_box)
-  const double sx = double(frame.cols) / small.cols, sy = double(frame.rows) / small.rows;
+bool HeadTracker::find_face(cv::FaceDetectorYN& detector, const cv::Mat& frame, cv::Rect region,
+                            cv::Size input, cv::Rect2f& box, FacePoints& pts)
+{
+  cv::Mat small, faces;
+  cv::resize(frame(region), small, input, 0, 0, cv::INTER_AREA);
+  detector.detect(small, faces);
+
+  // Best face, leaving out boxes no real face has (see plausible_face_box);
+  // all in full-frame pixels
+  const double sx = double(region.width) / small.cols, sy = double(region.height) / small.rows;
+  const auto x = [&](float v) { return float(region.x + v * sx); };
+  const auto y = [&](float v) { return float(region.y + v * sy); };
   int best = -1;
   for (int r = 0; r < faces.rows; ++r) {
-    const cv::Rect2f b(float(faces.at<float>(r, 0) * sx), float(faces.at<float>(r, 1) * sy),
+    const cv::Rect2f b(x(faces.at<float>(r, 0)), y(faces.at<float>(r, 1)),
                        float(faces.at<float>(r, 2) * sx), float(faces.at<float>(r, 3) * sy));
     if (!plausible_face_box(b, frame.size()))
       continue;
@@ -257,13 +299,11 @@ HeadPose HeadTracker::detect_yunet(const cv::Mat& frame, cv::Rect2f& box, FacePo
       best = r;
   }
   if (best < 0)
-    return {};
+    return false;
 
-  // Head angles from the five points, in full-frame pixels
   for (int k = 0; k < 5; ++k)
-    pts[k] = { faces.at<float>(best, 4 + 2 * k) * sx, faces.at<float>(best, 5 + 2 * k) * sy };
-  box = { float(faces.at<float>(best, 0) * sx), float(faces.at<float>(best, 1) * sy),
+    pts[k] = { x(faces.at<float>(best, 4 + 2 * k)), y(faces.at<float>(best, 5 + 2 * k)) };
+  box = { x(faces.at<float>(best, 0)), y(faces.at<float>(best, 1)),
           float(faces.at<float>(best, 2) * sx), float(faces.at<float>(best, 3) * sy) };
-  has_points = true;
-  return solve_head_pose(pts, frame.size());
+  return true;
 }
