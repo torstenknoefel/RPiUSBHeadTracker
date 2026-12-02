@@ -12,13 +12,15 @@ bool write_file_safely(const std::filesystem::path& path, const std::string& tex
 
 struct RPiHTConfigData
 {
-  std::string device_path;
-  std::string ip;
-  int port;
-  uint32_t cam_height;
-  uint32_t cam_width;
-  float cam_framerate;
-  bool cam_verbose;
+  // The values of config/default.json: used when the config file is missing or
+  // cannot be read (otherwise these would be random)
+  std::string device_path = "/dev/hidg0";
+  std::string ip;  // empty = all addresses (optional in the file)
+  int port = 18080;
+  uint32_t cam_height = 480;
+  uint32_t cam_width = 640;
+  float cam_framerate = 30.0f;
+  bool cam_verbose = false;
 
   // Head tracking (all optional in the file; these are the defaults)
   double track_range_x = 20.0;   // degrees of head turn for full X deflection
@@ -35,8 +37,8 @@ struct RPiHTConfigData
   int track_threads = 3;         // processor cores NeuralNet uses; one left free for camera and
                                  // web server gives fewer slow frames (measured on a Pi 4)
 
-  bool is_saved;   // the values are the ones in the config file
-  bool is_active;  // the program runs with these values
+  bool is_saved = false;   // the values are the ones in the config file
+  bool is_active = false;  // the program runs with these values
   bool operator== (const RPiHTConfigData& other) const
   {
     return same_system(other) && same_tracking(other);

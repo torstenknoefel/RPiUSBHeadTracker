@@ -189,6 +189,22 @@ TEST_F(RPiHTConfigTest, MissingFileDoesNotThrow)
   EXPECT_NO_THROW({ RPiHTConfig config(missing); });
 }
 
+// ... and the program starts with the values of config/default.json
+TEST_F(RPiHTConfigTest, MissingFileGivesTheDefaults)
+{
+  std::string missing = dir.file("does_not_exist.json").string();
+  RPiHTConfig config(missing);
+  const auto& d = config.get_data();
+  EXPECT_EQ(d.device_path, "/dev/hidg0");
+  EXPECT_EQ(d.ip, "");
+  EXPECT_EQ(d.port, 18080);
+  EXPECT_EQ(d.cam_width, 640u);
+  EXPECT_EQ(d.cam_height, 480u);
+  EXPECT_FLOAT_EQ(d.cam_framerate, 30.0f);
+  EXPECT_FALSE(d.cam_verbose);
+  EXPECT_EQ(d.track_model, "yunet");
+}
+
 TEST_F(RPiHTConfigTest, MalformedFileDoesNotThrow)
 {
   auto bad = dir.write("bad.json", "{ this is not json").string();

@@ -103,6 +103,16 @@ repair_wifi() {
   fi
 }
 
+# true during the first start of the SD card image, before its restart into the
+# read-only system (rpi-headtracker-protect-firstboot.service): a hotspot opened
+# now would close while the user types the Wi-Fi password. At most 10 minutes
+# after the start, in case that restart never comes.
+first_start_restart_ahead() {
+  [ -x /usr/sbin/rpi-headtracker-protect ] && mountpoint -q /data \
+    && [ ! -e /var/lib/rpi-headtracker-protect/firstboot-done ] \
+    && [ "$(cut -d. -f1 /proc/uptime)" -lt 600 ]
+}
+
 lost_since=$(date +%s)
 hotspot_since=$(date +%s)
 # (the first repair 20 seconds after the start: the device is briefly "unavailable" while it starts)
@@ -140,7 +150,9 @@ while true; do
   fi
   if [ "$(active_connection)" != "$HOTSPOT" ] && [ "$state" != "100" ] \
      && [ -n "$state" ] && [ "$state" -ge 30 ]; then
-    if [ "$(saved_networks)" -eq 0 ]; then
+    if first_start_restart_ahead; then
+      note="Waiting for the restart that ends the first start, then the hotspot opens"
+    elif [ "$(saved_networks)" -eq 0 ]; then
       open_hotspot
     elif [ $((now - lost_since)) -ge "$WAIT_SAVED" ]; then
       log "No saved network joined for $WAIT_SAVED seconds"

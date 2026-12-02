@@ -8,6 +8,15 @@ set -e
 # the card still works, it just has the older script.
 SUM=/var/lib/rpi-headtracker-protect/initramfs.md5
 if [ "$1" = "configure" ]; then
+    # Installed by an update in the writable restart (rpi-headtracker-update):
+    # the boot partition is still read-only there, and the update scripts up to
+    # 0.1.3 do not change that. initramfs-tools rebuilds the initramfs after
+    # this package anyway (its files are in /usr/share/initramfs-tools), so
+    # make the boot partition writable for it.
+    if [ -e /var/lib/rpi-headtracker-update/pending ] && ! grep -q "overlayroot=tmpfs" /proc/cmdline \
+       && grep -qE '^[^ ]+ /boot/firmware [^ ]+ ([^ ]*,)?ro[, ]' /proc/mounts; then
+        mount -o remount,rw /boot/firmware || true
+    fi
     new=$(cat /usr/share/initramfs-tools/hooks/headtracker-data \
               /usr/share/initramfs-tools/scripts/local-premount/headtracker-data | md5sum | cut -d' ' -f1)
     old=$(cat "$SUM" 2>/dev/null || true)
