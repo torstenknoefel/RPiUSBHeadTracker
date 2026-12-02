@@ -272,6 +272,11 @@ do_resume() {
       curl -fsS -o /dev/null --max-time 5 https://github.com && break
       sleep 2
     done
+    # the Pi has no clock: wait for the time from the network, so the result has the right time
+    for i in $(seq 1 15); do
+      [ "$(timedatectl show -p NTPSynchronized --value 2>/dev/null)" = yes ] && break
+      sleep 2
+    done
     run_update "$mode"
   fi
 
