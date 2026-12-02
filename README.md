@@ -102,7 +102,7 @@ sudo apt install ./rpi-headtracker-wifi_*_all.deb
 The third package, `rpi-headtracker-protect`, makes the Pi safe to unplug at any time: nothing on the SD card is written while the tracker runs, so a power cut cannot damage the file systems. The SD card image has it; it is not meant for a Pi used for development.
 
 - The system partition is read-only with a RAM overlay (Raspberry Pi OS's overlay file system, the same as `raspi-config` → Performance → Overlay File System): everything written while the Pi runs (logs, temporary files) is in RAM and gone after a restart. The boot partition is read-only too.
-- What has to stay is kept on a small data partition `/data` (64 MB, ext4 with full journalling, so after a power cut a file is either the old or the new one): the tracker's settings (`/var/lib/rpi-headtracker`), the saved Wi-Fi networks (`/etc/NetworkManager/system-connections`) and the Wi-Fi from Raspberry Pi Imager (`/etc/netplan`). They are mounted from there at their usual places.
+- What has to stay is kept on a small data partition `/data` (64 MB, ext4 with full journalling, so after a power cut a file is either the old or the new one): the tracker's settings (`/var/lib/rpi-headtracker`), the saved Wi-Fi networks (`/etc/NetworkManager/system-connections`). They are mounted from there at their usual places. The Wi-Fi from Raspberry Pi Imager is written once at the first start, before the system becomes read-only, and stays in `/etc/netplan` on the system partition.
 - The first start of the image makes `/data` at the end of the card (in the initramfs, right after Raspberry Pi OS has grown the system partition), applies Imager's settings, then switches the read-only system on and restarts once.
 - Swap is in RAM only (zram).
 

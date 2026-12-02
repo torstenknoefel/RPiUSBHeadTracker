@@ -78,8 +78,35 @@ open_hotspot() {
   hotspot_since=$(date +%s)
 }
 
+# repair_wifi <device state>: the Wi-Fi device is there but not usable
+#   10 unmanaged:   NetworkManager leaves it alone (for example a configuration
+#                   for another network service): take it over
+#   20 unavailable: switched off (rfkill) or the Wi-Fi radio is off in NetworkManager
+repair_wifi() {
+  if [ "$1" = 10 ]; then
+    log "Wi-Fi $IFACE is not managed by NetworkManager: taking it over"
+    nmcli device set "$IFACE" managed yes || log "Could not take $IFACE over"
+  elif [ "$1" = 20 ]; then
+    local r
+    for r in /sys/class/rfkill/rfkill*; do
+      [ "$(cat "$r/type" 2>/dev/null)" = wlan ] || continue
+      if [ "$(cat "$r/soft" 2>/dev/null)" = 1 ]; then
+        log "Wi-Fi is switched off (rfkill): switching it on"
+        echo 0 > "$r/soft" || log "Could not switch the Wi-Fi on"
+      fi
+      [ "$(cat "$r/hard" 2>/dev/null)" = 1 ] && log "Wi-Fi is switched off by hardware (rfkill)"
+    done
+    if [ "$(nmcli radio wifi 2>/dev/null)" = disabled ]; then
+      log "Wi-Fi radio is off in NetworkManager: switching it on"
+      nmcli radio wifi on || log "Could not switch the Wi-Fi radio on"
+    fi
+  fi
+}
+
 lost_since=$(date +%s)
 hotspot_since=$(date +%s)
+# (the first repair 20 seconds after the start: the device is briefly "unavailable" while it starts)
+repaired=$(( $(date +%s) - 40 ))
 last_note=""
 while true; do
   now=$(date +%s)
@@ -104,6 +131,12 @@ while true; do
     :                                   # joining a network: wait (at most WAIT_SAVED)
   elif [ -z "$state" ] || [ "$state" -lt 30 ]; then
     note="The Wi-Fi is not usable (state ${state:-unknown})"
+    # Repair it, at most once a minute: without it neither a network nor the
+    # hotspot works, and the tracker can only be reached with a screen
+    if [ -n "$state" ] && [ $((now - repaired)) -ge 60 ]; then
+      repaired=$now
+      repair_wifi "$state"
+    fi
   fi
   if [ "$(active_connection)" != "$HOTSPOT" ] && [ "$state" != "100" ] \
      && [ -n "$state" ] && [ "$state" -ge 30 ]; then
