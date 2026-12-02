@@ -63,7 +63,7 @@
                     <div class="field border label suffix" id="password-field">
                         <input type="password" id="password" name="password" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64">
                         <label for="password">Password</label>
-                        <i id="show-password" role="button" tabindex="0" title="Show the password" aria-label="Show the password" style="cursor:pointer">visibility</i>
+                        <i id="show-password" role="button" tabindex="0" title="Show the password" aria-label="Show the password" style="cursor:pointer; z-index:2">visibility</i>
                     </div>
                     <nav class="actions">
                         <button type="submit" id="join-button"><i>wifi</i><span>Join</span></button>
@@ -232,11 +232,25 @@
             await load(true);
         });
 
-        el("show-password").addEventListener("click", () => {
-            const p = el("password");
-            const show = p.type === "password";
-            p.type = show ? "text" : "password";
-            el("show-password").textContent = show ? "visibility_off" : "visibility";
+        // Eye icon in the password field. z-index 2: BeerCSS puts the input above
+        // field icons, so a click would land in the input. BeerCSS's own script
+        // also switches the input's type when such an icon is clicked: toggling
+        // here as well would switch it back. So the wanted state is set after all
+        // click handlers have run.
+        let passwordShown = false;
+        function togglePassword() {
+            passwordShown = !passwordShown;
+            setTimeout(() => {
+                el("password").type = passwordShown ? "text" : "password";
+                const eye = el("show-password");
+                eye.textContent = passwordShown ? "visibility_off" : "visibility";
+                eye.title = passwordShown ? "Hide the password" : "Show the password";
+                eye.setAttribute("aria-label", eye.title);
+            });
+        }
+        el("show-password").addEventListener("click", togglePassword);
+        el("show-password").addEventListener("keydown", e => {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); togglePassword(); }
         });
 
         // Typed names: show the password field unless the list says the network is open
