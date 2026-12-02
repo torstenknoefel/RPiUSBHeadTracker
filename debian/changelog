@@ -1,3 +1,16 @@
+rpi-headtracker (0.1.5) unstable; urgency=medium
+
+  * First start of the SD card image: the hotspot opens after the restart
+    into the read-only system, not before (the restart closed it while the
+    Wi-Fi password was being typed).
+  * A missing or unreadable config file gives the default values instead of
+    random ones.
+  * rpi-headtracker-protect: installed by an update in the writable restart,
+    it makes the boot partition writable for the initramfs rebuild, so the
+    update from 0.1.3 works without an error.
+
+ -- Torsten Knoefel <35496159+torstenknoefel@users.noreply.github.com>  Wed, 02 Dec 2026 20:00:00 +0000
+
 rpi-headtracker (0.1.4) unstable; urgency=medium
 
   * Updates: the boot partition is writable while an update installs, so
