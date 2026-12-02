@@ -1,0 +1,14 @@
+# Installs updates: rpi-headtracker-update@tracker (the newest head tracker
+# release) or rpi-headtracker-update@system (Raspberry Pi OS updates). Started
+# from the Help page. With the read-only system on, it restarts into the
+# writable system first; rpi-headtracker-update-resume.service goes on from there.
+[Unit]
+Description=RPi head tracker: install updates (%i)
+Documentation=https://github.com/torstenknoefel/RPiUSBHeadTracker
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/rpi-headtracker/headtracker-update.sh start %i
+TimeoutStartSec=45min

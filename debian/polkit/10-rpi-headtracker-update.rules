@@ -1,0 +1,15 @@
+// Lets the head tracker (user "headtracker") start its update services from
+// the Help page: look for updates, install the newest head tracker, install
+// the system updates. Nothing else: no other services, no stopping.
+// "10-": polkit uses the first rule that decides, in file name order, and the
+// system's 50-default.rules would ask for an admin password first.
+polkit.addRule(function(action, subject) {
+  if (action.id == "org.freedesktop.systemd1.manage-units" && subject.user == "headtracker" &&
+      action.lookup("verb") == "start") {
+    var unit = action.lookup("unit");
+    if (unit == "rpi-headtracker-update-check.service" ||
+        unit == "rpi-headtracker-update@tracker.service" ||
+        unit == "rpi-headtracker-update@system.service")
+      return polkit.Result.YES;
+  }
+});

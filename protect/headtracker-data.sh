@@ -3,7 +3,7 @@
 # to survive a restart while the system is read-only:
 #   /var/lib/rpi-headtracker               the head tracker's settings
 #   /etc/NetworkManager/system-connections  the saved Wi-Fi networks
-#   /etc/netplan                            Wi-Fi set in Raspberry Pi Imager (cloud-init)
+#   /var/lib/rpi-headtracker-update         updates: the last result, one waiting for the restart
 # Each folder is copied to /data the first time and then mounted over its place
 # (bind mount), so the programs keep their usual paths.
 #
@@ -74,14 +74,12 @@ if getent passwd headtracker >/dev/null; then
   keep /var/lib/rpi-headtracker rpi-headtracker headtracker:headtracker
 fi
 keep /etc/NetworkManager/system-connections NetworkManager/system-connections
-if [ -d /etc/netplan ]; then
-  keep /etc/netplan netplan
-  # netplan's generator ran before /data was mounted: make NetworkManager's
-  # connections from the folder on /data
-  if command -v netplan >/dev/null; then
-    netplan generate || log "netplan generate failed"
-  fi
-fi
+# result of the last update and an update waiting for the restart (rpi-headtracker-update)
+keep /var/lib/rpi-headtracker-update rpi-headtracker-update
+# Not /etc/netplan: the Wi-Fi from Raspberry Pi Imager is written there once,
+# by cloud-init at the first start, while the system is still writable, so it
+# stays on the system partition. netplan reads it at the very beginning of each
+# start, before /data is mounted.
 
 log "Data partition mounted at $DATA"
 exit 0

@@ -80,3 +80,25 @@ Description: read-only system for the RPi head tracker, safe to unplug
  done the read-only system is switched on with one restart.
  "rpi-headtracker-protect off" makes the system writable again for development.
  On a Pi without the data partition it switches nothing on.
+
+Package: rpi-headtracker-update
+Architecture: all
+Depends: ca-certificates,
+         curl,
+         polkitd,
+         rpi-headtracker (>= ${source:Version}),
+         systemd,
+         util-linux,
+         ${misc:Depends}
+Description: updates for the RPi head tracker from its web page
+ Adds an Updates part to the head tracker's Help page, with two buttons: one
+ installs the newest head tracker release from GitHub, the other the
+ Raspberry Pi OS updates (security fixes among them). Once a day, and shortly
+ after each start, it looks for updates; the pages then show a notice.
+ .
+ Works with the read-only system (rpi-headtracker-protect): an update restarts
+ the Pi into the writable system, installs, switches the read-only system on
+ again and restarts once more.
+ .
+ Contains the update script, its systemd services and the permission for the
+ tracker (user "headtracker") to start them.

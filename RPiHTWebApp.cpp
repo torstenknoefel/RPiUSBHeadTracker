@@ -17,6 +17,7 @@
 #include "NeuralPose.h"
 #include "QueryParser.h"
 #include "TrackerSettings.h"
+#include "Updates.h"
 #include "WifiSetup.h"
 
 extern std::atomic_bool run;
@@ -223,6 +224,37 @@ static crow::json::wvalue wifi_json(bool with_networks)
     }
     j["networks"] = std::move(list);
   }
+  return j;
+}
+
+// Updates (Help page, notice in the status bar)
+static const Updates& updates_()
+{
+  static const Updates u;
+  return u;
+}
+
+static crow::json::wvalue update_json()
+{
+  const UpdateStatus s = updates_().status();
+  crow::json::wvalue j;
+  j["available"] = s.available;
+  j["checked"] = s.checked;
+  j["checking"] = s.checking;
+  j["tracker"]["installed"] = s.tracker_installed;
+  j["tracker"]["latest"] = s.tracker_latest;
+  j["tracker"]["new"] = s.tracker_new();
+  j["tracker"]["error"] = s.tracker_error;
+  j["system"]["updates"] = s.system_updates;
+  j["system"]["security"] = s.system_security;
+  j["system"]["error"] = s.system_error;
+  j["running"] = s.running;
+  j["step"] = s.step;
+  j["last"]["mode"] = s.last_mode;
+  j["last"]["result"] = s.last_result;
+  j["last"]["message"] = s.last_message;
+  j["last"]["time"] = s.last_time;
+  j["version"] = RPIHT_VERSION;
   return j;
 }
 
@@ -515,6 +547,28 @@ public:
           crow::json::wvalue j;
           j["ok"] = wifi_setup().forget();
           return crow::response(j);
+        });
+
+    // Updates: what the last check found, an update that runs, the last result
+    CROW_ROUTE(webapp, "/update")
+      ([]()
+        {
+          auto response = crow::response(update_json());
+          response.set_header("Cache-Control", "no-store");
+          return response;
+        });
+
+    // Starts a check ("check"), the head tracker update ("tracker") or the
+    // system updates ("system"); the answer comes right away
+    CROW_ROUTE(webapp, "/update/<string>").methods("POST"_method)
+      ([](const std::string& what)
+        {
+          std::string error;
+          const bool started = updates_().start(what, error);
+          crow::json::wvalue j = update_json();
+          j["started"] = started;
+          j["error"] = error;
+          return crow::response(started ? 200 : 500, j);
         });
 
     // Any other address. A phone on the hotspot checks for internet with

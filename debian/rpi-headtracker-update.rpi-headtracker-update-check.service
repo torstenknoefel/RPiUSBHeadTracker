@@ -1,0 +1,16 @@
+# Looks for updates (a newer head tracker release, Raspberry Pi OS updates) for
+# the Help page and the notice at the top of the pages. Started by its timer
+# and by "Check now" on the Help page.
+[Unit]
+Description=RPi head tracker: look for updates
+Documentation=https://github.com/torstenknoefel/RPiUSBHeadTracker
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/rpi-headtracker/headtracker-update.sh check
+# in the background: the head tracker comes first
+Nice=15
+IOSchedulingClass=idle
+TimeoutStartSec=10min
