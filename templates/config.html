@@ -31,9 +31,11 @@
         #overlay rect { fill: none; stroke: #4caf50; stroke-width: 2; }
         #overlay circle { fill: #ff5252; }
 
-        /* Room for the help text under a field before the next field's label
-           (BeerCSS leaves 2rem below every field; the help text needs more) */
-        .field:has(> .helper) { margin-bottom: 3.25rem; }
+        /* Help text under a field, in the normal flow: it takes the room it needs
+           at any width. (BeerCSS's .helper hangs below the field without taking
+           room, so on a phone the longer texts ran into the next field.) */
+        .field:has(+ .field-help) { margin-block-end: 0; }
+        .field-help { margin: 0.25rem 1rem 1.75rem !important; font-size: 0.8125rem; line-height: 1.4; opacity: 0.85; }
         .live-note { display: flex; align-items: center; gap: 6px; opacity: 0.85; margin: 0 0 12px 0; }
         .camera-size { display: flex; flex-wrap: wrap; gap: 0 16px; }
         /* side by side: no gap above (BeerCSS puts one between fields that follow each other) */
@@ -70,8 +72,8 @@
                     </select>
                     <label>Face model</label>
                     <i>arrow_drop_down</i>
-                    <span class="helper">NeuralNet measures nodding much better and is steadier, but keeps the processor busier. The centre is set again after a change.</span>
                 </div>
+                <p class="field-help">NeuralNet measures nodding much better and is steadier, but keeps the processor busier. The centre is set again after a change.</p>
                 <div class="field border label" id="detect_field">
                     <select id="track_detect_width" name="track_detect_width">
                         {{#track_detect_options}}
@@ -80,8 +82,8 @@
                     </select>
                     <label>Face detection size (YuNet)</label>
                     <i>arrow_drop_down</i>
-                    <span class="helper">Larger = steadier, above all up/down, but more processing time (see the Status page). Not used by NeuralNet.</span>
                 </div>
+                <p class="field-help">Larger = steadier, above all up/down, but more processing time (see the Status page). Not used by NeuralNet.</p>
                 <div class="field border label" id="threads_field">
                     <select id="track_threads" name="track_threads">
                         {{#track_threads_options}}
@@ -90,8 +92,8 @@
                     </select>
                     <label>Processor cores (NeuralNet)</label>
                     <i>arrow_drop_down</i>
-                    <span class="helper">All cores: a little faster on average, but more often a slow frame, because the camera and this web page need a core too. One core less: steadier. Not used by YuNet.</span>
                 </div>
+                <p class="field-help">All cores: a little faster on average, but more often a slow frame, because the camera and this web page need a core too. One core less: steadier. Not used by YuNet.</p>
             </fieldset>
         </form>
 
@@ -164,8 +166,8 @@
                     <div class="field border label">
                         <input type="number" id="port" name="port" value="{{port}}" placeholder=" " />
                         <label>Web server port</label>
-                        <span class="helper">After a change, open the web page at the new port.</span>
                     </div>
+                    <p class="field-help">After a change, open the web page at the new port.</p>
                 </details>
 
                 <nav>
