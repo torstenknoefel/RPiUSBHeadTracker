@@ -36,6 +36,7 @@ struct RPiHTConfigData
   std::string track_model = "yunet";  // face model: "yunet" or "neuralnet" (see NeuralPose.h)
   int track_threads = 3;         // processor cores NeuralNet uses; one left free for camera and
                                  // web server gives fewer slow frames (measured on a Pi 4)
+  bool track_face_crop = true;   // YuNet: search a crop around the last face (faster), see HeadPose.h
 
   bool is_saved = false;   // the values are the ones in the config file
   bool is_active = false;  // the program runs with these values
@@ -58,7 +59,8 @@ struct RPiHTConfigData
       && track_smoothing == other.track_smoothing && track_speed == other.track_speed
       && track_invert_x == other.track_invert_x && track_invert_y == other.track_invert_y
       && track_detect_width == other.track_detect_width && track_model == other.track_model
-      && track_threads == other.track_threads;
+      && track_threads == other.track_threads
+      && track_face_crop == other.track_face_crop;
   }
   // Copies the head tracking values of 'other'
   void copy_tracking(const RPiHTConfigData& other)
@@ -74,6 +76,7 @@ struct RPiHTConfigData
     track_detect_width = other.track_detect_width;
     track_model = other.track_model;
     track_threads = other.track_threads;
+    track_face_crop = other.track_face_crop;
   }
 };
 

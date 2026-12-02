@@ -31,20 +31,6 @@ struct Mode
   double crop = 0;  // 0: whole frame; otherwise the crop's width in face widths
 };
 
-// Region around the face of the last frame: 'scale' face widths wide, with the
-// input's aspect, centred on the face, moved (not shrunk) to lie in the frame
-static cv::Rect search_region(const cv::Rect2f& face, cv::Size frame, cv::Size input, double scale)
-{
-  int w = int(std::lround(face.width * scale));
-  int h = int(std::lround(double(w) * input.height / input.width));
-  if (w >= frame.width || h >= frame.height)
-    return { 0, 0, frame.width, frame.height };
-  const double cx = face.x + face.width / 2.0, cy = face.y + face.height / 2.0;
-  int x = std::clamp(int(std::lround(cx - w / 2.0)), 0, frame.width - w);
-  int y = std::clamp(int(std::lround(cy - h / 2.0)), 0, frame.height - h);
-  return { x, y, w, h };
-}
-
 struct Result { bool ok = false; cv::Rect2f box; HeadPose pose; };
 
 // YuNet on 'region' of 'frame', scaled to the detector's input; best plausible face
@@ -123,7 +109,10 @@ int main(int argc, char** argv)
         const auto t0 = std::chrono::steady_clock::now();
         Result r;
         if (m.crop > 0 && last) {
-          r = detect(*yn, f, search_region(*last, f.size(), m.input, m.crop), m.input);
+          cv::Rect region = face_search_region(*last, f.size(), m.input, m.crop);
+          if (region.empty())  // face too big for a crop: the whole frame
+            region = { 0, 0, f.cols, f.rows };
+          r = detect(*yn, f, region, m.input);
           if (!r.ok) {  // lost in the crop: search the whole frame (input size changes for that)
             ++whole;
             yn->setInputSize(m.input);

@@ -275,6 +275,8 @@ static crow::json::wvalue state_json(const TrackerState& s, double camera_fps)
   j["model"] = s.model;
   j["frame"]["width"] = s.frame_size.width;
   j["frame"]["height"] = s.frame_size.height;
+  if (!s.search.empty())  // YuNet searched a crop around the face, not the whole frame
+    j["search"] = crow::json::wvalue::list({ s.search.x, s.search.y, s.search.width, s.search.height });
   if (s.face) {
     j["box"] = crow::json::wvalue::list({ s.box.x, s.box.y, s.box.width, s.box.height });
     crow::json::wvalue::list points;
@@ -366,6 +368,7 @@ public:
           t.track_invert_y = form_bool(post, "track_invert_y", t.track_invert_y);
           t.track_detect_width = int(form_number(post, "track_detect_width", t.track_detect_width));
           t.track_threads = std::clamp(int(form_number(post, "track_threads", t.track_threads)), 1, 16);
+          t.track_face_crop = form_bool(post, "track_face_crop", t.track_face_crop);
           const std::string model = post.get("track_model");
           if (model == "yunet" || (model == "neuralnet" && NeuralPose::built_in()))
             t.track_model = model;
@@ -686,6 +689,8 @@ private:
                                   {"track_speed", number_text(data.track_speed)},
                                   {"track_invert_x", data.track_invert_x ? "checked" : ""},
                                   {"track_invert_y", data.track_invert_y ? "checked" : ""},
+                                  {"track_face_crop_on", data.track_face_crop ? "selected" : ""},
+                                  {"track_face_crop_off", data.track_face_crop ? "" : "selected"},
                                 });
     ctx["track_detect_options"] = detect_options(data);
     ctx["track_model_options"] = model_options(data);

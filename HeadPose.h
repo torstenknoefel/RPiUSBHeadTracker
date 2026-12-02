@@ -42,3 +42,13 @@ cv::Size detect_size_for(int width, cv::Size camera);
 // (e.g. 256x192) YuNet reports such boxes with high confidence on an empty
 // wall or a dark picture; real faces, even very close ones, stay well below.
 bool plausible_face_box(const cv::Rect2f& box, cv::Size frame);
+
+// Where to look for a face that was at 'face' in the last frame: a region
+// 'scale' face widths wide, in the aspect ratio of 'aspect' (YuNet's input for
+// the crop), centred on the face and moved (not shrunk) to lie inside the
+// frame. Empty if that region would not fit into the frame: the face is so big
+// that searching a crop saves nothing, so the whole frame is searched.
+// YuNet on such a crop is as steady as on the whole frame at 256x192 while
+// taking less than half the time (tools/face_crop_bench.cpp); with less than
+// about 2.5 face widths it gets unsteady (it needs room around the face).
+cv::Rect face_search_region(const cv::Rect2f& face, cv::Size frame, cv::Size aspect, double scale = 2.5);

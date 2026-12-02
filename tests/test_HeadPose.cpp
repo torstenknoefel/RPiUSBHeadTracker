@@ -130,3 +130,28 @@ TEST(PlausibleFaceBox, WholeFrameBoxesAreRejected)
   EXPECT_FALSE(plausible_face_box({ 0, 0, 600, 400 }, kImage));   // too wide
   EXPECT_FALSE(plausible_face_box({ 200, -40, 300, 520 }, kImage)); // taller than the frame
 }
+
+TEST(FaceSearchRegion, CentredOnTheFaceInTheGivenAspect)
+{
+  // face 100 px wide around (320, 240): 250 px wide, 4:3
+  const cv::Rect r = face_search_region({ 270, 180, 100, 120 }, { 640, 480 }, { 160, 120 });
+  EXPECT_EQ(r.width, 250);
+  EXPECT_EQ(r.height, 188);
+  EXPECT_NEAR(r.x + r.width / 2.0, 320, 1);
+  EXPECT_NEAR(r.y + r.height / 2.0, 240, 1);
+}
+
+TEST(FaceSearchRegion, MovedInsideTheFrameAtTheEdge)
+{
+  const cv::Rect r = face_search_region({ 0, 400, 100, 80 }, { 640, 480 }, { 160, 120 });
+  EXPECT_EQ(r.x, 0);
+  EXPECT_EQ(r.y + r.height, 480);
+  EXPECT_EQ(r.width, 250);
+}
+
+TEST(FaceSearchRegion, EmptyWhenTheFaceIsTooBigForACrop)
+{
+  // 290 px wide face (close to the camera): 2.5 x 290 > 640
+  EXPECT_TRUE(face_search_region({ 175, 120, 290, 330 }, { 640, 480 }, { 160, 120 }).empty());
+  EXPECT_TRUE(face_search_region({ 0, 0, 0, 0 }, { 640, 480 }, { 160, 120 }).empty());
+}

@@ -79,3 +79,15 @@ TEST(TrackerSettings, NeuralNetCores)
   d.track_threads = 99;  // more than the Pi has: HeadTracker uses all it has
   EXPECT_EQ(tracker_settings(d).neural_threads, 16);
 }
+
+TEST(TrackerSettings, FaceCrop)
+{
+  RPiHTConfigData d = config();
+  EXPECT_TRUE(tracker_settings(d).face_crop);  // on by default
+  EXPECT_EQ(tracker_settings(d).crop_size, cv::Size(160, 120));
+  d.track_face_crop = false;
+  EXPECT_FALSE(tracker_settings(d).face_crop);
+  d.cam_width = 1280;  // other aspect ratio: the crop keeps the camera's
+  d.cam_height = 720;
+  EXPECT_EQ(tracker_settings(d).crop_size, cv::Size(160, 90));
+}

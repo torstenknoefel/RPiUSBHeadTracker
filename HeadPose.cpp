@@ -62,6 +62,20 @@ cv::Size detect_size_for(int width, cv::Size camera)
   return { w, h };
 }
 
+cv::Rect face_search_region(const cv::Rect2f& face, cv::Size frame, cv::Size aspect, double scale)
+{
+  if (face.width <= 0 || face.height <= 0 || aspect.width <= 0 || aspect.height <= 0)
+    return {};
+  const int w = int(std::lround(face.width * scale));
+  const int h = int(std::lround(double(w) * aspect.height / aspect.width));
+  if (w >= frame.width || h >= frame.height)
+    return {};
+  const double cx = face.x + face.width / 2.0, cy = face.y + face.height / 2.0;
+  const int x = std::clamp(int(std::lround(cx - w / 2.0)), 0, frame.width - w);
+  const int y = std::clamp(int(std::lround(cy - h / 2.0)), 0, frame.height - h);
+  return { x, y, w, h };
+}
+
 bool plausible_face_box(const cv::Rect2f& box, cv::Size frame)
 {
   return box.width <= 0.8f * frame.width && box.height <= 1.0f * frame.height;

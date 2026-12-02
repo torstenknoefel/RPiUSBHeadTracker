@@ -18,5 +18,7 @@ TrackerSettings tracker_settings(const RPiHTConfigData& d)
   s.detect_size = detect_size_for(d.track_detect_width, cv::Size(int(d.cam_width), int(d.cam_height)));
   s.model = d.track_model == "neuralnet" ? FaceModel::NeuralNet : FaceModel::YuNet;
   s.neural_threads = std::clamp(d.track_threads, 1, 16);
+  s.face_crop = d.track_face_crop;
+  s.crop_size = detect_size_for(160, cv::Size(int(d.cam_width), int(d.cam_height)));
   return s;
 }
