@@ -1,6 +1,11 @@
 #!/bin/sh
 set -e
 
+# The initramfs without the script that makes the data partition
+if [ "$1" = "remove" ] && command -v update-initramfs >/dev/null; then
+    update-initramfs -u || echo "rpi-headtracker-protect: update-initramfs failed" >&2
+fi
+
 if [ "$1" = "purge" ]; then
     rm -rf /var/lib/rpi-headtracker-protect
     # /data and its contents (settings, Wi-Fi networks) stay
