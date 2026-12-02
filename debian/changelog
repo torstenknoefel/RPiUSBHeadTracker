@@ -1,3 +1,18 @@
+rpi-headtracker (0.1.3) unstable; urgency=medium
+
+  * New package rpi-headtracker-protect: read-only system with a RAM
+    overlay and a small data partition /data for the settings and the saved
+    Wi-Fi networks, so the Pi can be unplugged at any time. In the SD card
+    image it is switched on after the first start.
+  * New package rpi-headtracker-update: Updates on the Help page, with
+    buttons for the newest head tracker release and the Raspberry Pi OS
+    updates, a daily check and a notice at the top of the pages. Works with
+    the read-only system (restarts into the writable system to install).
+  * Wi-Fi service: a Wi-Fi device that stays unmanaged or switched off is
+    repaired, so the Pi always reaches a network or opens its hotspot.
+
+ -- Torsten Knoefel <35496159+torstenknoefel@users.noreply.github.com>  Wed, 02 Dec 2026 12:00:00 +0000
+
 rpi-headtracker (0.1.2) unstable; urgency=medium
 
   * Hotspot: Samsung phones offer the setup page by themselves (DNS answer
