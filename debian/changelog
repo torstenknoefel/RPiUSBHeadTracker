@@ -1,3 +1,13 @@
+rpi-headtracker (0.2.0) unstable; urgency=medium
+
+  * YuNet searches a crop around the face once it is found (Config page:
+    Face search, default "Around the face"): about half the processing time
+    per frame, as steady as the whole picture. The searched area shows as a
+    dashed frame in the camera picture. "Whole picture" works as before.
+  * tools/face_crop_bench.cpp: benchmark for the face search.
+
+ -- Torsten Knoefel <35496159+torstenknoefel@users.noreply.github.com>  Thu, 03 Dec 2026 12:00:00 +0000
+
 rpi-headtracker (0.1.7) unstable; urgency=medium
 
   * Config page and Wi-Fi page: the help texts under the fields no longer
