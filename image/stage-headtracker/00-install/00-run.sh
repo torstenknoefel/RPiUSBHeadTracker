@@ -21,7 +21,7 @@ grep -q '^dtoverlay=dwc2,dr_mode=peripheral' "${ROOTFS_DIR}/boot/firmware/config
 test -L "${ROOTFS_DIR}/etc/systemd/system/multi-user.target.wants/rpi-headtracker.service"
 test -L "${ROOTFS_DIR}/etc/systemd/system/multi-user.target.wants/rpi-headtracker-wifi.service"
 test -L "${ROOTFS_DIR}/etc/systemd/system/sysinit.target.wants/rpi-headtracker-data.service"
-test -L "${ROOTFS_DIR}/etc/systemd/system/multi-user.target.wants/rpi-headtracker-protect-firstboot.service"
+test -L "${ROOTFS_DIR}/etc/systemd/system/cloud-init.target.wants/rpi-headtracker-protect-firstboot.service"
 test -x "${ROOTFS_DIR}/usr/share/initramfs-tools/scripts/local-premount/headtracker-data"
 test -x "${ROOTFS_DIR}/usr/share/initramfs-tools/scripts/init-bottom/overlayroot"
 # The first start grows the system partition to the end of the card ("resize"),
