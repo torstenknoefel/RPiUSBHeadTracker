@@ -265,6 +265,8 @@ When the Pi is on no Wi-Fi network – the first time, or when the known network
 
 > **Careful:** on a Pi you reach over its Wi-Fi, a lost network makes it open the hotspot instead – it is then reachable only there (or over Ethernet).
 
+> **Security:** the web page has no login – everyone on the same network can open it. It never shows the saved Wi-Fi password. Pages of other web sites, open in a browser on the same network, can neither change anything nor read the tracker's answers: a request that changes something must come from the tracker's own pages, and the tracker answers only under its own names or an IP address (`WebGuard.h`). The hotspot is open, so the password typed on its setup page travels unencrypted; setting up the Wi-Fi in Raspberry Pi Imager avoids that.
+
 | Part | Does |
 |---|---|
 | `headtracker-wifi` service (`wifi/headtracker-wifi.sh`) | Opens the hotspot when the Pi is on no network. Before that it notes the nearby networks for the setup page (the Wi-Fi cannot search while it is a hotspot). While nobody uses the hotspot, it tries the saved networks again every 5 minutes. |
