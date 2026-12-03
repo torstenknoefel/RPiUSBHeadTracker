@@ -1,3 +1,12 @@
+rpi-headtracker (0.2.1) unstable; urgency=medium
+
+  * Web page: a request that changes something must come from the tracker's
+    own pages (pages of other web sites get 403), and the tracker answers
+    only under its own names or an IP address (DNS rebinding). WebGuard.h.
+  * README: security note (no login, open hotspot vs. Imager Wi-Fi setup).
+
+ -- Torsten Knoefel <35496159+torstenknoefel@users.noreply.github.com>  Thu, 03 Dec 2026 14:00:00 +0000
+
 rpi-headtracker (0.2.0) unstable; urgency=medium
 
   * YuNet searches a crop around the face once it is found (Config page:

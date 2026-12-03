@@ -5,7 +5,7 @@
 #   - a version tag vX.Y.Z (must match project() VERSION in CMakeLists.txt): the
 #     SD card image is built too (also when started by hand), and packages and
 #     image are attached to a GitHub release of that tag
-# Package versions get the Debian release: 0.2.0+deb12 (bookworm), 0.2.0+deb13 (trixie).
+# Package versions get the Debian release: 0.2.1+deb12 (bookworm), 0.2.1+deb13 (trixie).
 name: Package
 
 on:
