@@ -134,6 +134,7 @@ jobs:
           test -x /usr/lib/rpi-headtracker/headtracker-update.sh
           sh -n /usr/lib/rpi-headtracker/headtracker-update.sh
           grep -q 'rpi-headtracker-update@tracker.service' /usr/share/polkit-1/rules.d/10-rpi-headtracker-update.rules
+          grep -q 'rpi-headtracker-update@all.service' /usr/share/polkit-1/rules.d/10-rpi-headtracker-update.rules
           ls /usr/lib/systemd/system/rpi-headtracker-update-check.service \
              /usr/lib/systemd/system/rpi-headtracker-update-check.timer \
              /usr/lib/systemd/system/rpi-headtracker-update@.service \

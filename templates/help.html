@@ -32,6 +32,8 @@
         .about td:last-child { overflow-wrap: anywhere; }
         .upd td { padding-bottom: 12px; }
         .upd button { margin: 6px 0 0 0; }
+        .upd .checkbox { margin: 6px 0 0 0; }
+        .upd-install { margin: 0 0 12px 0; }
         .upd-running, .upd-last {
             display: flex; align-items: flex-start; gap: 12px; margin: 0 0 16px 0;
             padding: 12px; border-radius: 8px;
@@ -186,12 +188,12 @@
                     <tr>
                         <td class="readout-label">Head tracker</td>
                         <td><span id="u-tracker">–</span><br>
-                            <button class="small" id="u-tracker-btn" style="display: none"><i>download</i><span id="u-tracker-btn-text">Install</span></button></td>
+                            <label class="checkbox" id="u-tracker-pick" style="display: none"><input type="checkbox" id="u-tracker-box"><span id="u-tracker-box-text">Install</span></label></td>
                     </tr>
                     <tr>
                         <td class="readout-label">System<br><small>Raspberry Pi OS</small></td>
                         <td><span id="u-system">–</span><br>
-                            <button class="small" id="u-system-btn" style="display: none"><i>download</i><span>Install system updates</span></button></td>
+                            <label class="checkbox" id="u-system-pick" style="display: none"><input type="checkbox" id="u-system-box"><span>Install the system updates</span></label></td>
                     </tr>
                     <tr>
                         <td class="readout-label">Last checked</td>
@@ -199,8 +201,12 @@
                             <button class="small border" id="u-check-btn"><i>refresh</i><span>Check now</span></button></td>
                     </tr>
                 </table>
+                <!-- One button for what is ticked above: both in one go need only one restart cycle -->
+                <nav class="upd-install" id="u-install-row" style="display: none">
+                    <button id="u-install-btn"><i>download</i><span id="u-install-text">Install</span></button>
+                </nav>
                 <p id="u-error" class="upd-error" style="display: none"></p>
-                <p>The tracker checks for updates shortly after it starts and then once a day; the bar at the top of the pages shows when there is one. <b>Install</b> takes a few minutes and restarts the tracker: not while you drive. The system updates include the security fixes of Raspberry Pi OS.</p>
+                <p>The tracker checks for updates shortly after it starts and then once a day; the bar at the top of the pages shows when there is one. New updates are ticked; untick what you do not want now. <b>Install</b> installs the ticked ones together, takes a few minutes and restarts the tracker: not while you drive. The system updates include the security fixes of Raspberry Pi OS.</p>
             </div>
         </details>
 
@@ -334,6 +340,26 @@
         let current = null;  // the last answer of /update
         let checkAsked = 0;  // when "Check now" was pressed: the check may not have begun yet
 
+        // A checkbox for each update there is, ticked when it appears (the user
+        // may untick it); one Install button for the ticked ones
+        function offer(id, on) {
+            const pick = el(id + "-pick");
+            if (on && pick.style.display === "none") el(id + "-box").checked = true;
+            show(id + "-pick", on);
+        }
+        function picked() {
+            const tracker = el("u-tracker-pick").style.display !== "none" && el("u-tracker-box").checked;
+            const system = el("u-system-pick").style.display !== "none" && el("u-system-box").checked;
+            return tracker && system ? "all" : tracker ? "tracker" : system ? "system" : "";
+        }
+        function showInstall() {
+            const any = el("u-tracker-pick").style.display !== "none" || el("u-system-pick").style.display !== "none";
+            show("u-install-row", any);
+            const what = picked();
+            el("u-install-btn").disabled = !what;
+            el("u-install-text").textContent = what === "all" ? "Install both" : "Install";
+        }
+
         function showUpdates(u) {
             current = u;
             show("updates", u.available);
@@ -349,8 +375,8 @@
             show("u-running", busy);
             if (busy) {
                 const what = u.running || started.what;
-                el("u-running-title").textContent =
-                    what === "tracker" ? "Updating the head tracker …" : "Installing the system updates …";
+                el("u-running-title").textContent = what === "tracker" ? "Updating the head tracker …" :
+                    what === "all" ? "Updating the head tracker and the system …" : "Installing the system updates …";
                 el("u-step").textContent = u.step || "Starting …";
             }
 
@@ -359,7 +385,7 @@
                 el("u-last").className = "upd-last " + u.last.result;
                 el("u-last-icon").textContent = u.last.result === "ok" ? "check_circle" : "error";
                 el("u-last-text").textContent =
-                    (u.last.mode === "tracker" ? "Head tracker update" : "System update") +
+                    (u.last.mode === "tracker" ? "Head tracker update" : u.last.mode === "all" ? "Update" : "System update") +
                     (u.last.result === "ok" ? ": " : " did not work: ") + u.last.message +
                     (u.last.time ? " (" + ago(u.last.time) + ")" : "");
             }
@@ -376,8 +402,8 @@
                      t.latest ? " – up to date" :
                      t.error ? " – " + t.error : "");
             }
-            show("u-tracker-btn", t.new && !busy);
-            el("u-tracker-btn-text").textContent = "Install version " + t.latest;
+            offer("u-tracker", t.new && !busy);
+            el("u-tracker-box-text").textContent = "Install version " + t.latest;
 
             const s = u.system;
             el("u-system").textContent =
@@ -385,7 +411,8 @@
                 s.updates === 0 ? "Up to date" :
                 s.updates + (s.updates === 1 ? " update" : " updates") +
                 (s.security > 0 ? ", " + s.security + " of them security fixes" : "");
-            show("u-system-btn", s.updates > 0 && !busy);
+            offer("u-system", s.updates > 0 && !busy);
+            showInstall();
 
             const checking = u.checking || Date.now() - checkAsked < 5000;
             el("u-checked").textContent = checking ? "Checking now …" : u.checked ? ago(u.checked) : "Not yet";
@@ -427,13 +454,14 @@
         }
 
         const restartNote = "\n\nThe tracker restarts (with the read-only system twice) and is away for a few minutes. Do not unplug it meanwhile.";
-        el("u-tracker-btn").addEventListener("click", () => {
-            if (confirm("Install head tracker version " + current.tracker.latest + "?" + restartNote))
-                startUpdate("tracker");
-        });
-        el("u-system-btn").addEventListener("click", () => {
-            if (confirm("Install the system updates?" + restartNote))
-                startUpdate("system");
+        el("u-tracker-box").addEventListener("change", showInstall);
+        el("u-system-box").addEventListener("change", showInstall);
+        el("u-install-btn").addEventListener("click", () => {
+            const what = picked();
+            const text = what === "all" ? "head tracker version " + current.tracker.latest + " and the system updates" :
+                         what === "tracker" ? "head tracker version " + current.tracker.latest : "the system updates";
+            if (what && confirm("Install " + text + "?" + restartNote))
+                startUpdate(what);
         });
         el("u-check-btn").addEventListener("click", () => { checkAsked = Date.now(); startUpdate("check"); });
         updates();

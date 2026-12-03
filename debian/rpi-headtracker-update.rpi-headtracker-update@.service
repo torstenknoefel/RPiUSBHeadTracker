@@ -1,5 +1,6 @@
 # Installs updates: rpi-headtracker-update@tracker (the newest head tracker
-# release) or rpi-headtracker-update@system (Raspberry Pi OS updates). Started
+# release), rpi-headtracker-update@system (Raspberry Pi OS updates) or
+# rpi-headtracker-update@all (both, in one restart cycle). Started
 # from the Help page. With the read-only system on, it restarts into the
 # writable system first; rpi-headtracker-update-resume.service goes on from there.
 [Unit]

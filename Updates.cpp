@@ -94,13 +94,13 @@ namespace updates
     s.system_error = c["system_error"];
 
     auto p = parse_values(progress);
-    if (p["mode"] == "tracker" || p["mode"] == "system") {
+    if (p["mode"] == "tracker" || p["mode"] == "system" || p["mode"] == "all") {
       s.running = p["mode"];
       s.step = p["step"];
     }
 
     auto l = parse_values(last);
-    if (l["mode"] == "tracker" || l["mode"] == "system") {
+    if (l["mode"] == "tracker" || l["mode"] == "system" || l["mode"] == "all") {
       s.last_mode = l["mode"];
       s.last_result = l["result"] == "ok" ? "ok" : "failed";
       s.last_message = l["message"];
@@ -148,7 +148,7 @@ bool Updates::start(const std::string& what, std::string& error) const
   std::string unit;
   if (what == "check")
     unit = "rpi-headtracker-update-check.service";
-  else if (what == "tracker" || what == "system")
+  else if (what == "tracker" || what == "system" || what == "all")
     unit = "rpi-headtracker-update@" + what + ".service";
   else {
     error = "Unknown update: " + what;
