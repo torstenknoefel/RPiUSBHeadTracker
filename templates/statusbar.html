@@ -220,7 +220,8 @@
                 running = !!u.running;
                 const parts = [];
                 if (u.running) {
-                    parts.push((u.running === "tracker" ? "Updating the head tracker" : "Installing the system updates") +
+                    parts.push((u.running === "tracker" ? "Updating the head tracker" :
+                                u.running === "all" ? "Updating the head tracker and the system" : "Installing the system updates") +
                                " – do not unplug the tracker");
                 } else if (u.available) {
                     if (u.tracker.new) parts.push("Head tracker " + u.tracker.latest + " is available");

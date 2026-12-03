@@ -22,10 +22,10 @@ struct UpdateStatus
   int system_security = -1;
   std::string system_error;
   // an update that runs now
-  std::string running;          // "tracker", "system" or ""
+  std::string running;          // "tracker", "system", "all" (both) or ""
   std::string step;             // what it does right now
   // how the last update ended
-  std::string last_mode;        // "tracker", "system" or "" (none yet)
+  std::string last_mode;        // "tracker", "system", "all" (both) or "" (none yet)
   std::string last_result;      // "ok" or "failed"
   std::string last_message;
   int64_t last_time = 0;
@@ -54,7 +54,7 @@ public:
   Updates();
 
   UpdateStatus status() const;
-  // Starts "check", "tracker" or "system" (systemctl start --no-block); false
+  // Starts "check", "tracker", "system" or "all" (both in one go; systemctl start --no-block); false
   // and 'error' if it could not be started
   bool start(const std::string& what, std::string& error) const;
 

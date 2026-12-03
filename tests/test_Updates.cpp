@@ -69,3 +69,16 @@ TEST(UpdatesStatus, NotInstalledFromThePackage)
   const auto s = status_from(true, false, "tracker_installed=\ntracker_latest=0.1.3\n", "", "");
   EXPECT_FALSE(s.tracker_new());
 }
+
+TEST(UpdatesStatus, BothInOneGo)
+{
+  // "all": head tracker and system updates in one restart cycle
+  auto s = status_from(true, false, "", "mode=all\nstep=Installing the system updates (this takes a while)\n", "");
+  EXPECT_EQ(s.running, "all");
+  EXPECT_EQ(s.step, "Installing the system updates (this takes a while)");
+  s = status_from(true, false, "",  "",
+    "mode=all\nresult=ok\nmessage=Head tracker 0.3.2 installed; System updated (12 packages)\ntime=1764500000\n");
+  EXPECT_EQ(s.last_mode, "all");
+  EXPECT_EQ(s.last_result, "ok");
+  EXPECT_EQ(s.last_message, "Head tracker 0.3.2 installed; System updated (12 packages)");
+}

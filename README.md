@@ -116,14 +116,15 @@ To change the system (install packages, edit files), switch it off, restart, mak
 
 ### Updates from the web page
 
-The fourth package, `rpi-headtracker-update`, adds an **Updates** part to the Help page with two buttons. The SD card image has it.
+The fourth package, `rpi-headtracker-update`, adds an **Updates** part to the Help page. Each update there is gets a checkbox, ticked by default; one **Install** button installs the ticked ones. The SD card image has it.
 
 - **Head tracker:** installs the newest release from GitHub (the packages that are installed, for this Debian release: `+deb12` or `+deb13`). Not possible on a development setup that was not installed from the package.
 - **System:** installs the Raspberry Pi OS updates (`apt full-upgrade`, security fixes among them), then restarts.
+- **Both ticked:** one run installs the head tracker first, then the system updates, so with the read-only system the tracker goes through its restarts only once (`start all`). If the head tracker turns out to be up to date already, only the system updates are installed.
 - Shortly after each start and then once a day, the tracker checks for both (`rpi-headtracker-update-check.timer`; the system check uses its own package lists in RAM and leaves nothing behind). The bar at the top of every page then shows a notice when there is a new head tracker or security fixes; **Check now** checks right away.
 - With the [read-only system](#read-only-system-safe-to-unplug) on, nothing can be installed while it runs: the update switches it off and restarts, installs in the normal writable system (`rpi-headtracker-update-resume.service`), switches it on again and restarts once more. This takes a few minutes; do not unplug the Pi meanwhile. A power cut in between is picked up at the next start (after two tries the update is given up and the read-only system switched on again).
 
-The work is done as root by `/usr/lib/rpi-headtracker/headtracker-update.sh` in systemd services (`rpi-headtracker-update@tracker`, `rpi-headtracker-update@system`, `rpi-headtracker-update-check`); a polkit rule (`/usr/share/polkit-1/rules.d/10-rpi-headtracker-update.rules`) lets the program start these three and nothing else. The result of the last update is kept in `/var/lib/rpi-headtracker-update` (on `/data` with the read-only system).
+The work is done as root by `/usr/lib/rpi-headtracker/headtracker-update.sh` in systemd services (`rpi-headtracker-update@tracker`, `rpi-headtracker-update@system`, `rpi-headtracker-update@all`, `rpi-headtracker-update-check`); a polkit rule (`/usr/share/polkit-1/rules.d/10-rpi-headtracker-update.rules`) lets the program start these four and nothing else. The result of the last update is kept in `/var/lib/rpi-headtracker-update` (on `/data` with the read-only system).
 
 ### Building the packages
 

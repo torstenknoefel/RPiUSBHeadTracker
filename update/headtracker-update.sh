@@ -9,6 +9,8 @@
 #                                          head tracker release from GitHub
 #   headtracker-update.sh start system     rpi-headtracker-update@system.service: Raspberry Pi OS
 #                                          updates (apt full-upgrade), then a restart
+#   headtracker-update.sh start all        rpi-headtracker-update@all.service: both in one go (one
+#                                          restart cycle): the head tracker first, then the system
 #   headtracker-update.sh resume           rpi-headtracker-update-resume.service, at the start
 #
 # With the read-only system on (rpi-headtracker-protect), nothing can be
@@ -149,7 +151,7 @@ install_tracker() {
     arch=all
     [ "$p" = rpi-headtracker ] && arch=$(dpkg --print-architecture)
     file="${p}_${latest}+${suffix}_${arch}.deb"
-    progress tracker "Downloading $file"
+    progress "$MODE" "Downloading $file"
     if ! curl -fsSL --max-time 600 -o "$dir/$file" "https://github.com/$REPO/releases/download/v$latest/$file"; then
       rm -f "$dir/$file"
       # a package the release does not have (yet) stays as it is
@@ -157,7 +159,7 @@ install_tracker() {
       log "$file is not in release v$latest, $p stays as it is"
     fi
   done
-  progress tracker "Installing the head tracker $latest"
+  progress "$MODE" "Installing the head tracker $latest"
   apt-get -q update >/dev/null 2>&1  # for packages the new version may need
   if ! apt-get -y -q install "$dir"/*.deb > "$RUN/apt-output" 2>&1; then
     tail -n 3 "$RUN/apt-output"
@@ -168,12 +170,12 @@ install_tracker() {
 }
 
 install_system() {
-  progress system "Loading the package lists"
+  progress "$MODE" "Loading the package lists"
   if ! apt-get -q update > "$RUN/apt-output" 2>&1; then
     tail -n 3 "$RUN/apt-output"
     return 1
   fi
-  progress system "Installing the packages (this takes a while)"
+  progress "$MODE" "Installing the system updates (this takes a while)"
   if ! apt-get -y -q -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold \
        full-upgrade > "$RUN/apt-output" 2>&1; then
     tail -n 3 "$RUN/apt-output"
@@ -184,20 +186,26 @@ install_system() {
   echo "System updated ($n packages)"
 }
 
-# run_update <mode>: installs, writes the result; true if it worked
+# run_update <mode>: installs (tracker, system or all), writes the result; true if it worked
 run_update() {
+  MODE=$1
+  SYSTEM_DONE=0  # the system updates were installed (they need a restart)
   # The read-only system also mounts the boot partition read-only, and switching
   # it off leaves it so: kernel, firmware and initramfs updates write there
   if mountpoint -q /boot/firmware && ! read_only_now; then
     mount -o remount,rw /boot/firmware || log "The boot partition stays read-only"
   fi
   dpkg --configure -a >/dev/null 2>&1  # finish what a power cut may have interrupted
-  if [ "$1" = tracker ]; then
-    msg=$(install_tracker)
-  else
-    msg=$(install_system)
-  fi
-  rc=$?
+  case "$1" in
+    tracker) msg=$(install_tracker); rc=$? ;;
+    system) msg=$(install_system); rc=$?; [ $rc -eq 0 ] && SYSTEM_DONE=1 ;;
+    all)
+      # both, the system even if the head tracker did not work; one message for both
+      msg=$(install_tracker); rc=$?
+      if msg_system=$(install_system); then SYSTEM_DONE=1; else rc=1; fi
+      msg="$msg; $msg_system"
+      ;;
+  esac
   msg=$(printf '%s' "$msg" | tr '\r\n' '  ' | tr -s ' ' | cut -c1-300)
   if [ $rc -eq 0 ]; then
     finish "$1" ok "$msg"
@@ -212,21 +220,23 @@ run_update() {
 do_start() {
   mode=$1
   lock || { log "An update is running already"; exit 1; }
-  if [ "$mode" = tracker ]; then
-    progress tracker "Looking for the newest head tracker"
+  if [ "$mode" = tracker ] || [ "$mode" = all ]; then
+    progress "$mode" "Looking for the newest head tracker"
+    problem=""
     installed=$(tracker_version)
     if [ -z "$installed" ]; then
-      finish tracker failed "This head tracker was not installed from its package (development setup): update it from the source."
-      exit 1
-    fi
-    if ! latest=$(latest_release); then
-      finish tracker failed "GitHub could not be reached"
-      exit 1
-    fi
+      problem="This head tracker was not installed from its package (development setup): update it from the source."
+    elif ! latest=$(latest_release); then
+      problem="GitHub could not be reached"
     # (a file "force" in /run: install the newest release even if it is not newer, for testing)
-    if dpkg --compare-versions "$latest" le "$installed" && [ ! -e "$RUN/force" ]; then
-      finish tracker ok "The head tracker is up to date ($installed)"
-      exit 0
+    elif dpkg --compare-versions "$latest" le "$installed" && [ ! -e "$RUN/force" ]; then
+      [ "$mode" = tracker ] && { finish tracker ok "The head tracker is up to date ($installed)"; exit 0; }
+      mode=system  # all: only the system updates are left
+    fi
+    if [ -n "$problem" ]; then
+      [ "$mode" = tracker ] && { finish tracker failed "$problem"; exit 1; }
+      log "$problem - only the system updates"
+      mode=system
     fi
   fi
 
@@ -246,7 +256,7 @@ do_start() {
 
   run_update "$mode"
   rc=$?
-  if [ "$mode" = system ] && [ $rc -eq 0 ]; then
+  if [ "$SYSTEM_DONE" = 1 ]; then
     log "Restarting for the new system"
     systemctl reboot --no-block
   fi
@@ -259,7 +269,7 @@ do_resume() {
   mode=$(value "$PENDING" mode)
   tries=$(value "$PENDING" tries)
   tries=$(( ${tries:-0} + 1 ))
-  case "$mode" in tracker|system) ;; *) rm -f "$PENDING"; exit 0 ;; esac
+  case "$mode" in tracker|system|all) ;; *) rm -f "$PENDING"; exit 0 ;; esac
 
   if read_only_now; then
     # still read-only: switching off did not work, nothing can be installed
@@ -298,10 +308,10 @@ case "${1:-}" in
   check) do_check ;;
   start)
     case "${2:-}" in
-      tracker|system) do_start "$2" ;;
-      *) echo "Usage: $0 start tracker|system" >&2; exit 2 ;;
+      tracker|system|all) do_start "$2" ;;
+      *) echo "Usage: $0 start tracker|system|all" >&2; exit 2 ;;
     esac
     ;;
   resume) do_resume ;;
-  *) echo "Usage: $0 check | start tracker|system | resume" >&2; exit 2 ;;
+  *) echo "Usage: $0 check | start tracker|system|all | resume" >&2; exit 2 ;;
 esac
