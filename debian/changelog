@@ -1,3 +1,11 @@
+rpi-headtracker (0.3.1) unstable; urgency=medium
+
+  * Config page: the Access card fits a phone (it was wider than the screen).
+  * Config and Adjust pages reload after a restart they did not start: after
+    a trial ran out they showed the undone values.
+
+ -- Torsten Knoefel <35496159+torstenknoefel@users.noreply.github.com>  Thu, 03 Dec 2026 23:30:00 +0000
+
 rpi-headtracker (0.3.0) unstable; urgency=medium
 
   * Web page PIN: the pages ask for a PIN, once per device. The first PIN is
