@@ -56,6 +56,7 @@
             <a class="chip" href="#screen"><i>dashboard</i><span>What you see</span></a>
             <a class="chip" href="#tuning"><i>tune</i><span>Tuning</span></a>
             <a class="chip" href="#wifi"><i>wifi</i><span>Wi-Fi</span></a>
+            <a class="chip" href="#access"><i>key</i><span>PIN</span></a>
             <a class="chip" href="#updates" id="updates-chip" style="display: none"><i>system_update_alt</i><span>Updates</span></a>
             <a class="chip" href="#trouble"><i>build</i><span>Problems</span></a>
             <a class="chip" href="#about"><i>info</i><span>About</span></a>
@@ -148,6 +149,21 @@
                 <p>If the password was wrong, the tracker's own Wi-Fi comes back after about a minute, and the setup page says what went wrong.</p>
                 <p>To move to another network, use <b>Change Wi-Fi</b> on <a href="/config" class="link">Config</a>. <b>Forget</b> there makes the tracker open its own Wi-Fi again.</p>
                 <p>The tracker cannot join company networks that need a user name, or old WEP networks.</p>
+            </div>
+        </details>
+
+        <details class="help-section" id="access">
+            <summary><i>key</i>PIN and sign-in<i class="chev">expand_more</i></summary>
+            <div class="body">
+                <p>These pages ask for a PIN, so that others on your network cannot change the tracker. Each device (phone, PC) asks only once: it then stays signed in until it is unused for a year.</p>
+                <ul>
+                    <li>The first PIN is <b>1234</b>. Right after signing in with it, choose your own PIN of 4 to 8 digits.</li>
+                    <li><b>Change PIN</b> on <a href="/config#access" class="link">Config</a> sets a new one. All other devices then have to sign in again with it, so a lost phone is locked out.</li>
+                    <li>Config also lists the signed-in devices: <b>Sign out</b> signs out one of them.</li>
+                    <li>After 5 wrong PINs, each further try has to wait, from 30 seconds up to an hour.</li>
+                    <li>The joystick works without signing in; only these pages need it.</li>
+                </ul>
+                <p><b>Forgot the PIN?</b> Take the SD card out, put an empty file named <code>reset-pin</code> on its boot partition (the part a PC can read) and start the tracker with it. The PIN is then 1234 again and every device has to sign in again; the file is removed.</p>
             </div>
         </details>
 

@@ -19,6 +19,7 @@
 #include "TrackerSettings.h"
 #include "Updates.h"
 #include "WebGuard.h"
+#include "Auth.h"
 #include "WifiSetup.h"
 
 extern std::atomic_bool run;
@@ -195,36 +196,146 @@ static WifiSetup& wifi_setup()
 // portal.html, only the Wi-Fi settings
 static const char* const hotspot_setup_url = "http://10.42.0.1/portal";
 
-// Runs before every request (see WebGuard.h): a page of another web site must
-// not change anything, and the tracker answers only under its own names.
-// Another name on a page request: a phone on the hotspot checking for internet
-// ("connectivitycheck.gstatic.com/generate_204"); it is sent to the setup page,
-// so it opens that page by itself.
-struct OwnPagesOnly
+// The PIN login (see Auth.h). One for the whole program, like the Wi-Fi: the web
+// app starts again with every restart. The first call gives its file.
+static Auth& auth(const std::string& file = {})
 {
-  struct context {};
+  static Auth a(file);
+  return a;
+}
 
-  void before_handle(crow::request& req, crow::response& res, context&)
+static int64_t now_s()
+{
+  return std::chrono::duration_cast<std::chrono::seconds>(
+    std::chrono::system_clock::now().time_since_epoch()).count();
+}
+
+// The cookie with a device's token: a year (renewed while the device is in use),
+// not readable by scripts, and not sent with requests from other web sites.
+// Cookies do not depend on the port, so it also works after a port change.
+static const char* const token_cookie = "ht_token";
+
+static std::string token_cookie_header(const std::string& token)
+{
+  return std::string(token_cookie) + "=" + token + "; Path=/; Max-Age=" + std::to_string(Auth::token_lifetime)
+         + "; HttpOnly; SameSite=Lax";
+}
+
+static std::string clear_cookie_header()
+{
+  return std::string(token_cookie) + "=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax";
+}
+
+// Where to go after the login: only an address on this tracker ("/config"),
+// never another site ("//example.com", "https://...")
+static std::string safe_next(const std::string& next)
+{
+  if (next.empty() || next[0] != '/' || next.rfind("//", 0) == 0 || next.find('\\') != std::string::npos)
+    return "/";
+  return next;
+}
+
+static std::string url_encode(const std::string& s)
+{
+  static const char* const digits = "0123456789ABCDEF";
+  std::string out;
+  for (const unsigned char c : s) {
+    if (std::isalnum(c) || c == '/' || c == '-' || c == '_' || c == '.' || c == '~')
+      out += char(c);
+    else {
+      out += '%';
+      out += digits[c >> 4];
+      out += digits[c & 15];
+    }
+  }
+  return out;
+}
+
+// A browser opening a page (not a script of a page asking for data)
+static bool page_request(const crow::request& req)
+{
+  return req.method == "GET"_method && req.get_header_value("Accept").find("text/html") != std::string::npos;
+}
+
+// Runs before every request.
+// 1. Other web sites (see WebGuard.h): a page of another web site must not
+//    change anything, and the tracker answers only under its own names.
+//    Another name on a page request: a phone on the hotspot checking for
+//    internet ("connectivitycheck.gstatic.com/generate_204"); it is sent to the
+//    setup page, so it opens that page by itself.
+// 2. The PIN login (see Auth.h): without a valid token, pages go to the login
+//    page and data requests get 401 (the pages then open the login page, see
+//    head.html). Open to everyone: the login page, styles and pictures, and the
+//    saved/in-use state (/status: after a port change the page asks the new
+//    port before it has a cookie there). While the PIN is still 1234, also the
+//    Wi-Fi setup on the hotspot, so the first setup needs no PIN.
+struct Gate
+{
+  struct context
+  {
+    std::string device;  // the signed-in device ("" = none)
+    std::string token;
+    bool renew = false;  // send the cookie again: the year starts again
+  };
+
+  void before_handle(crow::request& req, crow::response& res, context& ctx)
   {
     const bool changes = req.method != "GET"_method && req.method != "HEAD"_method
                          && req.method != "OPTIONS"_method;
     const auto verdict = web_guard::check(changes, req.get_header_value("Host"), req.get_header_value("Origin"),
                                           req.get_header_value("Referer"), host_name());
-    if (verdict == web_guard::Verdict::allowed)
+    if (verdict != web_guard::Verdict::allowed) {
+      if (verdict == web_guard::Verdict::foreign_host && !changes) {
+        res.code = 302;
+        res.set_header("Location", hotspot_setup_url);
+      }
+      else {
+        res.code = 403;
+        res.body = "Only the head tracker's own pages can change its settings.";
+      }
+      res.set_header("Cache-Control", "no-store");
+      res.end();
       return;
-    if (verdict == web_guard::Verdict::foreign_host && !changes) {
+    }
+
+    const std::string& path = req.url;
+    if (path == "/login" || path == "/status" || path.rfind("/static/", 0) == 0)
+      return;
+    const bool first_setup = auth().pin_is_default();
+    if (first_setup && (path == "/portal" || path == "/wifi" || path == "/wifi/join"))
+      return;
+
+    ctx.token = Auth::cookie_value(req.get_header_value("Cookie"), token_cookie);
+    const Auth::Check c = auth().check(ctx.token, now_s());
+    if (!c.device.empty()) {
+      ctx.device = c.device;
+      ctx.renew = c.renew;
+      // Still the PIN 1234: every page leads to the page for a new PIN
+      if (first_setup && page_request(req) && path != "/pin") {
+        res.code = 303;
+        res.set_header("Location", "/pin");
+        res.set_header("Cache-Control", "no-store");
+        res.end();
+      }
+      return;
+    }
+    if (page_request(req)) {
       res.code = 302;
-      res.set_header("Location", hotspot_setup_url);
+      res.set_header("Location", "/login?next=" + url_encode(req.raw_url));
     }
     else {
-      res.code = 403;
-      res.body = "Only the head tracker's own pages can change its settings.";
+      res.code = 401;
+      res.body = "Please sign in with the PIN.";
     }
     res.set_header("Cache-Control", "no-store");
     res.end();
   }
 
-  void after_handle(crow::request&, crow::response&, context&) {}
+  void after_handle(crow::request&, crow::response& res, context& ctx)
+  {
+    if (ctx.renew && !ctx.device.empty())
+      res.add_header("Set-Cookie", token_cookie_header(ctx.token));
+  }
 };
 
 // Wi-Fi state, nearby networks and the last join as JSON for the setup page
@@ -328,6 +439,12 @@ public:
     : config_(config), tracker_(tracker), trial_(trial)
   {
     running_ = config_.get_data();  // the program has just started with these values
+    // PIN and signed-in devices: next to the config file (/var/lib/rpi-headtracker/auth)
+    {
+      const std::string cfg = config_.file_path();
+      const auto slash = cfg.rfind('/');
+      auth(slash == std::string::npos ? "auth" : cfg.substr(0, slash) + "/auth");
+    }
     if (!config_.read_saved(saved_))
       saved_ = running_;
 
@@ -607,7 +724,138 @@ public:
           return crow::response(started ? 200 : 500, j);
         });
 
-    // Any other address (other host names never get here: see OwnPagesOnly)
+    // Login page: the PIN once per device (see Auth.h and Gate)
+    CROW_ROUTE(webapp, "/login")
+      .methods("GET"_method, "POST"_method) ([this](const crow::request& req)
+        {
+          const int64_t now = now_s();
+          std::string next, error;
+          int64_t wait = 0;
+          if (req.method == "POST"_method) {
+            QueryParser post(req.body);
+            next = safe_next(post.get("next"));
+            const Auth::Login l = auth().login(post.get("pin"), Auth::device_name(req.get_header_value("User-Agent")), now);
+            if (l.ok) {
+              crow::response res(303);
+              res.set_header("Location", auth().pin_is_default() ? "/pin" : next);
+              res.add_header("Set-Cookie", token_cookie_header(l.token));
+              res.set_header("Cache-Control", "no-store");
+              return res;
+            }
+            wait = l.wait;
+            if (wait == 0)
+              error = "Wrong PIN.";
+          }
+          else {
+            const char* n = req.url_params.get("next");
+            next = safe_next(n ? n : "/");
+            // Already signed in on this device: straight on
+            const std::string token = Auth::cookie_value(req.get_header_value("Cookie"), token_cookie);
+            if (!auth().check(token, now).device.empty()) {
+              crow::response res(303);
+              res.set_header("Location", next);
+              return res;
+            }
+            wait = auth().wait(now);
+          }
+          auto page = crow::mustache::load("login.html");
+          crow::mustache::context ctx({ {"title", "Sign in"} });
+          ctx["next"] = next;
+          ctx["error"] = error;
+          ctx["wait"] = int(wait);
+          ctx["first"] = auth().pin_is_default();
+          auto res = crow::response(page.render(ctx));
+          res.set_header("Cache-Control", "no-store");
+          return res;
+        });
+
+    // Page for a new PIN: right after the first login (PIN still 1234), or from
+    // the Config page. A new PIN signs out all other devices.
+    CROW_ROUTE(webapp, "/pin")
+      .methods("GET"_method, "POST"_method) ([this](const crow::request& req)
+        {
+          std::string error;
+          bool done = false;
+          const bool first = auth().pin_is_default();
+          if (req.method == "POST"_method) {
+            QueryParser post(req.body);
+            const std::string pin = post.get("pin");
+            if (pin != post.get("pin2"))
+              error = "The two new PINs are not the same.";
+            else {
+              const std::string& device = webapp.get_context<Gate>(req).device;
+              switch (auth().change_pin(post.get("current"), pin, device, now_s())) {
+              case Auth::Change::ok: done = true; break;
+              case Auth::Change::wrong_pin: error = "The current PIN is wrong."; break;
+              case Auth::Change::invalid: error = "The new PIN must have 4 to 8 digits."; break;
+              case Auth::Change::is_default: error = "Please choose a PIN other than 1234."; break;
+              case Auth::Change::wait:
+                error = "Too many wrong PINs. Please try again in " + std::to_string(auth().wait(now_s())) + " seconds.";
+                break;
+              }
+            }
+          }
+          auto page = crow::mustache::load("pin.html");
+          crow::mustache::context ctx({ {"title", "PIN"} });
+          ctx["first"] = first;
+          ctx["error"] = error;
+          ctx["done"] = done;
+          auto res = crow::response(page.render(ctx));
+          res.set_header("Cache-Control", "no-store");
+          return res;
+        });
+
+    // Signed-in devices for the Config page
+    CROW_ROUTE(webapp, "/devices")
+      ([this](const crow::request& req)
+        {
+          const std::string& own = webapp.get_context<Gate>(req).device;
+          crow::json::wvalue::list list;
+          for (const auto& d : auth().devices()) {
+            crow::json::wvalue o;
+            o["id"] = d.id;
+            o["name"] = d.name;
+            o["created"] = d.created;
+            o["last_used"] = d.last_used;
+            o["this"] = d.id == own;
+            list.push_back(std::move(o));
+          }
+          crow::json::wvalue j;
+          j["devices"] = std::move(list);
+          auto res = crow::response(j);
+          res.set_header("Cache-Control", "no-store");
+          return res;
+        });
+
+    // Signs out one device (Config page); this device: also its cookie goes
+    CROW_ROUTE(webapp, "/devices/<string>/signout").methods("POST"_method)
+      ([this](const crow::request& req, const std::string& id)
+        {
+          const bool own = id == webapp.get_context<Gate>(req).device;
+          if (own)
+            webapp.get_context<Gate>(req).renew = false;  // the cookie goes, it is not sent again
+          crow::json::wvalue j;
+          j["ok"] = auth().sign_out(id);
+          j["this"] = own;
+          auto res = crow::response(j);
+          if (own)
+            res.add_header("Set-Cookie", clear_cookie_header());
+          return res;
+        });
+
+    // Signs out this device (Config page)
+    CROW_ROUTE(webapp, "/logout").methods("POST"_method)
+      ([this](const crow::request& req)
+        {
+          auth().sign_out(webapp.get_context<Gate>(req).device);
+          webapp.get_context<Gate>(req).renew = false;
+          crow::response res(303);
+          res.set_header("Location", "/login");
+          res.add_header("Set-Cookie", clear_cookie_header());
+          return res;
+        });
+
+    // Any other address (other host names never get here: see Gate)
     CROW_CATCHALL_ROUTE(webapp)
       ([](const crow::request&, crow::response& res)
         {
@@ -786,7 +1034,7 @@ private:
   // Start time of this web app in ms: a new value after every restart
   const int64_t instance_ = std::chrono::duration_cast<std::chrono::milliseconds>(
     std::chrono::system_clock::now().time_since_epoch()).count();
-  crow::App<OwnPagesOnly> webapp;
+  crow::App<Gate> webapp;
   std::future<void> _a;
 };
 

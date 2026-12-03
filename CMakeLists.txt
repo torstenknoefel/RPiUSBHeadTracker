@@ -10,10 +10,10 @@ if (POLICY CMP0141)
 endif()
 
 # The version shown on the Help page; release tags must match it (vX.Y.Z)
-project (RPiUSBHeadTracker VERSION 0.2.1 LANGUAGES CXX)
+project (RPiUSBHeadTracker VERSION 0.3.0 LANGUAGES CXX)
 add_compile_definitions(ASIO_STANDALONE)
 # Add source to this project's executable.
-add_executable (RPiUSBHeadTracker "RPiUSBHeadTracker.cpp" "RPiUSBHeadTracker.h" "USBJoystick.h" "USBJoystick.cpp" "RPiHTWebServer.cpp" "RPiHTConfig.h" "RPiHTConfig.cpp" "RPiHTWebApp.h" "RPiHTWebApp.cpp" "QueryParser.h" "QueryParser.cpp"  "RPiHTCam.cpp" "RPiHTCam.h" "CmdParser.h" "HeadTracker.h" "HeadTracker.cpp" "TrackerSettings.h" "TrackerSettings.cpp" "Trial.h" "Trial.cpp" "HeadPose.h" "HeadPose.cpp" "NeuralPose.h" "NeuralPose.cpp" "NeuralPoseMath.h" "NeuralPoseMath.cpp" "JoystickMapping.h" "JoystickMapping.cpp" "OneEuroFilter.h" "Command.h" "Command.cpp" "WifiSetup.h" "WifiSetup.cpp" "Updates.h" "Updates.cpp" "WebGuard.h" "WebGuard.cpp")
+add_executable (RPiUSBHeadTracker "RPiUSBHeadTracker.cpp" "RPiUSBHeadTracker.h" "USBJoystick.h" "USBJoystick.cpp" "RPiHTWebServer.cpp" "RPiHTConfig.h" "RPiHTConfig.cpp" "RPiHTWebApp.h" "RPiHTWebApp.cpp" "QueryParser.h" "QueryParser.cpp"  "RPiHTCam.cpp" "RPiHTCam.h" "CmdParser.h" "HeadTracker.h" "HeadTracker.cpp" "TrackerSettings.h" "TrackerSettings.cpp" "Trial.h" "Trial.cpp" "HeadPose.h" "HeadPose.cpp" "NeuralPose.h" "NeuralPose.cpp" "NeuralPoseMath.h" "NeuralPoseMath.cpp" "JoystickMapping.h" "JoystickMapping.cpp" "OneEuroFilter.h" "Command.h" "Command.cpp" "WifiSetup.h" "WifiSetup.cpp" "Updates.h" "Updates.cpp" "WebGuard.h" "WebGuard.cpp" "Auth.h" "Auth.cpp")
 
 if (CMAKE_VERSION VERSION_GREATER 3.12)
   set_property(TARGET RPiUSBHeadTracker PROPERTY CXX_STANDARD 20)
@@ -211,7 +211,7 @@ add_custom_target(staticfiles
 add_dependencies( RPiUSBHeadTracker staticfiles)
 
 # No OpenSSL: the web server has no HTTPS (Crow without CROW_ENABLE_SSL)
-target_link_libraries(${PROJECT_NAME} PRIVATE ${OpenCV_LIBS} liblccv Crow::Crow taocpp::config)
+target_link_libraries(${PROJECT_NAME} PRIVATE ${OpenCV_LIBS} liblccv Crow::Crow taocpp::config crypt)
 target_compile_definitions(${PROJECT_NAME} PRIVATE RPIHT_VERSION="${PROJECT_VERSION}")
 if (RPIHT_HAVE_NEURALNET)
   target_compile_definitions(${PROJECT_NAME} PRIVATE RPIHT_HAVE_NEURALNET=1)
@@ -226,7 +226,8 @@ endif()
 #   bin/RPiUSBHeadTracker
 #   share/rpi-headtracker/   templates, static (with vendor), models, default.json
 #   lib/rpi-headtracker/     ONNX Runtime (private: found through the program's RPATH),
-#                            headtracker_device.sh, headtracker-wifi.sh, headtracker-portal.sh
+#                            headtracker_device.sh, headtracker-pin-reset.sh,
+#                            headtracker-wifi.sh, headtracker-portal.sh
 # The Debian packages split these files (debian/*.install): the Wi-Fi scripts go
 # into rpi-headtracker-wifi, which also takes its config files from wifi/ and debian/.
 # Not distribution-wide lib/<arch>: ONNX Runtime is the project's own copy.
@@ -243,7 +244,7 @@ install(FILES static/colors.css static/fonts.css static/logo.svg static/carbon-t
 install(DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/static/vendor" DESTINATION "${RPIHT_SHARE_DIR}/static")
 install(DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/models" DESTINATION "${RPIHT_SHARE_DIR}")
 install(FILES config/default.json DESTINATION "${RPIHT_SHARE_DIR}")
-install(PROGRAMS headtracker_device.sh wifi/headtracker-wifi.sh wifi/headtracker-portal.sh
+install(PROGRAMS headtracker_device.sh headtracker-pin-reset.sh wifi/headtracker-wifi.sh wifi/headtracker-portal.sh
         DESTINATION "${RPIHT_LIB_DIR}")
 if (RPIHT_HAVE_NEURALNET)
   # The library under the name the program asks for (its soname, libonnxruntime.so.1),

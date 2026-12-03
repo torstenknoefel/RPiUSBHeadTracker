@@ -7,3 +7,7 @@
 
 # SD card images built locally with image/build.sh
 /deploy
+
+# PIN and signed-in devices of a development run (next to the config file, see Auth.h)
+/auth
+/auth.new

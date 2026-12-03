@@ -1,3 +1,19 @@
+rpi-headtracker (0.3.0) unstable; urgency=medium
+
+  * Web page PIN: the pages ask for a PIN, once per device. The first PIN is
+    1234; right after signing in with it the user chooses their own (4 to 8
+    digits). A device stays signed in until it is unused for a year (renewed
+    monthly while in use). Config -> Access lists the signed-in devices, signs
+    them out and changes the PIN; a new PIN signs out all other devices.
+    After 5 wrong PINs each further try waits (30 s doubling, up to an hour).
+    PIN as salted yescrypt hash, tokens as SHA-256, in
+    /var/lib/rpi-headtracker/auth. Auth.h.
+  * Forgotten PIN: a file "reset-pin" on the boot partition puts back 1234
+    at the next start (headtracker-pin-reset.sh, ExecStartPre as root).
+  * Build-Depends: libcrypt-dev.
+
+ -- Torsten Knoefel <35496159+torstenknoefel@users.noreply.github.com>  Thu, 03 Dec 2026 18:00:00 +0000
+
 rpi-headtracker (0.2.1) unstable; urgency=medium
 
   * Web page: a request that changes something must come from the tracker's
