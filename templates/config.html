@@ -157,6 +157,17 @@
             </nav>
         </fieldset>
 
+        <!-- PIN and signed-in devices (see Auth.h); the list comes from /devices -->
+        <fieldset class="border round label" id="access">
+            <legend>Access <a href="/help#access" class="help-link" title="Help: PIN" aria-label="Help: PIN"><i>help</i></a></legend>
+            <p class="small-text">This page asks for the PIN once per device. A device stays signed in until it is unused for a year, or until the PIN is changed.</p>
+            <ul class="list border" id="devices"></ul>
+            <nav class="right-align">
+                <form method="post" action="/logout"><button type="submit" class="border"><i>logout</i><span>Sign out</span></button></form>
+                <a class="button" href="/pin"><i>key</i><span>Change PIN</span></a>
+            </nav>
+        </fieldset>
+
         <!-- Joystick device and web server: used after a restart -->
         <form action="/config" method="post">
             <input type="hidden" name="section" value="connection" />
@@ -211,6 +222,45 @@
                     : "Not on a network right now.";
             } catch (e) { /* the bar shows the lost connection */ }
         })();
+
+        // Signed-in devices, each with "Sign out"
+        function when(t) {
+            if (!t) return "–";
+            return new Date(t * 1000).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+        }
+        async function loadDevices() {
+            try {
+                const r = await fetch("/devices", { cache: "no-store" });
+                if (!r.ok) return;
+                const list = el("devices");
+                list.replaceChildren();
+                for (const d of (await r.json()).devices) {
+                    const li = document.createElement("li");
+                    const icon = document.createElement("i");
+                    icon.textContent = /Android|iPhone/.test(d.name) ? "smartphone" : /iPad/.test(d.name) ? "tablet" : "computer";
+                    const text = document.createElement("div");
+                    text.className = "max";
+                    const name = document.createElement("div");
+                    name.textContent = d.name + (d.this ? " (this device)" : "");
+                    const info = document.createElement("div");
+                    info.className = "small-text";
+                    info.textContent = "Signed in " + when(d.created) + ", last used " + when(d.last_used);
+                    text.append(name, info);
+                    const out = document.createElement("button");
+                    out.className = "border small";
+                    out.title = "Sign out this device";
+                    out.innerHTML = "<i>logout</i><span>Sign out</span>";
+                    out.addEventListener("click", async () => {
+                        const s = await fetch("/devices/" + encodeURIComponent(d.id) + "/signout", { method: "POST" });
+                        if (s.ok && (await s.json()).this) location.href = "/login";
+                        else loadDevices();
+                    });
+                    li.append(icon, text, out);
+                    list.appendChild(li);
+                }
+            } catch (e) { /* the bar shows the lost connection */ }
+        }
+        loadDevices();
 
         // Load the next picture only when the previous one has arrived, at most
         // about 10 per second. Requests never pile up on a slow connection, and

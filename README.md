@@ -265,7 +265,7 @@ When the Pi is on no Wi-Fi network – the first time, or when the known network
 
 > **Careful:** on a Pi you reach over its Wi-Fi, a lost network makes it open the hotspot instead – it is then reachable only there (or over Ethernet).
 
-> **Security:** the web page has no login – everyone on the same network can open it. It never shows the saved Wi-Fi password. Pages of other web sites, open in a browser on the same network, can neither change anything nor read the tracker's answers: a request that changes something must come from the tracker's own pages, and the tracker answers only under its own names or an IP address (`WebGuard.h`). The hotspot is open, so the password typed on its setup page travels unencrypted; setting up the Wi-Fi in Raspberry Pi Imager avoids that.
+> **Security:** the web page asks for a PIN (see [PIN and sign-in](#pin-and-sign-in)). It never shows the saved Wi-Fi password. Pages of other web sites, open in a browser on the same network, can neither change anything nor read the tracker's answers: a request that changes something must come from the tracker's own pages, and the tracker answers only under its own names or an IP address (`WebGuard.h`). The hotspot is open, so the password typed on its setup page travels unencrypted; setting up the Wi-Fi in Raspberry Pi Imager avoids that.
 
 | Part | Does |
 |---|---|
@@ -281,6 +281,19 @@ Joining a network keeps the old connection to the same network until the new one
 ## The web interface
 
 Open `http://<address of the Pi>:18080` in a browser on the PC or on a phone in the same network. The menu on the left switches between the pages. On a phone the menu moves to the bottom of the screen.
+
+### PIN and sign-in
+
+The pages ask for a PIN, so that others on the same network cannot change the tracker (`Auth.*`, the gate in `RPiHTWebApp.cpp`):
+
+- The first PIN is **1234**. Right after signing in with it, every page leads to **Choose your PIN** (4 to 8 digits, not 1234).
+- Each device (browser) signs in once and gets a random token as a cookie (`HttpOnly`, `SameSite=Lax`). It stays valid until the device is unused for a year; a device in use gets the year renewed once a month, so it never has to sign in again.
+- **Config → Access** lists the signed-in devices (with **Sign out** for each), signs out this one, and has **Change PIN**. A new PIN signs out all other devices.
+- After 5 wrong PINs each further try waits, from 30 seconds doubling up to an hour.
+- The tracker keeps the PIN only as a salted yescrypt hash (libcrypt) and the tokens only as SHA-256 hashes, in `/var/lib/rpi-headtracker/auth` (readable only by the tracker).
+- Open without a PIN: the login page, styles and pictures, `/status` (asked by a page after a port change), and while the PIN is still 1234 the Wi-Fi setup on the hotspot (`/portal`), so the first setup needs no PIN.
+- **Forgotten PIN:** put a file `reset-pin` on the SD card's boot partition and start the tracker: `headtracker-pin-reset.sh` (run as root before the tracker starts) deletes the auth file and the reset file. The PIN is 1234 again and every device has to sign in again. With a development setup (`install_service.sh`), delete `auth` next to the config file instead.
+- Data requests without a valid token get 401; the pages then open the login page by themselves (`templates/head.html`).
 
 The pages follow Material Design 3 (with [BeerCSS](https://www.beercss.com)). The colours are a Material 3 scheme made from racing red (`#e8412b`) in `static/colors.css`, with a light and a dark version; the browser's or the system's setting picks one. Numbers are shown in Barlow Condensed italic, like a timing screen. The logo (`static/logo.svg`) is a racing helmet with a double arrow for turning the head both ways; the helmet is the Material Symbols icon `sports_motorsports` (Apache 2.0), the same one the Help page uses for "In your sim".
 
@@ -407,7 +420,7 @@ Short help for using the tracker, in parts that open with a click (the chips at 
 
 The **?** next to a heading on the other pages opens the matching part, for example `/help#tuning` from Adjust.
 
-The version is set in `project()` in `CMakeLists.txt` (now 0.2.1); release tags must match it.
+The version is set in `project()` in `CMakeLists.txt` (now 0.3.0); release tags must match it.
 
 ## Checking the joystick on the PC
 
@@ -482,6 +495,8 @@ GitHub Actions (`.github/workflows/ci.yml`) builds the program and runs these te
 | `RPiHTConfig.*` | Reads and writes the config file (saving is power-cut safe). |
 | `config/default.json` | Config file to start from. |
 | `QueryParser.*` | Reads the values sent by the Config form. |
+| `Auth.*`, `headtracker-pin-reset.sh` | PIN login for the web page: PIN hash, device tokens, the wait after wrong PINs; the reset for a forgotten PIN. |
+| `WebGuard.*` | Keeps other web sites away from the web page (Host and Origin checks). |
 | `templates/`, `static/` | Web pages and style sheets. |
 | `headtracker_device.sh` | Creates the USB joystick. |
 | `install_service.sh`, `service/` | Start at boot and after a crash (systemd). |

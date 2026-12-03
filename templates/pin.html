@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!-- New PIN: right after the first login (the PIN is still 1234: every page
+     leads here, no menu), or from the Config page (with the current PIN). -->
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    {{> head.html}}
+    <style>
+        .pin-head { display: flex; align-items: center; gap: 16px; margin: 16px 0 24px 0; }
+        .pin-head h5 { margin: 0; }
+        .pin-box { max-width: 420px; }
+    </style>
+</head>
+<body>
+    {{^first}}{{> menu.html}}{{/first}}
+    <main class="responsive">
+        <header class="pin-head">
+            <img src="/static/logo.svg" class="circle extra" alt="">
+            <div>
+                <h5>Head Tracker</h5>
+                <div>{{#first}}Choose your PIN{{/first}}{{^first}}Change PIN{{/first}}</div>
+            </div>
+        </header>
+
+        {{#done}}
+        <div class="pin-box">
+            <p><i>check_circle</i> The new PIN is set. Other devices that were signed in have to sign in again with it.</p>
+            <nav><a class="button" href="{{#first}}/{{/first}}{{^first}}/config#access{{/first}}"><i>arrow_forward</i><span>Continue</span></a></nav>
+        </div>
+        {{/done}}
+        {{^done}}
+        <form method="post" action="/pin" class="pin-box">
+            {{#first}}<p>Anyone on your network could sign in with <b>1234</b>. Please choose your own PIN of 4 to 8 digits.</p>{{/first}}
+            {{^first}}
+            <div class="field border label">
+                <input type="password" id="current" name="current" inputmode="numeric" autocomplete="current-password"
+                       maxlength="8" placeholder=" " required>
+                <label for="current">Current PIN</label>
+            </div>
+            {{/first}}
+            <div class="field border label">
+                <input type="password" id="pin" name="pin" inputmode="numeric" autocomplete="new-password"
+                       minlength="4" maxlength="8" pattern="[0-9]{4,8}" placeholder=" " required {{#first}}autofocus{{/first}}>
+                <label for="pin">New PIN (4 to 8 digits)</label>
+            </div>
+            <div class="field border label">
+                <input type="password" id="pin2" name="pin2" inputmode="numeric" autocomplete="new-password"
+                       minlength="4" maxlength="8" pattern="[0-9]{4,8}" placeholder=" " required>
+                <label for="pin2">New PIN again</label>
+            </div>
+            <p class="small-text">All other signed-in devices are signed out; this one stays signed in.</p>
+            <p class="error-text">{{error}}</p>
+            <nav>
+                {{^first}}<a class="button border" href="/config#access"><i>close</i><span>Cancel</span></a>{{/first}}
+                <button type="submit"><i>key</i><span>Set PIN</span></button>
+            </nav>
+        </form>
+        {{/done}}
+    </main>
+</body>
+</html>

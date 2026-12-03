@@ -21,6 +21,8 @@ StateDirectory=rpi-headtracker
 WorkingDirectory=/var/lib/rpi-headtracker
 # The first start gets the default settings; the web page changes them
 ExecStartPre=/bin/sh -c 'test -e /var/lib/rpi-headtracker/config.json || cp /usr/share/rpi-headtracker/default.json /var/lib/rpi-headtracker/config.json'
+# Forgotten PIN: a file "reset-pin" on the boot partition puts back 1234 (as root: "+")
+ExecStartPre=+/usr/lib/rpi-headtracker/headtracker-pin-reset.sh
 ExecStart=/usr/bin/RPiUSBHeadTracker -c /var/lib/rpi-headtracker/config.json -d /usr/share/rpi-headtracker
 # Only after a crash: systemctl stop ends the program normally
 Restart=on-failure

@@ -12,3 +12,16 @@
     <link href="/static/fonts.css" rel="stylesheet">
     <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
     <link href="/static/colors.css" rel="stylesheet">
+    <script>
+        // Signed out (another device set a new PIN, or this one was signed out):
+        // data requests get 401, and the page goes to the login page
+        (function () {
+            const plainFetch = window.fetch;
+            window.fetch = async function (...args) {
+                const r = await plainFetch.apply(this, args);
+                if (r.status === 401 && location.pathname !== "/login")
+                    location.href = "/login?next=" + encodeURIComponent(location.pathname + location.search);
+                return r;
+            };
+        })();
+    </script>
