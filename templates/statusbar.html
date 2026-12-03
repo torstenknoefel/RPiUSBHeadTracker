@@ -123,6 +123,7 @@
         }
 
         // s = { saved, active, restarting, instance } from /status, /tracking, /save, /revert, /restart
+        let seenInstance = null;  // the program this page last heard from
         function show(s) {
             if (s.restarting) restartFrom = s.instance;
             if (restartFrom !== null) {
@@ -130,6 +131,11 @@
                 restartFrom = null;  // the restarted program answers
                 if (settingsPage) { reloadConfig(); return; }
             }
+            // The program restarted without this page asking for it (a trial ran
+            // out and the last working settings came back, or another device
+            // restarted it): show the values it runs with now, not the old ones
+            if (settingsPage && seenInstance !== null && s.instance !== seenInstance) { reloadConfig(); return; }
+            seenInstance = s.instance;
             if (s.trial >= 0) {
                 look("busy", "help", "Trying new settings – keep them?",
                      "If you do nothing, the last working settings come back in " + s.trial + " s.", ["keep", "undo"]);
