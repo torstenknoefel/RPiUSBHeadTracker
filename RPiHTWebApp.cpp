@@ -18,6 +18,7 @@
 #include "QueryParser.h"
 #include "TrackerSettings.h"
 #include "Updates.h"
+#include "WebGuard.h"
 #include "WifiSetup.h"
 
 extern std::atomic_bool run;
@@ -193,6 +194,38 @@ static WifiSetup& wifi_setup()
 // Address of the Wi-Fi page on the hotspot (see wifi/headtracker-wifi.sh):
 // portal.html, only the Wi-Fi settings
 static const char* const hotspot_setup_url = "http://10.42.0.1/portal";
+
+// Runs before every request (see WebGuard.h): a page of another web site must
+// not change anything, and the tracker answers only under its own names.
+// Another name on a page request: a phone on the hotspot checking for internet
+// ("connectivitycheck.gstatic.com/generate_204"); it is sent to the setup page,
+// so it opens that page by itself.
+struct OwnPagesOnly
+{
+  struct context {};
+
+  void before_handle(crow::request& req, crow::response& res, context&)
+  {
+    const bool changes = req.method != "GET"_method && req.method != "HEAD"_method
+                         && req.method != "OPTIONS"_method;
+    const auto verdict = web_guard::check(changes, req.get_header_value("Host"), req.get_header_value("Origin"),
+                                          req.get_header_value("Referer"), host_name());
+    if (verdict == web_guard::Verdict::allowed)
+      return;
+    if (verdict == web_guard::Verdict::foreign_host && !changes) {
+      res.code = 302;
+      res.set_header("Location", hotspot_setup_url);
+    }
+    else {
+      res.code = 403;
+      res.body = "Only the head tracker's own pages can change its settings.";
+    }
+    res.set_header("Cache-Control", "no-store");
+    res.end();
+  }
+
+  void after_handle(crow::request&, crow::response&, context&) {}
+};
 
 // Wi-Fi state, nearby networks and the last join as JSON for the setup page
 static crow::json::wvalue wifi_json(bool with_networks)
@@ -574,21 +607,12 @@ public:
           return crow::response(started ? 200 : 500, j);
         });
 
-    // Any other address. A phone on the hotspot checks for internet with
-    // addresses of other names ("connectivitycheck.gstatic.com/generate_204"):
-    // it is sent to the setup page, so it opens that page by itself.
+    // Any other address (other host names never get here: see OwnPagesOnly)
     CROW_CATCHALL_ROUTE(webapp)
-      ([](const crow::request& req, crow::response& res)
+      ([](const crow::request&, crow::response& res)
         {
-          if (!wifi::own_host_name(req.get_header_value("Host"), host_name())) {
-            res.code = 302;
-            res.set_header("Location", hotspot_setup_url);
-            res.set_header("Cache-Control", "no-store");
-          }
-          else {
-            res.code = 404;
-            res.body = "Not found";
-          }
+          res.code = 404;
+          res.body = "Not found";
           res.end();
         });
 
@@ -762,7 +786,7 @@ private:
   // Start time of this web app in ms: a new value after every restart
   const int64_t instance_ = std::chrono::duration_cast<std::chrono::milliseconds>(
     std::chrono::system_clock::now().time_since_epoch()).count();
-  crow::SimpleApp webapp;
+  crow::App<OwnPagesOnly> webapp;
   std::future<void> _a;
 };
 
