@@ -43,6 +43,18 @@
         .camera-size > .field { flex: 1 1 140px; margin-top: 0 !important; }
         .camera-size { margin-top: 16px; }
         fieldset { margin-top: 16px; }
+        /* Access: fit a phone. A fieldset is otherwise at least as wide as its
+           content, and the device lines did not wrap. On a phone the device's
+           Sign out button shows only its icon. */
+        #access { min-width: 0; }
+        #devices li { white-space: normal; }
+        #devices li .max { min-width: 0; overflow-wrap: anywhere; }
+        #devices li button { flex: none; }
+        #access nav { flex-wrap: wrap; }
+        @media (max-width: 600px) {
+            #devices li button span { display: none; }
+            #devices li button { padding: 0 12px; }
+        }
         /* Centre button in the middle under the picture */
         .camera-actions { max-width: 640px; justify-content: center; }
     </style>
