@@ -1,3 +1,9 @@
+rpi-headtracker (0.4.1) unstable; urgency=medium
+
+  * Home page: the Centre button sits right under the joystick box.
+
+ -- Torsten Knoefel <35496159+torstenknoefel@users.noreply.github.com>  Fri, 04 Dec 2026 10:00:00 +0000
+
 rpi-headtracker (0.4.0) unstable; urgency=medium
 
   * Updates on the Help page: each available update (head tracker, system)

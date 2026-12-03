@@ -19,6 +19,8 @@
             position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%;
             background: var(--primary); left: 50%; top: 50%; z-index: 1;
         }
+        .stick-col { display: flex; flex-direction: column; align-items: center; gap: 12px; flex: none; }
+        .stick-col .centre-row { justify-content: center; margin: 0; }
         .values { width: auto; min-width: 260px; }
         .values td { padding: 4px 8px; }
         .values td:first-child { padding-right: 16px; }
@@ -35,7 +37,16 @@
         <div class="home">
         <h5>Head tracker <a href="/help#screen" class="help-link" title="Help: what you see" aria-label="Help: what you see"><i>help</i></a></h5>
         <div class="status-grid">
-            <div class="stick" title="Joystick position"><div class="dot" id="dot"></div></div>
+            <!-- The joystick box with the Centre button right under it -->
+            <div class="stick-col">
+                <div class="stick" title="Joystick position"><div class="dot" id="dot"></div></div>
+                <nav class="centre-row">
+                    <button id="centre" title="Look straight at the screen, then press">
+                        <i>center_focus_strong</i>
+                        <span>Centre</span>
+                    </button>
+                </nav>
+            </div>
             <table class="values">
                 <tr><td class="readout-label">Head turn (yaw)</td><td id="yaw" class="readout">–</td></tr>
                 <tr><td class="readout-label">Head tilt (pitch)</td><td id="pitch" class="readout">–</td></tr>
@@ -48,12 +59,6 @@
                 <tr><td class="readout-label">Frame → joystick</td><td id="latency" class="readout">–</td></tr>
             </table>
         </div>
-        <nav>
-            <button id="centre" title="Look straight at the screen, then press">
-                <i>center_focus_strong</i>
-                <span>Centre</span>
-            </button>
-        </nav>
         <p class="small-text">Look straight at the screen and press <b>Centre</b> to set "straight ahead". The program also does this by itself after every start.</p>
         </div>
     </main>
