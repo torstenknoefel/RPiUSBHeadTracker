@@ -1,3 +1,12 @@
+rpi-headtracker (0.4.0) unstable; urgency=medium
+
+  * Updates on the Help page: each available update (head tracker, system)
+    gets a checkbox, ticked by default; one Install button installs the
+    ticked ones. Both ticked: one run and one restart cycle
+    (headtracker-update.sh start all, rpi-headtracker-update@all.service).
+
+ -- Torsten Knoefel <35496159+torstenknoefel@users.noreply.github.com>  Fri, 04 Dec 2026 09:00:00 +0000
+
 rpi-headtracker (0.3.1) unstable; urgency=medium
 
   * Config page: the Access card fits a phone (it was wider than the screen).
