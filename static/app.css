@@ -61,6 +61,24 @@ main article.border + article.border, main form + form, main article.border + fo
     .ht_details .body { padding-left: 16px; }
 }
 
+/* .ht_list, from BeerCSS .list (Material 3 list): rows you pick, as buttons.
+   BeerCSS makes a whole row clickable only for a link (li > a:only-child);
+   here a button fills the row the same way. Hover and keyboard focus in the
+   state layer colour, the picked row (aria-pressed="true") in
+   secondary-container, a row that cannot be picked (disabled) dimmed. Long names
+   wrap (BeerCSS list rows do not).
+   Markup: <ul class="list border ht_list"><li><button aria-pressed="false"><i>wifi</i><span class="max">Name</span><i>lock</i></button></li></ul> */
+.ht_list > li:has(> button:only-child) { padding: 0; }
+.ht_list > li > button:only-child {
+    all: unset; box-sizing: border-box; flex: 1; display: flex; align-items: center; gap: 16px;
+    min-block-size: 3.5rem; padding: 8px 16px; cursor: pointer;
+}
+.ht_list > li > button:only-child > .max { flex: 1; min-width: 0; overflow-wrap: anywhere; white-space: normal; }
+.ht_list > li > button:only-child:hover,
+.ht_list > li > button:only-child:focus-visible { background: var(--surface-container-highest); }
+.ht_list > li > button:only-child[aria-pressed="true"] { background: var(--secondary-container); color: var(--on-secondary-container); }
+.ht_list > li > button:only-child[disabled] { opacity: 0.5; cursor: default; }
+
 /* ==== Own components ====================================================== */
 
 /* Carbon menu (drawer, rail, bottom bar): a dark surface in both themes, so
@@ -272,16 +290,6 @@ input[type=range] { accent-color: var(--primary); }
 .wifi-now > i { font-size: 2rem; color: var(--primary); }
 .wifi-now .what { flex: 1 1 auto; min-width: 0; }
 .wifi-now .what > div:first-child { font-size: 1.125rem; font-weight: 500; overflow-wrap: anywhere; }
-.networks { list-style: none; margin: 0 0 16px 0; padding: 0; border-radius: 12px; overflow: hidden;
-        background: var(--surface-container); }
-.networks li + li { border-top: 1px solid var(--outline-variant); }
-.networks button.net { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center;
-                   gap: 16px; padding: 12px 16px; cursor: pointer; }
-.networks button.net:hover, .networks button.net:focus-visible { background: var(--surface-container-highest); }
-.networks button.net[aria-pressed="true"] { background: var(--secondary-container); color: var(--on-secondary-container); }
-.networks button.net[disabled] { opacity: 0.5; cursor: default; }
-.networks .name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
-.networks .empty { padding: 16px; }
 .list-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0; }
 .list-head h6 { margin: 0; }
 .page-wifi article.border { margin-top: 8px; }
