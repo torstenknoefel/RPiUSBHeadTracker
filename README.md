@@ -2,6 +2,13 @@
 
 <img src="static/logo.svg" alt="Head Tracker logo: a driver's head in a steering wheel" width="96" align="right">
 
+[![Release](https://img.shields.io/github/v/release/torstenknoefel/RPiUSBHeadTracker)](https://github.com/torstenknoefel/RPiUSBHeadTracker/releases/latest)
+[![CI](https://github.com/torstenknoefel/RPiUSBHeadTracker/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/torstenknoefel/RPiUSBHeadTracker/actions/workflows/ci.yml)
+[![Package](https://github.com/torstenknoefel/RPiUSBHeadTracker/actions/workflows/package.yml/badge.svg?event=push)](https://github.com/torstenknoefel/RPiUSBHeadTracker/actions/workflows/package.yml)
+[![Downloads](https://img.shields.io/github/downloads/torstenknoefel/RPiUSBHeadTracker/total)](https://github.com/torstenknoefel/RPiUSBHeadTracker/releases)
+[![Raspberry Pi OS](https://img.shields.io/badge/Raspberry_Pi_OS-bookworm_%C2%B7_trixie_%2864--bit%29-c51a4a?logo=raspberrypi)](docs/OTHER_INSTALL_METHODS.md#debian-packages-on-your-own-raspberry-pi-os)
+[![Hardware](https://img.shields.io/badge/hardware-Raspberry_Pi_4_%C2%B7_Camera_Module_2-c51a4a)](#what-you-need)
+
 Head tracking for your racing sim, made from a Raspberry Pi and its camera.
 
 The Pi sits on top of your monitor and watches your head. When you turn your head, the view in the sim turns with it. Your PC sees the tracker as a normal USB joystick: no driver and no extra software on the PC. You set it up from your phone or PC in a web browser.
@@ -123,3 +130,7 @@ The tracker needs internet through your Wi-Fi for this.
 - [Other install methods](docs/OTHER_INSTALL_METHODS.md): Wi-Fi already set up in Imager, the Debian packages for your own Raspberry Pi OS, building it yourself.
 - [How it works](docs/HOW_IT_WORKS.md): every page in detail, the head tracking, security, the code and its libraries.
 - [Monitor mount](hardware/case/README.md): the 3D-printed case, with STL files.
+
+## Licence
+
+[MIT](LICENSE). The libraries, fonts and face models it downloads keep their own licences; see [Libraries](docs/HOW_IT_WORKS.md#libraries) and [NeuralNet face model](docs/HOW_IT_WORKS.md#neuralnet-face-model).
