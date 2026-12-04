@@ -19,6 +19,15 @@
 .field:has(+ .ht_helper) { margin-block-end: 0; }
 .ht_helper { margin: 0.25rem 1rem 1.75rem !important; font-size: 0.8125rem; line-height: 1.4; opacity: 0.85; }
 
+/* .ht_article, from BeerCSS article (the card), used as a notice: a filled card
+   in the container colour of a role (success-container, info-container,
+   error-container …, see colors.css), icon and text side by side, no shadow,
+   tighter padding. Markup: <article class="ht_article info-container"><i>info</i><div>…</div></article> */
+.ht_article { display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; margin: 0 0 16px 0; border-radius: 12px; box-shadow: none; }
+.ht_article > i { margin-top: 2px; flex: none; }
+.ht_article p { margin: 0 0 6px 0; line-height: 1.5; }
+.ht_article p:last-child { margin-bottom: 0; }
+
 /* ==== Own components ====================================================== */
 
 /* Carbon menu (drawer, rail, bottom bar): a dark surface in both themes, so
@@ -89,7 +98,10 @@ h5 .help-link i { font-size: 1.375rem; }
 .topbar > div {
     display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
     padding: 8px 12px; border-radius: 8px;
-    background: color-mix(in srgb, var(--bar-color, var(--outline)) 16%, transparent);
+    /* the container colour of the state's role (Material 3: success-container,
+       warning-container …), the role colour itself for the bar and the icon */
+    background: var(--bar-container, var(--surface-container));
+    color: var(--bar-on, var(--on-surface));
 }
 .topbar > div > i { color: var(--bar-color, var(--outline)); }
 
@@ -97,9 +109,9 @@ h5 .help-link i { font-size: 1.375rem; }
 .track-state, .statusbar { flex: 1 1 0; min-width: 0; }
 .topbar > .track-state { flex-wrap: nowrap; font-weight: 500; border-left: 6px solid var(--bar-color, var(--outline)); }
 .track-state span { min-width: 0; }
-.track-state.ts-ok { --bar-color: var(--success); }
-.track-state.ts-wait { --bar-color: var(--warning); }
-.track-state.ts-error { --bar-color: var(--error); }
+.track-state.ts-ok { --bar-color: var(--success); --bar-container: var(--success-container); --bar-on: var(--on-success-container); }
+.track-state.ts-wait { --bar-color: var(--warning); --bar-container: var(--warning-container); --bar-on: var(--on-warning-container); }
+.track-state.ts-error { --bar-color: var(--error); --bar-container: var(--error-container); --bar-on: var(--on-error-container); }
 
 .statusbar { justify-content: flex-end; text-align: right; border-right: 6px solid var(--bar-color, var(--outline)); }
 .statusbar .sb-text { flex: 1 1 0; min-width: 0; }
@@ -109,15 +121,13 @@ h5 .help-link i { font-size: 1.375rem; }
 .statusbar nav:not(:has(button:not([style*="none"]))) { display: none; }
 .statusbar button { margin: 0; }
 /* own class names: BeerCSS already styles "error" */
-.statusbar.sb-ok { --bar-color: var(--success); }
-.statusbar.sb-changed { --bar-color: var(--warning); }
-.statusbar.sb-busy { --bar-color: var(--info); }
-.statusbar.sb-error { --bar-color: var(--error); }
-.upd-note {
-    display: flex; align-items: center; gap: 8px; margin: -8px 0 16px 0; padding: 6px 12px;
-    border-radius: 8px; background: color-mix(in srgb, var(--info) 16%, transparent);
-}
-.upd-note > i { color: var(--info); }
+.statusbar.sb-ok { --bar-color: var(--success); --bar-container: var(--success-container); --bar-on: var(--on-success-container); }
+.statusbar.sb-changed { --bar-color: var(--warning); --bar-container: var(--warning-container); --bar-on: var(--on-warning-container); }
+.statusbar.sb-busy { --bar-color: var(--info); --bar-container: var(--info-container); --bar-on: var(--on-info-container); }
+.statusbar.sb-error { --bar-color: var(--error); --bar-container: var(--error-container); --bar-on: var(--on-error-container); }
+/* Update notice under the status bar: the whole notice is the link to Help → Updates */
+#upd-note { display: block; margin: -8px 0 16px 0; text-decoration: none; }
+#upd-note > .ht_article { margin: 0; padding: 6px 12px; align-items: center; }
 /* Phones: the same row, just tighter */
 @media (max-width: 600px) {
     .topbar { gap: 6px; }
@@ -233,13 +243,6 @@ h5 .help-link i { font-size: 1.375rem; }
 .wifi-now > i { font-size: 2rem; color: var(--primary); }
 .wifi-now .what { flex: 1 1 auto; min-width: 0; }
 .wifi-now .what > div:first-child { font-size: 1.125rem; font-weight: 500; overflow-wrap: anywhere; }
-.page-wifi .notice { display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; margin: 0 0 16px 0; border-radius: 12px; }
-.page-wifi .notice > i { margin-top: 2px; }
-.page-wifi .notice.error { background: var(--error-container); color: var(--on-error-container); }
-.page-wifi .notice.success { background: var(--success-container); color: var(--on-success-container); }
-.page-wifi .notice.info { background: var(--info-container); color: var(--on-info-container); }
-.page-wifi .notice p { margin: 0 0 6px 0; line-height: 1.5; }
-.page-wifi .notice p:last-child { margin-bottom: 0; }
 .networks { list-style: none; margin: 0 0 16px 0; padding: 0; border-radius: 12px; overflow: hidden;
         background: var(--surface-container); }
 .networks li + li { border-top: 1px solid var(--outline-variant); }
@@ -283,16 +286,6 @@ h5 .help-link i { font-size: 1.375rem; }
 .upd button { margin: 6px 0 0 0; }
 .upd .checkbox { margin: 6px 0 0 0; }
 .upd-install { margin: 0 0 12px 0; }
-.upd-running, .upd-last {
-    display: flex; align-items: flex-start; gap: 12px; margin: 0 0 16px 0;
-    padding: 12px; border-radius: 8px;
-}
-.upd-running { background: color-mix(in srgb, var(--info) 16%, transparent); }
-.upd-last.ok { background: color-mix(in srgb, var(--success) 16%, transparent); }
-.upd-last.ok > i { color: var(--success); }
-.upd-last.failed { background: color-mix(in srgb, var(--error) 16%, transparent); }
-.upd-last.failed > i { color: var(--error); }
-.upd-error { color: var(--error); }
 @media (max-width: 600px) {
     .help-section .body { padding-left: 16px; }
     .tips td:first-child { width: auto; }

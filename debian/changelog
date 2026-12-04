@@ -14,6 +14,11 @@ rpi-headtracker (0.4.2) unstable; urgency=medium
     script in static/app.js; both loaded with "?v=<version>", so a browser
     takes the new files after an update. Shared parts: .ht_helper (from
     BeerCSS .helper), .live-note, .brand-head, .form-narrow. No visible change.
+  * Web pages, step 3: one notice component .ht_article (from the BeerCSS
+    card) for the Wi-Fi notices, the update notice and the update progress
+    and result; the status bar on the Material 3 container colours; classes
+    for the extra colour roles (.success-container, .warning-container,
+    .info-container …). No mixed colours left.
   * Update result: "1 package" instead of "1 packages".
   * Removed unused files (old test pages, example template, RPiHTWebServer.cpp).
 

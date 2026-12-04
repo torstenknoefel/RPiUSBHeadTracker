@@ -130,17 +130,17 @@
         <details class="help-section" id="updates" style="display: none">
             <summary><i aria-hidden="true">system_update_alt</i>Updates<i class="chev" aria-hidden="true">expand_more</i></summary>
             <div class="body">
-                <div class="upd-running" id="u-running" style="display: none">
+                <article class="ht_article info-container" id="u-running" style="display: none">
                     <progress class="circle small"></progress>
                     <div>
                         <b id="u-running-title">Updating …</b><br>
                         <span id="u-step"></span><br>
                         <small>Do not unplug the tracker. It restarts on its own (with the read-only system twice) and is back in a few minutes; this page goes on by itself.</small>
                     </div>
-                </div>
-                <div class="upd-last" id="u-last" style="display: none">
+                </article>
+                <article class="ht_article" id="u-last" style="display: none">
                     <i id="u-last-icon" aria-hidden="true">check_circle</i><span id="u-last-text"></span>
-                </div>
+                </article>
                 <table class="about upd">
                     <tr>
                         <td class="readout-label">Head tracker</td>
@@ -162,7 +162,7 @@
                 <nav class="upd-install" id="u-install-row" style="display: none">
                     <button id="u-install-btn"><i aria-hidden="true">download</i><span id="u-install-text">Install</span></button>
                 </nav>
-                <p id="u-error" class="upd-error" style="display: none"></p>
+                <p id="u-error" class="error-text" style="display: none"></p>
                 <p>The tracker checks for updates shortly after it starts and then once a day; the bar at the top of the pages shows when there is one. New updates are ticked; untick what you do not want now. <b>Install</b> installs the ticked ones together, takes a few minutes and restarts the tracker: not while you drive. The system updates include the security fixes of Raspberry Pi OS.</p>
             </div>
         </details>
@@ -339,7 +339,7 @@
 
             show("u-last", !!u.last.mode && !busy);
             if (u.last.mode) {
-                el("u-last").className = "upd-last " + u.last.result;
+                el("u-last").className = "ht_article " + (u.last.result === "ok" ? "success-container" : "error-container");
                 el("u-last-icon").textContent = u.last.result === "ok" ? "check_circle" : "error";
                 el("u-last-text").textContent =
                     (u.last.mode === "tracker" ? "Head tracker update" : u.last.mode === "all" ? "Update" : "System update") +
