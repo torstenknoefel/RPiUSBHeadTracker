@@ -13,7 +13,7 @@
             </button>
         </div>
 
-        <div class="notice" id="notice" hidden><i id="notice-icon" aria-hidden="true">info</i><div id="notice-text"></div></div>
+        <article class="ht_article" id="notice" hidden><i id="notice-icon" aria-hidden="true">info</i><div id="notice-text"></div></article>
 
         <div id="chooser">
             <div class="list-head">
@@ -63,7 +63,7 @@
         function link(url) { const a = document.createElement("a"); a.href = a.textContent = url; a.className = "link"; return a; }
         function notice(kind, icon, ...paragraphs) {
             const n = el("notice");
-            n.className = "notice " + kind;
+            n.className = "ht_article " + kind + "-container";  // error, success, info
             el("notice-icon").textContent = icon;
             el("notice-text").replaceChildren(...paragraphs);
             n.hidden = paragraphs.length === 0;

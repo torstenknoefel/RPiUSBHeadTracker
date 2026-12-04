@@ -104,3 +104,20 @@ body.light {
 --info-container:#dbe1ff;
 --on-info-container:#00184a;
 }
+
+/* Classes for the three extra roles, like BeerCSS's own .error, .error-container,
+   .error-text and .error-border: the role colour as background (with its "on"
+   colour as text), the container colour (with its "on" colour), the role
+   colour as text or border. */
+.success { background-color: var(--success) !important; color: var(--on-success) !important; }
+.success-container { background-color: var(--success-container) !important; color: var(--on-success-container) !important; }
+.success-text { color: var(--success) !important; }
+.success-border { border-color: var(--success) !important; }
+.warning { background-color: var(--warning) !important; color: var(--on-warning) !important; }
+.warning-container { background-color: var(--warning-container) !important; color: var(--on-warning-container) !important; }
+.warning-text { color: var(--warning) !important; }
+.warning-border { border-color: var(--warning) !important; }
+.info { background-color: var(--info) !important; color: var(--on-info) !important; }
+.info-container { background-color: var(--info-container) !important; color: var(--on-info-container) !important; }
+.info-text { color: var(--info) !important; }
+.info-border { border-color: var(--info) !important; }
