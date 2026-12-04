@@ -1,6 +1,6 @@
 # Web pages: quality check and refactoring concept (BeerCSS / Material 3)
 
-Status: all seven steps done in version 0.4.2 (PRs #58–#64). The findings below describe the state before (0.4.1). Checked on 4 Dec 2026 against version 0.4.1.
+Status: all seven steps done in version 0.4.2 (PRs #58–#64). A clean-up PR (#65) then did the leftovers: hidden attribute instead of style.display, inline styles and handlers, rem, shared state polling and Centre button, Help tables, status bar button contrast. Not done on purpose: partials for the help link and the notices (Crow's templates have no parameters for partials; the help links differ in target and text, the notices are made by scripts). The findings below describe the state before (0.4.1). Checked on 4 Dec 2026 against version 0.4.1.
 
 ## In short
 

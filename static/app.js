@@ -36,3 +36,30 @@ function beerUi(tries = 60) {
     else if (tries > 0) setTimeout(() => beerUi(tries - 1), 50);
 }
 window.addEventListener("load", () => beerUi());
+
+// The tracker's state for a page: asks /state every 'interval' ms, feeds the
+// left half of the status bar (window.htTrackState, statusbar.html) and then
+// calls onState(state) for the page's own display; state is null when there
+// is no connection. Each page calls it once, with the rate it needs.
+function htPollState(interval, onState) {
+    async function poll() {
+        let s = null;
+        try {
+            const r = await fetch("/state", { cache: "no-store" });
+            if (r.ok) s = await r.json();
+        } catch (e) { /* no connection: s stays null */ }
+        if (typeof window.htTrackState === "function") window.htTrackState(s);
+        if (onState) {
+            try { onState(s); } catch (e) { console.error(e); }
+        }
+        setTimeout(poll, interval);
+    }
+    poll();
+}
+
+// Centre button (centre.html, on Status, Adjust and Config): the next head
+// position becomes "straight ahead"
+document.addEventListener("DOMContentLoaded", () => {
+    const centre = document.getElementById("centre");
+    if (centre) centre.addEventListener("click", () => fetch("/centre", { method: "POST" }));
+});

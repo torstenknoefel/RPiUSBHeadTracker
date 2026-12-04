@@ -34,6 +34,12 @@ rpi-headtracker (0.4.2) unstable; urgency=medium
   * Web pages, step 7: explanations in the normal body size (small text only
     for captions), running text at most about 75 characters per line on
     wide screens, the menu's brand text no longer read as headings.
+  * Web pages, clean-up after the seven steps: showing and hiding with the
+    hidden attribute, no inline styles or inline handlers; app.css sizes in
+    rem (line widths and media queries stay px); the tracker state polling
+    and the Centre button shared in app.js / centre.html; Help tables on
+    BeerCSS table styles (tips with row lines); outlined buttons in the
+    status bar in the bar's text colour (Go back was weak on blue).
   * Update result: "1 package" instead of "1 packages".
   * Removed unused files (old test pages, example template, RPiHTWebServer.cpp).
 

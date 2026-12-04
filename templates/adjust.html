@@ -11,7 +11,7 @@
         <h1>Adjust</h1>
 
         <!-- Head tracking: every change is used right away (no restart) -->
-        <form id="tracking" onsubmit="return false">
+        <form id="tracking">
             <article class="border">
                 <h2>Head tracking <a href="/help#tuning" class="help-link" title="Help: tuning" aria-label="Help: tuning"><i aria-hidden="true">help</i></a></h2>
                 <p class="live-note small-text"><i class="small" aria-hidden="true">bolt</i>Changes are used right away. Move your head and watch the dot on the line.</p>
@@ -40,10 +40,7 @@
                 </div>
 
                 <nav class="graph-actions">
-                    <button type="button" id="centre" title="Look straight at the screen, then press">
-                        <i aria-hidden="true">center_focus_strong</i>
-                        <span>Centre</span>
-                    </button>
+                    {{> centre.html}}
                 </nav>
                 <div class="setting">
                     <div class="head"><label class="readout-label" for="track_deadzone">Dead zone</label><span class="value readout" id="track_deadzone_v"></span></div>
@@ -84,6 +81,8 @@
     </main>
     <script>
         const el = id => document.getElementById(id);
+        // Live settings: a change is sent right away, the form itself is never sent
+        el("tracking").addEventListener("submit", e => e.preventDefault());
         const sliders = ["track_range_x", "track_range_y", "track_deadzone", "track_curve", "track_smoothing", "track_speed"];
         const units = { track_range_x: "°", track_range_y: "°", track_deadzone: "°", track_curve: "", track_smoothing: " Hz", track_speed: "" };
         const defaults = { track_range_x: 20, track_range_y: 10, track_deadzone: 1.5, track_curve: 1, track_smoothing: 1,
@@ -173,10 +172,6 @@
         for (const id of ["track_invert_x", "track_invert_y"])
             el(id).addEventListener("change", () => { showValues(); send(); });
 
-        el("centre").addEventListener("click", async () => {
-            await fetch("/centre", { method: "POST" });
-        });
-
         el("defaults").addEventListener("click", () => {
             for (const id of sliders) el(id).value = defaults[id];
             el("track_invert_x").checked = defaults.track_invert_x;
@@ -186,30 +181,24 @@
             send();
         });
 
-        // Live dot: where the head is now and what the joystick sends
-        async function live() {
-            try {
-                const r = await fetch("/state", { cache: "no-store" });
-                const s = await r.json();
-                const place = (axis, angle, value) => {
-                    const g = graphs[axis];
-                    if (!g) return;
-                    const a = Math.max(-g.maxAngle, Math.min(g.maxAngle, angle));
-                    g.dot.setAttribute("cx", g.sx(a));
-                    g.dot.setAttribute("cy", g.sy(value));
-                    g.dot.setAttribute("visibility", s.face && s.centred ? "visible" : "hidden");
-                };
-                place("x", s.yaw, s.x);
-                place("y", s.pitch, -s.y);
-                window.htTrackState(s);
-            } catch (e) {
-                window.htTrackState(null);  // no connection: the dots stay where they are
-            }
-            setTimeout(live, 100);
+        // Live dot: where the head is now and what the joystick sends, ten times
+        // per second (htPollState: app.js)
+        function live(s) {
+            if (!s) return;  // no connection: the dots stay where they are
+            const place = (axis, angle, value) => {
+                const g = graphs[axis];
+                if (!g) return;
+                const a = Math.max(-g.maxAngle, Math.min(g.maxAngle, angle));
+                g.dot.setAttribute("cx", g.sx(a));
+                g.dot.setAttribute("cy", g.sy(value));
+                g.dot.setAttribute("visibility", s.face && s.centred ? "visible" : "hidden");
+            };
+            place("x", s.yaw, s.x);
+            place("y", s.pitch, -s.y);
         }
 
         showValues();
-        live();
+        htPollState(100, live);
     </script>
 </body>
 </html>

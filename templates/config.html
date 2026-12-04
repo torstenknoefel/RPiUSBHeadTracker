@@ -14,15 +14,12 @@
             <svg id="overlay" viewBox="0 0 640 480" preserveAspectRatio="none"></svg>
         </div>
         <nav class="camera-actions">
-            <button id="centre" title="Look straight at the screen, then press">
-                <i aria-hidden="true">center_focus_strong</i>
-                <span>Centre</span>
-            </button>
+            {{> centre.html}}
         </nav>
         <p>Aim the camera so that your whole face is in the picture. The green box shows where the tracker finds the face; with the YuNet face model, red points mark the eyes, nose tip and mouth corners.</p>
 
         <!-- Face model and detection size: used right away, through /tracking -->
-        <form id="face" onsubmit="return false">
+        <form id="face">
             <article class="border">
                 <h2>Face detection <a href="/help#trouble" class="help-link" title="Help: no face found" aria-label="Help: no face found"><i aria-hidden="true">help</i></a></h2>
                 <p class="live-note small-text"><i class="small" aria-hidden="true">bolt</i>Changes are used right away.</p>
@@ -171,6 +168,8 @@
     </main>
     <script>
         const el = id => document.getElementById(id);
+        // Face detection settings are sent right away, that form itself is never sent
+        el("face").addEventListener("submit", e => e.preventDefault());
 
         // Which Wi-Fi the tracker is on (once, when the page opens)
         (async () => {
@@ -261,35 +260,22 @@
             return e;
         }
 
-        async function track() {
-            try {
-                const r = await fetch("/state", { cache: "no-store" });
-                if (!r.ok) throw new Error(r.status);
-                const s = await r.json();
-                if (s.frame.width > 0)
-                    overlay.setAttribute("viewBox", "0 0 " + s.frame.width + " " + s.frame.height);
-                overlay.replaceChildren();
-                if (s.search) {  // the crop YuNet searched around the face
-                    const [x, y, w, h] = s.search;
-                    overlay.appendChild(shape("rect", { x: x, y: y, width: w, height: h, class: "search" }));
-                }
-                if (s.face) {
-                    const [x, y, w, h] = s.box;
-                    overlay.appendChild(shape("rect", { x: x, y: y, width: w, height: h, rx: 4 }));
-                    for (const [px, py] of s.points)
-                        overlay.appendChild(shape("circle", { cx: px, cy: py, r: 4 }));
-                }
-                window.htTrackState(s);
-            } catch (e) {
-                overlay.replaceChildren();
-                window.htTrackState(null);
+        // Face box and points, ten times per second (htPollState: app.js)
+        htPollState(100, s => {
+            overlay.replaceChildren();
+            if (!s) return;  // no connection: no box
+            if (s.frame.width > 0)
+                overlay.setAttribute("viewBox", "0 0 " + s.frame.width + " " + s.frame.height);
+            if (s.search) {  // the crop YuNet searched around the face
+                const [x, y, w, h] = s.search;
+                overlay.appendChild(shape("rect", { x: x, y: y, width: w, height: h, class: "search" }));
             }
-            setTimeout(track, 100);
-        }
-        track();
-
-        el("centre").addEventListener("click", async () => {
-            await fetch("/centre", { method: "POST" });
+            if (s.face) {
+                const [x, y, w, h] = s.box;
+                overlay.appendChild(shape("rect", { x: x, y: y, width: w, height: h, rx: 4 }));
+                for (const [px, py] of s.points)
+                    overlay.appendChild(shape("circle", { cx: px, cy: py, r: 4 }));
+            }
         });
 
         // Face model, detection size, face search and cores: sent right away; the other head

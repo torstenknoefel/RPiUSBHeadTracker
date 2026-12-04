@@ -13,8 +13,8 @@
 /* Headings in the Material 3 type scale. Each page has one title (h1, "headline
    small", like BeerCSS's h5) and its cards have titles (h2, "title large");
    BeerCSS's own h1 and h2 are display sizes. A help link "?" may follow the text. */
-main h1 { font-size: 1.75rem; margin-bottom: 16px; }
-main h2 { font-size: 1.375rem; margin: 0 0 12px 0; }
+main h1 { font-size: 1.75rem; margin-bottom: 1rem; }
+main h2 { font-size: 1.375rem; margin: 0 0 0.75rem 0; }
 main h1 .help-link i { font-size: 1.375rem; }
 
 /* Running text: explanations in the normal body size (BeerCSS .small-text only
@@ -23,7 +23,7 @@ main h1 .help-link i { font-size: 1.375rem; }
 main p, .ht_details .body li { max-inline-size: 75ch; }
 
 /* Cards (BeerCSS article.border: Material 3 outlined card) one after the other */
-main article.border + article.border, main form + form, main article.border + form, main form + article.border { margin-top: 16px; }
+main article.border + article.border, main form + form, main article.border + form, main form + article.border { margin-top: 1rem; }
 
 /* ==== Derived components (ht_<BeerCSS name>) ============================== */
 
@@ -38,9 +38,9 @@ main article.border + article.border, main form + form, main article.border + fo
    in the container colour of a role (success-container, info-container,
    error-container …, see colors.css), icon and text side by side, no shadow,
    tighter padding. Markup: <article class="ht_article info-container"><i>info</i><div>…</div></article> */
-.ht_article { display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; margin: 0 0 16px 0; border-radius: 12px; box-shadow: none; }
-.ht_article > i { margin-top: 2px; flex: none; }
-.ht_article p { margin: 0 0 6px 0; line-height: 1.5; }
+.ht_article { display: flex; gap: 0.75rem; align-items: flex-start; padding: 0.75rem 1rem; margin: 0 0 1rem 0; border-radius: 0.75rem; box-shadow: none; }
+.ht_article > i { margin-top: 0.125rem; flex: none; }
+.ht_article p { margin: 0 0 0.375rem 0; line-height: 1.5; }
 .ht_article p:last-child { margin-bottom: 0; }
 
 /* .ht_details, from BeerCSS details/summary (which only removes the marker):
@@ -48,22 +48,22 @@ main article.border + article.border, main form + form, main article.border + fo
    icon and a chevron that turns when open; the text below sits in .body.
    On a surface-container card. Markup:
    <details class="ht_details"><summary><i>flag</i>Title<i class="chev">expand_more</i></summary><div class="body">…</div></details> */
-.ht_details { margin: 0 0 12px 0; border-radius: 12px; background: var(--surface-container); }
+.ht_details { margin: 0 0 0.75rem 0; border-radius: 0.75rem; background: var(--surface-container); }
 .ht_details > summary {
-    list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px;
-    padding: 12px 16px; font-size: 1.125rem; font-weight: 500;
+    list-style: none; cursor: pointer; display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.75rem 1rem; font-size: 1.125rem; font-weight: 500;
 }
 .ht_details > summary::-webkit-details-marker { display: none; }
 .ht_details > summary > i:first-child { color: var(--primary); }
 .ht_details > summary .chev { margin-left: auto; transition: transform 0.2s; }
 .ht_details[open] > summary .chev { transform: rotate(180deg); }
-.ht_details .body { padding: 0 16px 16px 52px; }
+.ht_details .body { padding: 0 1rem 1rem 3.25rem; }
 .ht_details .body p, .ht_details .body li { line-height: 1.5; }
-.ht_details .body ol, .ht_details .body ul { margin: 0 0 12px 0; padding-left: 20px; }
-.ht_details .body li { margin: 0 0 6px 0; }
-.ht_details h6 { margin: 16px 0 6px 0; font-size: 1rem; }
+.ht_details .body ol, .ht_details .body ul { margin: 0 0 0.75rem 0; padding-left: 1.25rem; }
+.ht_details .body li { margin: 0 0 0.375rem 0; }
+.ht_details h6 { margin: 1rem 0 0.375rem 0; font-size: 1rem; }
 @media (max-width: 600px) {
-    .ht_details .body { padding-left: 16px; }
+    .ht_details .body { padding-left: 1rem; }
 }
 
 /* .ht_nav, from BeerCSS nav.left / nav.bottom (Material 3 navigation drawer,
@@ -93,7 +93,7 @@ nav.ht_nav {
     color: var(--on-surface);
 }
 nav.ht_nav.max.l > a:not(.button, .chip) { block-size: 3rem; }
-nav.ht_nav .divider { margin-block: 8px; }
+nav.ht_nav .divider { margin-block: 0.5rem; }
 
 /* .ht_list, from BeerCSS .list (Material 3 list): rows you pick, as buttons.
    BeerCSS makes a whole row clickable only for a link (li > a:only-child);
@@ -104,8 +104,8 @@ nav.ht_nav .divider { margin-block: 8px; }
    Markup: <ul class="list border ht_list"><li><button aria-pressed="false"><i>wifi</i><span class="max">Name</span><i>lock</i></button></li></ul> */
 .ht_list > li:has(> button:only-child) { padding: 0; }
 .ht_list > li > button:only-child {
-    all: unset; box-sizing: border-box; flex: 1; display: flex; align-items: center; gap: 16px;
-    min-block-size: 3.5rem; padding: 8px 16px; cursor: pointer;
+    all: unset; box-sizing: border-box; flex: 1; display: flex; align-items: center; gap: 1rem;
+    min-block-size: 3.5rem; padding: 0.5rem 1rem; cursor: pointer;
 }
 .ht_list > li > button:only-child > .max { flex: 1; min-width: 0; overflow-wrap: anywhere; white-space: normal; }
 .ht_list > li > button:only-child:hover,
@@ -142,20 +142,20 @@ nav.ht_nav .divider { margin-block: 8px; }
 .help-link i { font-size: 1.125rem; color: var(--primary); }
 
 /* "Changes are used right away" line above live settings (Adjust, Config) */
-.live-note { display: flex; align-items: center; gap: 6px; opacity: 0.85; margin: 0 0 12px 0; }
+.live-note { display: flex; align-items: center; gap: 0.375rem; opacity: 0.85; margin: 0 0 0.75rem 0; }
 
 /* Brand header of the pages without the menu (sign in, PIN, Wi-Fi portal):
    logo, "Head Tracker", what the page is for */
-.brand-head { display: flex; align-items: center; gap: 16px; margin: 16px 0 24px 0; }
+.brand-head { display: flex; align-items: center; gap: 1rem; margin: 1rem 0 1.5rem 0; }
 .brand-head h1 { margin: 0; }
 /* A short form on its own page (sign in, PIN) */
-.form-narrow { max-width: 420px; }
+.form-narrow { max-width: 26.25rem; }
 
 /* ---- Status bar (statusbar.html, top of every page with the menu) ------- */
-.topbar { display: flex; gap: 8px; margin: 0 0 16px 0; }
+.topbar { display: flex; gap: 0.5rem; margin: 0 0 1rem 0; }
 .topbar > div {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
-    padding: 8px 12px; border-radius: 8px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem;
+    padding: 0.5rem 0.75rem; border-radius: 0.5rem;
     /* the container colour of the state's role (Material 3: success-container,
        warning-container …), the role colour itself for the bar and the icon */
     background: var(--bar-container, var(--surface-container));
@@ -175,49 +175,53 @@ nav.ht_nav .divider { margin-block: 8px; }
 .statusbar .sb-text { flex: 1 1 0; min-width: 0; }
 .statusbar .sb-text b { display: block; }
 .statusbar .sb-text small { opacity: 0.8; }
-.statusbar nav { order: 3; flex-basis: 100%; justify-content: flex-end; margin: 0; gap: 8px; flex-wrap: wrap; }
-.statusbar nav:not(:has(button:not([style*="none"]))) { display: none; }
+.statusbar nav { order: 3; flex-basis: 100%; justify-content: flex-end; margin: 0; gap: 0.5rem; flex-wrap: wrap; }
+.statusbar nav:not(:has(button:not([hidden]))) { display: none; }
 .statusbar button { margin: 0; }
+/* Outlined buttons on the coloured bar (Back to saved, Go back, OK): in the
+   state's "on container" colour, like its text (the primary colour was weak
+   on the blue and red containers in dark mode) */
+.statusbar button.border { color: var(--bar-on, var(--primary)); border-color: var(--bar-on, var(--outline)); }
 /* own class names: BeerCSS already styles "error" */
 .statusbar.sb-ok { --bar-color: var(--success); --bar-container: var(--success-container); --bar-on: var(--on-success-container); }
 .statusbar.sb-changed { --bar-color: var(--warning); --bar-container: var(--warning-container); --bar-on: var(--on-warning-container); }
 .statusbar.sb-busy { --bar-color: var(--info); --bar-container: var(--info-container); --bar-on: var(--on-info-container); }
 .statusbar.sb-error { --bar-color: var(--error); --bar-container: var(--error-container); --bar-on: var(--on-error-container); }
 /* Update notice under the status bar: the whole notice is the link to Help → Updates */
-#upd-note { display: block; margin: -8px 0 16px 0; text-decoration: none; }
-#upd-note > .ht_article { margin: 0; padding: 6px 12px; align-items: center; }
+#upd-note { display: block; margin: -0.5rem 0 1rem 0; text-decoration: none; }
+#upd-note > .ht_article { margin: 0; padding: 0.375rem 0.75rem; align-items: center; }
 /* Phones: the same row, just tighter */
 @media (max-width: 600px) {
-    .topbar { gap: 6px; }
-    .topbar > div { padding: 6px 8px; gap: 6px; font-size: 0.875rem; }
+    .topbar { gap: 0.375rem; }
+    .topbar > div { padding: 0.375rem 0.5rem; gap: 0.375rem; font-size: 0.875rem; }
     .statusbar .sb-text small { font-size: 0.75rem; }
     /* only restarts and trials need the detail (countdown) on a phone */
     .statusbar:not(.sb-busy) .sb-text small { display: none; }
     /* icon buttons: the label stays as tooltip and for screen readers */
     .statusbar button > span { display: none; }
-    .statusbar button { padding: 0 8px; }
+    .statusbar button { padding: 0 0.5rem; }
 }
 
 /* ==== Page parts ========================================================== */
 
 /* ---- Status (home page): joystick box, Centre button, readouts ---------- */
-.status-grid { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+.status-grid { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; }
 .stick {
-    position: relative; width: 200px; height: 200px; flex: none;
-    border: 2px solid var(--outline); border-radius: 12px;
+    position: relative; width: 12.5rem; height: 12.5rem; flex: none;
+    border: 2px solid var(--outline); border-radius: 0.75rem;
 }
 .stick::before, .stick::after { content: ""; position: absolute; background: var(--outline-variant); }
 .stick::before { left: 50%; top: 0; bottom: 0; width: 1px; }
 .stick::after { top: 50%; left: 0; right: 0; height: 1px; }
 .stick .dot {
-    position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%;
+    position: absolute; width: 1.125rem; height: 1.125rem; margin: -0.5625rem 0 0 -0.5625rem; border-radius: 50%;
     background: var(--primary); left: 50%; top: 50%; z-index: 1;
 }
-.stick-col { display: flex; flex-direction: column; align-items: center; gap: 12px; flex: none; }
+.stick-col { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; flex: none; }
 .stick-col .centre-row { justify-content: center; margin: 0; }
-.values { width: auto; min-width: 260px; }
-.values td { padding: 4px 8px; }
-.values td:first-child { padding-right: 16px; }
+.values { width: auto; min-width: 16.25rem; }
+.values td { padding: 0.25rem 0.5rem; }
+.values td:first-child { padding-right: 1rem; }
 .values td:last-child { text-align: right; font-size: 1.375rem; line-height: 1.75rem; }
 /* Phones: everything in the middle */
 @media (max-width: 600px) {
@@ -227,27 +231,27 @@ nav.ht_nav .divider { margin-block: 8px; }
 }
 
 /* ---- Adjust: graphs and settings ---------------------------------------- */
-.page-adjust .graphs { display: flex; flex-wrap: wrap; gap: 16px 32px; margin: 8px 0 0 0; }
-.page-adjust .graph { flex: 1 1 260px; max-width: 360px; }
-.page-adjust .graph .setting { margin-top: 12px; }
+.page-adjust .graphs { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin: 0.5rem 0 0 0; }
+.page-adjust .graph { flex: 1 1 16.25rem; max-width: 22.5rem; }
+.page-adjust .graph .setting { margin-top: 0.75rem; }
 /* Centre button in the middle under the two graphs */
-.page-adjust .graph-actions { max-width: 752px; justify-content: center; margin: 0 0 24px 0; }
+.page-adjust .graph-actions { max-width: 47rem; justify-content: center; margin: 0 0 1.5rem 0; }
 .page-adjust .graph svg { width: 100%; height: auto; display: block; }
-.page-adjust .graph h6 { margin: 0 0 4px 0; font-size: 1rem; }
+.page-adjust .graph h6 { margin: 0 0 0.25rem 0; font-size: 1rem; }
 .page-adjust .graph .axis { stroke: var(--outline); stroke-width: 1; }
 .page-adjust .graph .grid { stroke: var(--outline-variant); stroke-width: 1; stroke-dasharray: 3 3; }
 .page-adjust .graph .dead { fill: var(--outline-variant); opacity: 0.5; }
 .page-adjust .graph .curve { fill: none; stroke: var(--primary); stroke-width: 2.5; }
 .page-adjust .graph .dot { fill: var(--tertiary); }
-.page-adjust .graph text { fill: var(--on-surface-variant); font-size: 11px; }
+.page-adjust .graph text { fill: var(--on-surface-variant); font-size: 0.6875rem; }
 
-.page-adjust .setting { margin: 0 0 18px 0; }
-.page-adjust .setting .head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.page-adjust .setting { margin: 0 0 1.125rem 0; }
+.page-adjust .setting .head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
 .page-adjust .setting .value { font-size: 1.375rem; white-space: nowrap; }
-.page-adjust .switches { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 8px 0 16px 0; }
+.page-adjust .switches { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin: 0.5rem 0 1rem 0; }
 /* BeerCSS switch, with its text in its own label next to it (BeerCSS draws the
    switch in the span and expects the text outside) */
-.page-adjust .switch-row { display: flex; align-items: center; gap: 12px; }
+.page-adjust .switch-row { display: flex; align-items: center; gap: 0.75rem; }
 
 /* ---- Config: camera picture, settings, signed-in devices ---------------- */
 /* Show the whole camera picture: full width up to the camera's own size,
@@ -255,7 +259,7 @@ nav.ht_nav .divider { margin-block: 8px; }
 .camera-box {
     position: relative;
     width: 100%;
-    max-width: 640px;
+    max-width: 40rem;
 }
 #camera {
     display: block;
@@ -275,10 +279,10 @@ nav.ht_nav .divider { margin-block: 8px; }
 /* white on purpose: drawn on the camera picture, not on a theme surface */
 #overlay rect.search { stroke: #ffffff; stroke-opacity: 0.6; stroke-dasharray: 8 6; }
 #overlay circle { fill: var(--error); }
-.camera-size { display: flex; flex-wrap: wrap; gap: 0 16px; }
+.camera-size { display: flex; flex-wrap: wrap; gap: 0 1rem; }
 /* side by side: no gap above (BeerCSS puts one between fields that follow each other) */
-.camera-size > .field { flex: 1 1 140px; margin-top: 0 !important; }
-.camera-size { margin-top: 16px; }
+.camera-size > .field { flex: 1 1 8.75rem; margin-top: 0 !important; }
+.camera-size { margin-top: 1rem; }
 /* Access: fit a phone. The device lines wrap, and on a phone the device's
    Sign out button shows only its icon. */
 #devices li { white-space: normal; }
@@ -287,40 +291,43 @@ nav.ht_nav .divider { margin-block: 8px; }
 #access nav { flex-wrap: wrap; }
 @media (max-width: 600px) {
     #devices li button span { display: none; }
-    #devices li button { padding: 0 12px; }
+    #devices li button { padding: 0 0.75rem; }
 }
 /* "Show (wrong values …)": recognisable as something that opens: primary
    colour and a chevron that turns when open */
-.page-config summary.reveal { display: flex; align-items: flex-start; gap: 4px; color: var(--primary); }
+.page-config summary.reveal { display: flex; align-items: flex-start; gap: 0.25rem; color: var(--primary); }
 .page-config summary.reveal > i { transition: transform 0.2s; flex: none; }
 .page-config details[open] > summary.reveal > i { transform: rotate(180deg); }
 /* Centre button in the middle under the picture */
-.camera-actions { max-width: 640px; justify-content: center; }
+.camera-actions { max-width: 40rem; justify-content: center; }
 
 /* ---- Wi-Fi (setup page and hotspot portal) ------------------------------ */
-.wifi-now { display: flex; align-items: center; gap: 16px; padding: 16px; margin: 0 0 16px 0;
-        border-radius: 12px; background: var(--surface-container); }
+.wifi-now { display: flex; align-items: center; gap: 1rem; padding: 1rem; margin: 0 0 1rem 0;
+        border-radius: 0.75rem; background: var(--surface-container); }
 .wifi-now > i { font-size: 2rem; color: var(--primary); }
 .wifi-now .what { flex: 1 1 auto; min-width: 0; }
 .wifi-now .what > div:first-child { font-size: 1.125rem; font-weight: 500; overflow-wrap: anywhere; }
-.list-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0; }
+.list-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin: 0.5rem 0; }
 .list-head h2 { margin: 0; }
-.page-wifi article.border { margin-top: 8px; }
+.page-wifi article.border { margin-top: 0.5rem; }
 .page-wifi .actions { justify-content: flex-end; flex-wrap: wrap; }
+/* Eye icon in the password field: above the input (BeerCSS puts the input over
+   the field's icons), and a pointer like a button */
+#show-password { cursor: pointer; z-index: 2; }
 
 /* ---- Help: chips, expansion panels, tables, updates --------------------- */
-.help-chips { flex-wrap: wrap; gap: 8px; margin: 0 0 16px 0; }
+.help-chips { flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1rem 0; }
 .help-chips .chip { margin: 0; }
 
-
-.tips td { padding: 6px 12px 6px 0; vertical-align: top; }
+/* Tables on Help: BeerCSS tables (cell spacing; the tips with row lines,
+   table.border); only the alignment and the column width are our own */
+.tips td { vertical-align: top; }
 .tips td:first-child { width: 40%; }
-.about td { padding: 4px 16px 4px 0; vertical-align: top; }
+.about td { vertical-align: top; }
 .about td:last-child { overflow-wrap: anywhere; }
-.upd td { padding-bottom: 12px; }
-.upd button { margin: 6px 0 0 0; }
-.upd .checkbox { margin: 6px 0 0 0; }
-.upd-install { margin: 0 0 12px 0; }
+.upd button { margin: 0.375rem 0 0 0; }
+.upd .checkbox { margin: 0.375rem 0 0 0; }
+.upd-install { margin: 0 0 0.75rem 0; }
 @media (max-width: 600px) {
     .tips td:first-child { width: auto; }
 }

@@ -19,7 +19,7 @@
             {{#first}}<p>The PIN is <b>1234</b> until you choose your own; you choose it right after signing in.</p>{{/first}}
             <p>This device then stays signed in: the PIN is asked for again only after a year without use.</p>
             <p class="error-text" id="error">{{error}}</p>
-            <p id="wait-text" style="display: none">Too many wrong PINs. Please wait <b id="wait">{{wait}}</b> seconds.</p>
+            <p id="wait-text" hidden>Too many wrong PINs. Please wait <b id="wait">{{wait}}</b> seconds.</p>
             <nav>
                 <button type="submit" id="sign-in"><i aria-hidden="true">login</i><span>Sign in</span></button>
             </nav>
@@ -38,7 +38,7 @@
         let left = parseInt("{{wait}}", 10) || 0;
         const button = document.getElementById("sign-in");
         function tick() {
-            document.getElementById("wait-text").style.display = left > 0 ? "" : "none";
+            document.getElementById("wait-text").hidden = !(left > 0);
             document.getElementById("wait").textContent = left;
             button.disabled = left > 0;
             if (left > 0) { left--; setTimeout(tick, 1000); }

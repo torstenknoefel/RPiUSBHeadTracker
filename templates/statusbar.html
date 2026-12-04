@@ -17,17 +17,17 @@
     </div>
     <i id="sb-icon" aria-hidden="true">hourglass_empty</i>
     <nav>
-        <button class="small" id="sb-save" title="Save" aria-label="Save" style="display: none"><i aria-hidden="true">save</i><span>Save</span></button>
-        <button class="small border" id="sb-revert" title="Back to saved" aria-label="Back to saved" style="display: none"><i aria-hidden="true">undo</i><span>Back to saved</span></button>
-        <button class="small" id="sb-restart" title="Try now" aria-label="Try now" style="display: none"><i aria-hidden="true">restart_alt</i><span>Try now</span></button>
-        <button class="small" id="sb-keep" title="Keep" aria-label="Keep" style="display: none"><i aria-hidden="true">check</i><span>Keep</span></button>
-        <button class="small border" id="sb-undo" title="Go back" aria-label="Go back" style="display: none"><i aria-hidden="true">undo</i><span>Go back</span></button>
-        <button class="small border" id="sb-dismiss" title="OK" aria-label="OK" style="display: none"><i aria-hidden="true">close</i><span>OK</span></button>
+        <button class="small" id="sb-save" title="Save" aria-label="Save" hidden><i aria-hidden="true">save</i><span>Save</span></button>
+        <button class="small border" id="sb-revert" title="Back to saved" aria-label="Back to saved" hidden><i aria-hidden="true">undo</i><span>Back to saved</span></button>
+        <button class="small" id="sb-restart" title="Try now" aria-label="Try now" hidden><i aria-hidden="true">restart_alt</i><span>Try now</span></button>
+        <button class="small" id="sb-keep" title="Keep" aria-label="Keep" hidden><i aria-hidden="true">check</i><span>Keep</span></button>
+        <button class="small border" id="sb-undo" title="Go back" aria-label="Go back" hidden><i aria-hidden="true">undo</i><span>Go back</span></button>
+        <button class="small border" id="sb-dismiss" title="OK" aria-label="OK" hidden><i aria-hidden="true">close</i><span>OK</span></button>
     </nav>
 </div>
 </div>
 <!-- Updates (only with the update package): a new head tracker, security fixes, an update running -->
-<a id="upd-note" href="/help#updates" style="display: none">
+<a id="upd-note" href="/help#updates" hidden>
     <article class="ht_article info-container"><i id="upd-note-icon" aria-hidden="true">system_update_alt</i><span id="upd-note-text"></span></article>
 </a>
 <script>
@@ -60,8 +60,8 @@
             el("sb-icon").textContent = icon;
             el("sb-title").textContent = title;
             el("sb-detail").textContent = detail;
-            for (const b of ["save", "revert", "restart", "keep", "undo", "dismiss"])  // (BeerCSS buttons ignore "hidden")
-                el("sb-" + b).style.display = buttons.includes(b) ? "" : "none";
+            for (const b of ["save", "revert", "restart", "keep", "undo", "dismiss"])
+                el("sb-" + b).hidden = !buttons.includes(b);
         }
 
         // Pages with settings (Config, Adjust) show the values after a restart or "Back to saved"
@@ -184,7 +184,7 @@
                 }
                 document.getElementById("upd-note-icon").textContent = u.running ? "sync" : "system_update_alt";
                 document.getElementById("upd-note-text").textContent = parts.join(" · ");
-                note.style.display = parts.length ? "" : "none";
+                note.hidden = parts.length === 0;
             } catch (e) { /* the bar above shows a lost connection */ }
             setTimeout(updates, running ? 5000 : 60000);
         }
