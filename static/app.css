@@ -66,6 +66,35 @@ main article.border + article.border, main form + form, main article.border + fo
     .ht_details .body { padding-left: 16px; }
 }
 
+/* .ht_nav, from BeerCSS nav.left / nav.bottom (Material 3 navigation drawer,
+   rail and bottom bar): the carbon background, a dark surface in both themes,
+   so always the dark scheme's colours on it and the text stays readable. In
+   the drawer the items are 48 px high instead of 56 and the divider has room
+   above and below, so the highlight of the current page does not touch it
+   and is not oversized next to the small labels. */
+nav.ht_nav.l {
+    background-image: url('/static/carbon-tile.png');
+    background-size: 40%;
+}
+nav.ht_nav.m {
+    background-image: url('/static/carbon-tile.png');
+    background-size: 80%;
+}
+nav.ht_nav.s {
+    background-image: url('/static/carbon-tile.png');
+    background-size: 7%;
+}
+nav.ht_nav {
+    --on-surface:#ede0dd;
+    --on-surface-variant:#d8c2be;
+    --outline-variant:#534340;
+    --secondary-container:#5d3f3a;
+    --on-secondary-container:#ffdad4;
+    color: var(--on-surface);
+}
+nav.ht_nav.max.l > a:not(.button, .chip) { block-size: 3rem; }
+nav.ht_nav .divider { margin-block: 8px; }
+
 /* .ht_list, from BeerCSS .list (Material 3 list): rows you pick, as buttons.
    BeerCSS makes a whole row clickable only for a link (li > a:only-child);
    here a button fills the row the same way. Hover and keyboard focus in the
@@ -85,29 +114,6 @@ main article.border + article.border, main form + form, main article.border + fo
 .ht_list > li > button:only-child[disabled] { opacity: 0.5; cursor: default; }
 
 /* ==== Own components ====================================================== */
-
-/* Carbon menu (drawer, rail, bottom bar): a dark surface in both themes, so
-   always the dark scheme's colours on it and the text stays readable */
-nav.l {
-    background-image: url('/static/carbon-tile.png');
-    background-size: 40%;
-}
-nav.m {
-    background-image: url('/static/carbon-tile.png');
-    background-size: 80%;
-}
-nav.s {
-    background-image: url('/static/carbon-tile.png');
-    background-size: 7%;
-}
-nav.l, nav.m, nav.s {
-    --on-surface:#ede0dd;
-    --on-surface-variant:#d8c2be;
-    --outline-variant:#534340;
-    --secondary-container:#5d3f3a;
-    --on-secondary-container:#ffdad4;
-    color: var(--on-surface);
-}
 
 /* Number readouts in the brand typeface (Material 3 "display" role) */
 .readout {
@@ -283,6 +289,11 @@ nav.l, nav.m, nav.s {
     #devices li button span { display: none; }
     #devices li button { padding: 0 12px; }
 }
+/* "Show (wrong values …)": recognisable as something that opens: primary
+   colour and a chevron that turns when open */
+.page-config summary.reveal { display: flex; align-items: flex-start; gap: 4px; color: var(--primary); }
+.page-config summary.reveal > i { transition: transform 0.2s; flex: none; }
+.page-config details[open] > summary.reveal > i { transform: rotate(180deg); }
 /* Centre button in the middle under the picture */
 .camera-actions { max-width: 640px; justify-content: center; }
 
@@ -293,7 +304,7 @@ nav.l, nav.m, nav.s {
 .wifi-now .what { flex: 1 1 auto; min-width: 0; }
 .wifi-now .what > div:first-child { font-size: 1.125rem; font-weight: 500; overflow-wrap: anywhere; }
 .list-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0; }
-.list-head h6 { margin: 0; }
+.list-head h2 { margin: 0; }
 .page-wifi article.border { margin-top: 8px; }
 .page-wifi .actions { justify-content: flex-end; flex-wrap: wrap; }
 

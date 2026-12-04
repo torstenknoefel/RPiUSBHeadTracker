@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <!-- New PIN: right after the first login (the PIN is still 1234: every page
-     leads here, no menu), or from the Config page (with the current PIN). -->
+     leads here; brand header, no menu), or from the Config page (with the
+     current PIN; menu, status bar and page title like the other pages). -->
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml">
 <head>
     {{> head.html}}
@@ -8,11 +9,13 @@
 <body>
     {{^first}}{{> menu.html}}{{/first}}
     <main class="responsive">
-        {{> brand.html}}
+        {{#first}}{{> brand.html}}{{/first}}
+        {{^first}}{{> statusbar.html}}
+        <h1>Change PIN</h1>{{/first}}
 
         {{#done}}
         <div class="form-narrow">
-            <p><i aria-hidden="true">check_circle</i> The new PIN is set. Other devices that were signed in have to sign in again with it.</p>
+            <article class="ht_article success-container"><i aria-hidden="true">check_circle</i><div>The new PIN is set. Other devices that were signed in have to sign in again with it.</div></article>
             <nav><a class="button" href="{{#first}}/{{/first}}{{^first}}/config#access{{/first}}"><i aria-hidden="true">arrow_forward</i><span>Continue</span></a></nav>
         </div>
         {{/done}}
@@ -45,5 +48,21 @@
         </form>
         {{/done}}
     </main>
+    {{^first}}
+    <script>
+        // Tracker state for the bar at the top
+        async function track() {
+            try {
+                const r = await fetch("/state", { cache: "no-store" });
+                if (!r.ok) throw new Error(r.status);
+                window.htTrackState(await r.json());
+            } catch (e) {
+                window.htTrackState(null);
+            }
+            setTimeout(track, 500);
+        }
+        track();
+    </script>
+    {{/first}}
 </body>
 </html>

@@ -95,8 +95,8 @@ static crow::json::wvalue model_options(const RPiHTConfigData& data)
 {
   struct Choice { const char* value; std::string text; bool usable; };
   const Choice choices[] = {
-    { "yunet", "YuNet \xE2\x80\x93 fast, weaker up/down (default)", true },
-    { "neuralnet", NeuralPose::built_in() ? "NeuralNet \xE2\x80\x93 precise up/down, more CPU"
+    { "yunet", "YuNet \xE2\x80\x93 fast (default)", true },
+    { "neuralnet", NeuralPose::built_in() ? "NeuralNet \xE2\x80\x93 precise, more CPU"
                                           : "NeuralNet (not built in)", NeuralPose::built_in() },
   };
   std::vector<crow::json::wvalue> list;
