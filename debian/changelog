@@ -24,6 +24,9 @@ rpi-headtracker (0.4.2) unstable; urgency=medium
     titles as h2 in the Material 3 sizes; Help panels as .ht_details (from
     BeerCSS details/summary); the brand header of sign in, PIN and portal
     as one partial (brand.html).
+  * Web pages, step 5: the Wi-Fi networks nearby as a Material 3 list
+    (BeerCSS .list, like the signed-in devices on Config) with .ht_list for
+    rows you pick: picked row, rows that cannot be picked, long names wrap.
   * Update result: "1 package" instead of "1 packages".
   * Removed unused files (old test pages, example template, RPiHTWebServer.cpp).
 

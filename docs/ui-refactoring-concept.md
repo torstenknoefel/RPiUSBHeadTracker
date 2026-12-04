@@ -188,7 +188,7 @@ templates/
 2. **`app.css` and `app.js`** (done in 0.4.2): move all `<style>` blocks and the shared JavaScript out of the templates, without changing the look. Done: all styles, the sign-out redirect and the menu marker; the shared state poller and Centre button are left for a later step, because they change how the pages behave. Measure: the same screenshots before and after, at 375 px and 1280 px, light and dark.
 3. **Notices and colour role classes** (done in 0.4.2, Material 3 container colours chosen): one notice component; the status bar, update notice, update result and Wi-Fi notice use it.
 4. **Cards and headings** (done in 0.4.2): sections as `article` cards with `h1` (page) / `h2` (card) in BeerCSS sizes; real forms stay fieldsets inside them; the brand header as a partial.
-5. **Lists:** Wi-Fi networks as `ul.list`, same look as the device list.
+5. **Lists** (done in 0.4.2): Wi-Fi networks as `ul.list`, same look as the device list.
 6. **Adjust:** M3 sliders and switches; the help texts as `field-help`; the button emphasis on Config and Adjust (one filled button per group).
 7. **Typography pass:** `.small-text` only for captions; check line lengths and spacing on a phone.
 

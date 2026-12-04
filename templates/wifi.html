@@ -20,7 +20,7 @@
                 <h6>Networks nearby</h6>
                 <button class="border small" id="rescan" title="Search for networks again"><i aria-hidden="true">refresh</i><span>Search again</span></button>
             </div>
-            <ul class="networks" id="networks"><li class="empty small-text">Searching …</li></ul>
+            <ul class="list border ht_list" id="networks"><li class="small-text">Searching …</li></ul>
 
             <form id="join">
                 <article class="border">
@@ -132,7 +132,7 @@
             ul.replaceChildren();
             if (list.length === 0) {
                 const li = document.createElement("li");
-                li.className = "empty small-text";
+                li.className = "small-text";
                 li.textContent = "No networks found. Type the name below, or search again.";
                 ul.append(li);
                 return;
@@ -148,7 +148,7 @@
                 i.textContent = strength(n.signal);
                 i.setAttribute("aria-hidden", "true");
                 const name = document.createElement("span");
-                name.className = "name";
+                name.className = "max";
                 name.textContent = n.ssid;
                 const sec = document.createElement("i");
                 sec.textContent = n.open ? "lock_open" : "lock";
@@ -172,7 +172,7 @@
         // the phone sending everything over mobile data (the Wi-Fi has no internet)
         function noAnswer() {
             const li = document.createElement("li");
-            li.className = "empty small-text";
+            li.className = "small-text";
             li.textContent = "No answer from the tracker.";
             el("networks").replaceChildren(li);
             notice("error", "signal_wifi_bad",
@@ -202,7 +202,7 @@
         }
 
         el("rescan").addEventListener("click", async () => {
-            el("networks").replaceChildren(Object.assign(document.createElement("li"), { className: "empty small-text", textContent: "Searching …" }));
+            el("networks").replaceChildren(Object.assign(document.createElement("li"), { className: "small-text", textContent: "Searching …" }));
             await load(true);
         });
 
