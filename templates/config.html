@@ -14,15 +14,12 @@
             <svg id="overlay" viewBox="0 0 640 480" preserveAspectRatio="none"></svg>
         </div>
         <nav class="camera-actions">
-            <button id="centre" title="Look straight at the screen, then press">
-                <i aria-hidden="true">center_focus_strong</i>
-                <span>Centre</span>
-            </button>
+            {{> centre.html}}
         </nav>
-        <p class="small-text">Aim the camera so that your whole face is in the picture. The green box shows where the tracker finds the face; with the YuNet face model, red points mark the eyes, nose tip and mouth corners.</p>
+        <p>Aim the camera so that your whole face is in the picture. The green box shows where the tracker finds the face; with the YuNet face model, red points mark the eyes, nose tip and mouth corners.</p>
 
         <!-- Face model and detection size: used right away, through /tracking -->
-        <form id="face" onsubmit="return false">
+        <form id="face">
             <article class="border">
                 <h2>Face detection <a href="/help#trouble" class="help-link" title="Help: no face found" aria-label="Help: no face found"><i aria-hidden="true">help</i></a></h2>
                 <p class="live-note small-text"><i class="small" aria-hidden="true">bolt</i>Changes are used right away.</p>
@@ -73,7 +70,7 @@
             <input type="hidden" name="section" value="camera" />
             <article class="border">
                 <h2>Camera <a href="/help#trouble" class="help-link" title="Help: settings undone" aria-label="Help: settings undone"><i aria-hidden="true">help</i></a></h2>
-                <p class="small-text">Used after a restart. <b>Try</b> restarts with them for {{trial_seconds}} seconds; press <b>Keep</b> in the bar at the top to stay with them.</p>
+                <p>Used after a restart. <b>Try</b> restarts with them for {{trial_seconds}} seconds; press <b>Keep</b> in the bar at the top to stay with them.</p>
                 <div class="camera-size">
                     <div class="field border label">
                         <input type="number" id="cam_width" name="cam_width" value="{{cam_width}}" placeholder=" " />
@@ -112,7 +109,7 @@
         <!-- Wi-Fi: on its own page (also the hotspot's setup page) -->
         <article class="border">
             <h2>Wi-Fi <a href="/help#wifi" class="help-link" title="Help: Wi-Fi" aria-label="Help: Wi-Fi"><i aria-hidden="true">help</i></a></h2>
-            <p class="small-text" id="wifi-now">–</p>
+            <p id="wifi-now">–</p>
             <nav class="right-align">
                 <a class="button border" href="/setup"><i aria-hidden="true">wifi</i><span>Change Wi-Fi</span></a>
             </nav>
@@ -121,7 +118,7 @@
         <!-- PIN and signed-in devices (see Auth.h); the list comes from /devices -->
         <article class="border" id="access">
             <h2>Access <a href="/help#access" class="help-link" title="Help: PIN" aria-label="Help: PIN"><i aria-hidden="true">help</i></a></h2>
-            <p class="small-text">This page asks for the PIN once per device. A device stays signed in until it is unused for a year, or until the PIN is changed.</p>
+            <p>This page asks for the PIN once per device. A device stays signed in until it is unused for a year, or until the PIN is changed.</p>
             <ul class="list border" id="devices"></ul>
             <nav class="right-align">
                 <form method="post" action="/logout"><button type="submit" class="border"><i aria-hidden="true">logout</i><span>Sign out</span></button></form>
@@ -129,14 +126,17 @@
             </nav>
         </article>
 
+        <!-- Updates (only with the update package; see updates.html) -->
+{{> updates.html}}
+
         <!-- Joystick device and web server: used after a restart -->
         <form action="/config" method="post">
             <input type="hidden" name="section" value="connection" />
             <article class="border">
                 <h2>Joystick device and web server <a href="/help#trouble" class="help-link" title="Help: problems" aria-label="Help: problems"><i aria-hidden="true">help</i></a></h2>
-                <p class="small-text">Used after a restart, like the camera values above.</p>
+                <p>Used after a restart, like the camera values above.</p>
                 <details>
-                    <summary class="small-text">Show (wrong values here can make the joystick or this web page unreachable)</summary>
+                    <summary class="reveal"><i aria-hidden="true">expand_more</i><span>Show (wrong values here can make the joystick or this web page unreachable)</span></summary>
                     <div class="field border label">
                         <input type="text" id="device" name="device" value="{{device}}" placeholder=" " />
                         <label for="device">Joystick device</label>
@@ -171,6 +171,8 @@
     </main>
     <script>
         const el = id => document.getElementById(id);
+        // Face detection settings are sent right away, that form itself is never sent
+        el("face").addEventListener("submit", e => e.preventDefault());
 
         // Which Wi-Fi the tracker is on (once, when the page opens)
         (async () => {
@@ -261,35 +263,22 @@
             return e;
         }
 
-        async function track() {
-            try {
-                const r = await fetch("/state", { cache: "no-store" });
-                if (!r.ok) throw new Error(r.status);
-                const s = await r.json();
-                if (s.frame.width > 0)
-                    overlay.setAttribute("viewBox", "0 0 " + s.frame.width + " " + s.frame.height);
-                overlay.replaceChildren();
-                if (s.search) {  // the crop YuNet searched around the face
-                    const [x, y, w, h] = s.search;
-                    overlay.appendChild(shape("rect", { x: x, y: y, width: w, height: h, class: "search" }));
-                }
-                if (s.face) {
-                    const [x, y, w, h] = s.box;
-                    overlay.appendChild(shape("rect", { x: x, y: y, width: w, height: h, rx: 4 }));
-                    for (const [px, py] of s.points)
-                        overlay.appendChild(shape("circle", { cx: px, cy: py, r: 4 }));
-                }
-                window.htTrackState(s);
-            } catch (e) {
-                overlay.replaceChildren();
-                window.htTrackState(null);
+        // Face box and points, ten times per second (htPollState: app.js)
+        htPollState(100, s => {
+            overlay.replaceChildren();
+            if (!s) return;  // no connection: no box
+            if (s.frame.width > 0)
+                overlay.setAttribute("viewBox", "0 0 " + s.frame.width + " " + s.frame.height);
+            if (s.search) {  // the crop YuNet searched around the face
+                const [x, y, w, h] = s.search;
+                overlay.appendChild(shape("rect", { x: x, y: y, width: w, height: h, class: "search" }));
             }
-            setTimeout(track, 100);
-        }
-        track();
-
-        el("centre").addEventListener("click", async () => {
-            await fetch("/centre", { method: "POST" });
+            if (s.face) {
+                const [x, y, w, h] = s.box;
+                overlay.appendChild(shape("rect", { x: x, y: y, width: w, height: h, rx: 4 }));
+                for (const [px, py] of s.points)
+                    overlay.appendChild(shape("circle", { cx: px, cy: py, r: 4 }));
+            }
         });
 
         // Face model, detection size, face search and cores: sent right away; the other head

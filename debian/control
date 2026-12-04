@@ -92,9 +92,10 @@ Depends: ca-certificates,
          util-linux,
          ${misc:Depends}
 Description: updates for the RPi head tracker from its web page
- Adds an Updates part to the head tracker's Help page, with two buttons: one
- installs the newest head tracker release from GitHub, the other the
- Raspberry Pi OS updates (security fixes among them). Once a day, and shortly
+ Adds an Updates card to the head tracker's Config page: a checkbox for each
+ update there is (the newest head tracker release from GitHub, the Raspberry
+ Pi OS updates with their security fixes) and one Install button, which
+ installs the ticked ones in one go. Once a day, and shortly
  after each start, it looks for updates; the pages then show a notice.
  .
  Works with the read-only system (rpi-headtracker-protect): an update restarts

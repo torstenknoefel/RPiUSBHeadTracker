@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <!-- New PIN: right after the first login (the PIN is still 1234: every page
-     leads here, no menu), or from the Config page (with the current PIN). -->
+     leads here; brand header, no menu), or from the Config page (with the
+     current PIN; menu, status bar and page title like the other pages). -->
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml">
 <head>
     {{> head.html}}
@@ -8,11 +9,13 @@
 <body>
     {{^first}}{{> menu.html}}{{/first}}
     <main class="responsive">
-        {{> brand.html}}
+        {{#first}}{{> brand.html}}{{/first}}
+        {{^first}}{{> statusbar.html}}
+        <h1>Change PIN</h1>{{/first}}
 
         {{#done}}
         <div class="form-narrow">
-            <p><i aria-hidden="true">check_circle</i> The new PIN is set. Other devices that were signed in have to sign in again with it.</p>
+            <article class="ht_article success-container"><i aria-hidden="true">check_circle</i><div>The new PIN is set. Other devices that were signed in have to sign in again with it.</div></article>
             <nav><a class="button" href="{{#first}}/{{/first}}{{^first}}/config#access{{/first}}"><i aria-hidden="true">arrow_forward</i><span>Continue</span></a></nav>
         </div>
         {{/done}}
@@ -20,23 +23,26 @@
         <form method="post" action="/pin" class="form-narrow">
             {{#first}}<p>Anyone on your network could sign in with <b>1234</b>. Please choose your own PIN of 4 to 8 digits.</p>{{/first}}
             {{^first}}
-            <div class="field border label">
+            <div class="field border label suffix ht_field">
                 <input type="password" id="current" name="current" inputmode="numeric" autocomplete="current-password"
                        maxlength="8" placeholder=" " required>
                 <label for="current">Current PIN</label>
+                <i role="button" tabindex="0" data-what="the PIN" title="Show the PIN" aria-label="Show the PIN">visibility</i>
             </div>
             {{/first}}
-            <div class="field border label">
+            <div class="field border label suffix ht_field">
                 <input type="password" id="pin" name="pin" inputmode="numeric" autocomplete="new-password"
                        minlength="4" maxlength="8" pattern="[0-9]{4,8}" placeholder=" " required {{#first}}autofocus{{/first}}>
                 <label for="pin">New PIN (4 to 8 digits)</label>
+                <i role="button" tabindex="0" data-what="the PIN" title="Show the PIN" aria-label="Show the PIN">visibility</i>
             </div>
-            <div class="field border label">
+            <div class="field border label suffix ht_field">
                 <input type="password" id="pin2" name="pin2" inputmode="numeric" autocomplete="new-password"
                        minlength="4" maxlength="8" pattern="[0-9]{4,8}" placeholder=" " required>
                 <label for="pin2">New PIN again</label>
+                <i role="button" tabindex="0" data-what="the PIN" title="Show the PIN" aria-label="Show the PIN">visibility</i>
             </div>
-            <p class="small-text">All other signed-in devices are signed out; this one stays signed in.</p>
+            <p>All other signed-in devices are signed out; this one stays signed in.</p>
             <p class="error-text">{{error}}</p>
             <nav>
                 {{^first}}<a class="button border" href="/config#access"><i aria-hidden="true">close</i><span>Cancel</span></a>{{/first}}
@@ -45,5 +51,11 @@
         </form>
         {{/done}}
     </main>
+    {{^first}}
+    <script>
+        // Tracker state for the bar at the top (htPollState: app.js)
+        htPollState(500);
+    </script>
+    {{/first}}
 </body>
 </html>

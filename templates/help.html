@@ -17,7 +17,7 @@
             <a class="chip" href="#tuning"><i aria-hidden="true">tune</i><span>Tuning</span></a>
             <a class="chip" href="#wifi"><i aria-hidden="true">wifi</i><span>Wi-Fi</span></a>
             <a class="chip" href="#access"><i aria-hidden="true">key</i><span>PIN</span></a>
-            <a class="chip" href="#updates" id="updates-chip" style="display: none"><i aria-hidden="true">system_update_alt</i><span>Updates</span></a>
+            <a class="chip" href="#updates" id="updates-chip" hidden><i aria-hidden="true">system_update_alt</i><span>Updates</span></a>
             <a class="chip" href="#trouble"><i aria-hidden="true">build</i><span>Problems</span></a>
             <a class="chip" href="#about"><i aria-hidden="true">info</i><span>About</span></a>
         </nav>
@@ -58,13 +58,13 @@
             <div class="body">
                 <h6>The bar at the top, left: the tracker</h6>
                 <ul>
-                    <li><i class="fill small" style="color: var(--success)" aria-hidden="true">flag</i> <b>Tracking your head</b> – everything works.</li>
-                    <li><i class="fill small" style="color: var(--warning)" aria-hidden="true">flag</i> <b>Setting the centre …</b> – look straight at the screen for a moment.</li>
-                    <li><i class="fill small" style="color: var(--error)" aria-hidden="true">flag</i> <b>No face found</b> – the joystick holds its position for a moment, then goes back to the middle; see <a href="#trouble" class="link">Problems</a>.</li>
+                    <li><i class="fill small success-text" aria-hidden="true">flag</i> <b>Tracking your head</b> – everything works.</li>
+                    <li><i class="fill small warning-text" aria-hidden="true">flag</i> <b>Setting the centre …</b> – look straight at the screen for a moment.</li>
+                    <li><i class="fill small error-text" aria-hidden="true">flag</i> <b>No face found</b> – the joystick holds its position for a moment, then goes back to the middle; see <a href="#trouble" class="link">Problems</a>.</li>
                 </ul>
                 <h6>The bar at the top, right: the settings</h6>
                 <ul>
-                    <li><i class="small" style="color: var(--success)" aria-hidden="true">sports_score</i> <b>Settings saved and in use</b> – nothing to do.</li>
+                    <li><i class="small success-text" aria-hidden="true">sports_score</i> <b>Settings saved and in use</b> – nothing to do.</li>
                     <li><b>Yellow</b> – you changed something that is not saved yet, or that needs a restart. The buttons say what you can do: <b>Save</b>, <b>Back to saved</b> or <b>Try now</b>.</li>
                     <li><b>Blue</b> – the program restarts or tries new settings. Press <b>Keep</b> within {{trial_seconds}} seconds, or the last working settings come back.</li>
                     <li><b>Red</b> – a change was undone (the bar says why), or there is no connection.</li>
@@ -82,7 +82,7 @@
             <summary><i aria-hidden="true">tune</i>Tuning<i class="chev" aria-hidden="true">expand_more</i></summary>
             <div class="body">
                 <p>All of these are on <a href="/adjust" class="link">Adjust</a> and work right away. Watch the dot on the graph while you move your head. Press <b>Save</b> in the bar when you like it.</p>
-                <table class="tips">
+                <table class="border tips">
                     <tr><td><b>The view moves too much</b></td><td>Make <b>Range</b> larger.</td></tr>
                     <tr><td><b>I have to turn my head too far</b></td><td>Make <b>Range</b> smaller.</td></tr>
                     <tr><td><b>The view shakes when I hold still</b></td><td>Make <b>Dead zone</b> larger or <b>Smoothing</b> lower. On Config: the <b>NeuralNet</b> face model, or with YuNet a larger <b>face detection size</b>.</td></tr>
@@ -128,43 +128,11 @@
         </details>
 
         <!-- Only with the update package (rpi-headtracker-update); filled from /update -->
-        <details class="ht_details" id="updates" style="display: none">
+        <details class="ht_details" id="updates" hidden>
             <summary><i aria-hidden="true">system_update_alt</i>Updates<i class="chev" aria-hidden="true">expand_more</i></summary>
             <div class="body">
-                <article class="ht_article info-container" id="u-running" style="display: none">
-                    <progress class="circle small"></progress>
-                    <div>
-                        <b id="u-running-title">Updating …</b><br>
-                        <span id="u-step"></span><br>
-                        <small>Do not unplug the tracker. It restarts on its own (with the read-only system twice) and is back in a few minutes; this page goes on by itself.</small>
-                    </div>
-                </article>
-                <article class="ht_article" id="u-last" style="display: none">
-                    <i id="u-last-icon" aria-hidden="true">check_circle</i><span id="u-last-text"></span>
-                </article>
-                <table class="about upd">
-                    <tr>
-                        <td class="readout-label">Head tracker</td>
-                        <td><span id="u-tracker">–</span><br>
-                            <label class="checkbox" id="u-tracker-pick" style="display: none"><input type="checkbox" id="u-tracker-box"><span id="u-tracker-box-text">Install</span></label></td>
-                    </tr>
-                    <tr>
-                        <td class="readout-label">System<br><small>Raspberry Pi OS</small></td>
-                        <td><span id="u-system">–</span><br>
-                            <label class="checkbox" id="u-system-pick" style="display: none"><input type="checkbox" id="u-system-box"><span>Install the system updates</span></label></td>
-                    </tr>
-                    <tr>
-                        <td class="readout-label">Last checked</td>
-                        <td><span id="u-checked">–</span><br>
-                            <button class="small border" id="u-check-btn"><i aria-hidden="true">refresh</i><span>Check now</span></button></td>
-                    </tr>
-                </table>
-                <!-- One button for what is ticked above: both in one go need only one restart cycle -->
-                <nav class="upd-install" id="u-install-row" style="display: none">
-                    <button id="u-install-btn"><i aria-hidden="true">download</i><span id="u-install-text">Install</span></button>
-                </nav>
-                <p id="u-error" class="error-text" style="display: none"></p>
-                <p>The tracker checks for updates shortly after it starts and then once a day; the bar at the top of the pages shows when there is one. New updates are ticked; untick what you do not want now. <b>Install</b> installs the ticked ones together, takes a few minutes and restarts the tracker: not while you drive. The system updates include the security fixes of Raspberry Pi OS.</p>
+                <p>The tracker checks for updates shortly after it starts and then once a day; the bar at the top of the pages shows when there is one, for the head tracker and for the system (Raspberry Pi OS, with its security fixes).</p>
+                <p>Install them on <a href="/config#updates" class="link">Config → Updates</a>: new updates are ticked, untick what you do not want now. <b>Install</b> installs the ticked ones together, takes a few minutes and restarts the tracker (with the read-only system twice): not while you drive, and do not unplug it meanwhile.</p>
             </div>
         </details>
 
@@ -237,25 +205,8 @@
         window.addEventListener("hashchange", openFromHash);
         openFromHash();
 
-        // Tracker state for the bar at the top
-        async function track() {
-            try {
-                const r = await fetch("/state", { cache: "no-store" });
-                if (!r.ok) throw new Error(r.status);
-                window.htTrackState(await r.json());
-            } catch (e) {
-                window.htTrackState(null);
-            }
-            setTimeout(track, 500);
-        }
-        track();
-
-        function duration(s) {
-            const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
-            if (d > 0) return d + " d " + h + " h";
-            if (h > 0) return h + " h " + m + " min";
-            return m + " min";
-        }
+        // Tracker state for the bar at the top (htPollState: app.js)
+        htPollState(500);
 
         // About this tracker
         async function info() {
@@ -279,150 +230,23 @@
                     (i.neuralnet_built_in ? "" : " (NeuralNet not built in)");
                 el("i-device").textContent = i.device;
                 el("i-config").textContent = i.config_file;
-                el("i-uptime").textContent = duration(i.uptime_s);
+                el("i-uptime").textContent = htDuration(i.uptime_s);
                 el("i-opencv").textContent = i.opencv;
             } catch (e) { /* the bar shows the lost connection */ }
             setTimeout(info, 10000);
         }
         info();
 
-        // Updates (only with the update package). An update started here is
-        // remembered for this tab, so the page knows it through the restarts:
-        // { what, last } with "last" the time of the last result before it.
-        let started = JSON.parse(sessionStorage.getItem("htUpdate") || "null");
-        const show = (id, on) => { el(id).style.display = on ? "" : "none"; };
-        function ago(t) {
-            const s = Math.max(0, Date.now() / 1000 - t);
-            return s < 90 ? "just now" : duration(s) + " ago";
-        }
-        let current = null;  // the last answer of /update
-        let checkAsked = 0;  // when "Check now" was pressed: the check may not have begun yet
-
-        // A checkbox for each update there is, ticked when it appears (the user
-        // may untick it); one Install button for the ticked ones
-        function offer(id, on) {
-            const pick = el(id + "-pick");
-            if (on && pick.style.display === "none") el(id + "-box").checked = true;
-            show(id + "-pick", on);
-        }
-        function picked() {
-            const tracker = el("u-tracker-pick").style.display !== "none" && el("u-tracker-box").checked;
-            const system = el("u-system-pick").style.display !== "none" && el("u-system-box").checked;
-            return tracker && system ? "all" : tracker ? "tracker" : system ? "system" : "";
-        }
-        function showInstall() {
-            const any = el("u-tracker-pick").style.display !== "none" || el("u-system-pick").style.display !== "none";
-            show("u-install-row", any);
-            const what = picked();
-            el("u-install-btn").disabled = !what;
-            el("u-install-text").textContent = what === "all" ? "Install both" : "Install";
-        }
-
-        function showUpdates(u) {
-            current = u;
-            show("updates", u.available);
-            show("updates-chip", u.available);
-            if (!u.available) return;
-            // the update started here has ended: there is a new result and none runs
-            if (started && !u.running && u.last.time !== started.last) {
-                started = null;
-                sessionStorage.removeItem("htUpdate");
-            }
-            const busy = !!u.running || !!started;
-
-            show("u-running", busy);
-            if (busy) {
-                const what = u.running || started.what;
-                el("u-running-title").textContent = what === "tracker" ? "Updating the head tracker …" :
-                    what === "all" ? "Updating the head tracker and the system …" : "Installing the system updates …";
-                el("u-step").textContent = u.step || "Starting …";
-            }
-
-            show("u-last", !!u.last.mode && !busy);
-            if (u.last.mode) {
-                el("u-last").className = "ht_article " + (u.last.result === "ok" ? "success-container" : "error-container");
-                el("u-last-icon").textContent = u.last.result === "ok" ? "check_circle" : "error";
-                el("u-last-text").textContent =
-                    (u.last.mode === "tracker" ? "Head tracker update" : u.last.mode === "all" ? "Update" : "System update") +
-                    (u.last.result === "ok" ? ": " : " did not work: ") + u.last.message +
-                    (u.last.time ? " (" + ago(u.last.time) + ")" : "");
-            }
-
-            const t = u.tracker;
-            if (!u.checked) {
-                // no check since the start or the last update: the installed version is not known yet
-                el("u-tracker").textContent = "Version " + u.version + " – not checked yet";
-            } else if (!t.installed) {
-                el("u-tracker").textContent = "Not installed from its package (a development setup): update it from the source code.";
-            } else {
-                el("u-tracker").textContent = "Version " + t.installed +
-                    (t.new ? " – version " + t.latest + " is available" :
-                     t.latest ? " – up to date" :
-                     t.error ? " – " + t.error : "");
-            }
-            offer("u-tracker", t.new && !busy);
-            el("u-tracker-box-text").textContent = "Install version " + t.latest;
-
-            const s = u.system;
-            el("u-system").textContent =
-                s.updates < 0 ? (s.error || "Not checked yet") :
-                s.updates === 0 ? "Up to date" :
-                s.updates + (s.updates === 1 ? " update" : " updates") +
-                (s.security > 0 ? ", " + s.security + " of them security fixes" : "");
-            offer("u-system", s.updates > 0 && !busy);
-            showInstall();
-
-            const checking = u.checking || Date.now() - checkAsked < 5000;
-            el("u-checked").textContent = checking ? "Checking now …" : u.checked ? ago(u.checked) : "Not yet";
-            el("u-check-btn").disabled = checking || busy;
-        }
-
-        async function updates() {
+        // Updates (only with the update package): the part and its chip; the
+        // updates themselves are on Config
+        (async () => {
             try {
                 const r = await fetch("/update", { cache: "no-store" });
-                if (!r.ok) throw new Error(r.status);
-                showUpdates(await r.json());
-            } catch (e) {
-                // no connection: during an update the tracker restarts
-                if (started) {
-                    show("u-running", true);
-                    el("u-step").textContent = "The tracker is restarting …";
-                }
-            }
-            const fast = started || Date.now() - checkAsked < 5000 ||
-                (current && (current.running || current.checking));
-            setTimeout(updates, fast ? 2000 : 30000);
-        }
-
-        async function startUpdate(what) {
-            el("u-error").style.display = "none";
-            try {
-                const r = await fetch("/update/" + what, { method: "POST" });
-                const u = await r.json();
-                if (!u.started) throw new Error(u.error || r.status);
-                if (what !== "check") {
-                    started = { what, last: u.last.time };
-                    sessionStorage.setItem("htUpdate", JSON.stringify(started));
-                }
-                showUpdates(u);
-            } catch (e) {
-                el("u-error").textContent = "Could not start it: " + (e.message || e);
-                el("u-error").style.display = "";
-            }
-        }
-
-        const restartNote = "\n\nThe tracker restarts (with the read-only system twice) and is away for a few minutes. Do not unplug it meanwhile.";
-        el("u-tracker-box").addEventListener("change", showInstall);
-        el("u-system-box").addEventListener("change", showInstall);
-        el("u-install-btn").addEventListener("click", () => {
-            const what = picked();
-            const text = what === "all" ? "head tracker version " + current.tracker.latest + " and the system updates" :
-                         what === "tracker" ? "head tracker version " + current.tracker.latest : "the system updates";
-            if (what && confirm("Install " + text + "?" + restartNote))
-                startUpdate(what);
-        });
-        el("u-check-btn").addEventListener("click", () => { checkAsked = Date.now(); startUpdate("check"); });
-        updates();
+                const on = r.ok && (await r.json()).available;
+                el("updates").hidden = !on;
+                el("updates-chip").hidden = !on;
+            } catch (e) { /* no connection: the bar shows it */ }
+        })();
     </script>
 </body>
 </html>
