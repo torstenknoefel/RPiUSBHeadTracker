@@ -40,6 +40,11 @@ rpi-headtracker (0.4.2) unstable; urgency=medium
     and the Centre button shared in app.js / centre.html; Help tables on
     BeerCSS table styles (tips with row lines); outlined buttons in the
     status bar in the bar's text colour (Go back was weak on blue).
+  * Updates: a card on the Config page instead of a part of Help (Help keeps
+    a short explanation and links to it; the notice under the status bar
+    leads there).
+  * PIN fields (sign in, choose PIN, change PIN) with an eye icon to show
+    the input, the same shared component as the Wi-Fi password (.ht_field).
   * Update result: "1 package" instead of "1 packages".
   * Removed unused files (old test pages, example template, RPiHTWebServer.cpp).
 

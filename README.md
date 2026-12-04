@@ -46,7 +46,7 @@ The image is Raspberry Pi OS Lite (trixie, 64-bit) with the head tracker and its
 |---|---|
 | Name on the network | `headtrack` (page at `http://headtrack.local`, port 80; the program itself listens on 18080, which works too) |
 | Packages | `rpi-headtracker`, `rpi-headtracker-wifi`, `rpi-headtracker-protect` and `rpi-headtracker-update` (see below) |
-| Updates | head tracker and Raspberry Pi OS from the Help page (see [Updates](#updates-from-the-web-page)) |
+| Updates | head tracker and Raspberry Pi OS from the Config page (see [Updates](#updates-from-the-web-page)) |
 | Read-only system | on after the first start: the Pi can be unplugged at any time (see below) |
 | Wi-Fi country | United Kingdom (GB), changeable in Imager |
 | Login | none: user `pi` is locked and SSH is off, unless Imager's customisation sets up a user and SSH (for development: user `ht`, SSH with a public key) |
@@ -116,7 +116,7 @@ To change the system (install packages, edit files), switch it off, restart, mak
 
 ### Updates from the web page
 
-The fourth package, `rpi-headtracker-update`, adds an **Updates** part to the Help page. Each update there is gets a checkbox, ticked by default; one **Install** button installs the ticked ones. The SD card image has it.
+The fourth package, `rpi-headtracker-update`, adds an **Updates** card to the Config page (Help explains it). Each update there is gets a checkbox, ticked by default; one **Install** button installs the ticked ones. The SD card image has it.
 
 - **Head tracker:** installs the newest release from GitHub (the packages that are installed, for this Debian release: `+deb12` or `+deb13`). Not possible on a development setup that was not installed from the package.
 - **System:** installs the Raspberry Pi OS updates (`apt full-upgrade`, security fixes among them), then restarts.
@@ -507,7 +507,7 @@ GitHub Actions (`.github/workflows/ci.yml`) builds the program and runs these te
 | `WifiSetup.*`, `Command.*` | Wi-Fi state, nearby networks, joining and forgetting (nmcli, without a shell). |
 | `install_wifi.sh`, `wifi/` | Hotspot when the Pi is on no Wi-Fi network, port 80 on the hotspot, the setup page's helpers (development setup; the package `rpi-headtracker-wifi` uses the same scripts). |
 | `protect/` | Read-only system (package `rpi-headtracker-protect`): the data partition, `/data` and the switch. |
-| `update/`, `Updates.*` | Updates from the Help page (package `rpi-headtracker-update`): the script that checks and installs, and what the program reads of it. |
+| `update/`, `Updates.*` | Updates from the Config page (package `rpi-headtracker-update`): the script that checks and installs, and what the program reads of it. |
 | `tests/` | Unit tests. |
 
 ## Libraries

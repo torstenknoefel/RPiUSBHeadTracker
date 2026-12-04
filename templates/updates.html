@@ -1,0 +1,188 @@
+<!-- Updates card on Config (only with the update package rpi-headtracker-update):
+     what the last check found, a checkbox per update, one Install button, an
+     update that runs and how the last one ended. Filled from /update. -->
+        <article class="border" id="updates" hidden>
+            <h2>Updates <a href="/help#updates" class="help-link" title="Help: updates" aria-label="Help: updates"><i aria-hidden="true">help</i></a></h2>
+            <article class="ht_article info-container" id="u-running" hidden>
+                <progress class="circle small"></progress>
+                <div>
+                    <b id="u-running-title">Updating …</b><br>
+                    <span id="u-step"></span><br>
+                    <small>Do not unplug the tracker. It restarts on its own (with the read-only system twice) and is back in a few minutes; this page goes on by itself.</small>
+                </div>
+            </article>
+            <article class="ht_article" id="u-last" hidden>
+                <i id="u-last-icon" aria-hidden="true">check_circle</i><span id="u-last-text"></span>
+            </article>
+            <table class="about upd">
+                <tr>
+                    <td class="readout-label">Head tracker</td>
+                    <td><span id="u-tracker">–</span><br>
+                        <label class="checkbox" id="u-tracker-pick" hidden><input type="checkbox" id="u-tracker-box"><span id="u-tracker-box-text">Install</span></label></td>
+                </tr>
+                <tr>
+                    <td class="readout-label">System<br><small>Raspberry Pi OS</small></td>
+                    <td><span id="u-system">–</span><br>
+                        <label class="checkbox" id="u-system-pick" hidden><input type="checkbox" id="u-system-box"><span>Install the system updates</span></label></td>
+                </tr>
+                <tr>
+                    <td class="readout-label">Last checked</td>
+                    <td><span id="u-checked">–</span><br>
+                        <button class="small border" id="u-check-btn"><i aria-hidden="true">refresh</i><span>Check now</span></button></td>
+                </tr>
+            </table>
+            <!-- One button for what is ticked above: both in one go need only one restart cycle -->
+            <nav class="upd-install" id="u-install-row" hidden>
+                <button id="u-install-btn"><i aria-hidden="true">download</i><span id="u-install-text">Install</span></button>
+            </nav>
+            <p id="u-error" class="error-text" hidden></p>
+            <p>The tracker checks for updates shortly after it starts and then once a day; the bar at the top of the pages shows when there is one. New updates are ticked; untick what you do not want now. <b>Install</b> installs the ticked ones together, takes a few minutes and restarts the tracker: not while you drive. The system updates include the security fixes of Raspberry Pi OS.</p>
+        </article>
+    <script>
+    (() => {
+        const el = id => document.getElementById(id);
+        // Updates (only with the update package). An update started here is
+        // remembered for this tab, so the page knows it through the restarts:
+        // { what, last } with "last" the time of the last result before it.
+        let started = JSON.parse(sessionStorage.getItem("htUpdate") || "null");
+        const show = (id, on) => { el(id).hidden = !on; };
+        function ago(t) {
+            const s = Math.max(0, Date.now() / 1000 - t);
+            return s < 90 ? "just now" : htDuration(s) + " ago";
+        }
+        let current = null;  // the last answer of /update
+        let scrolledTo = false;
+        let checkAsked = 0;  // when "Check now" was pressed: the check may not have begun yet
+
+        // A checkbox for each update there is, ticked when it appears (the user
+        // may untick it); one Install button for the ticked ones
+        function offer(id, on) {
+            const pick = el(id + "-pick");
+            if (on && pick.hidden) el(id + "-box").checked = true;
+            show(id + "-pick", on);
+        }
+        function picked() {
+            const tracker = !el("u-tracker-pick").hidden && el("u-tracker-box").checked;
+            const system = !el("u-system-pick").hidden && el("u-system-box").checked;
+            return tracker && system ? "all" : tracker ? "tracker" : system ? "system" : "";
+        }
+        function showInstall() {
+            const any = !el("u-tracker-pick").hidden || !el("u-system-pick").hidden;
+            show("u-install-row", any);
+            const what = picked();
+            el("u-install-btn").disabled = !what;
+            el("u-install-text").textContent = what === "all" ? "Install both" : "Install";
+        }
+
+        function showUpdates(u) {
+            current = u;
+            show("updates", u.available);
+            // Opened as /config#updates (the notice under the status bar, Help): the
+            // card appears only now, so go to it once it is there
+            if (u.available && !scrolledTo && location.hash === "#updates") {
+                scrolledTo = true;
+                el("updates").scrollIntoView();
+            }
+            if (!u.available) return;
+            // the update started here has ended: there is a new result and none runs
+            if (started && !u.running && u.last.time !== started.last) {
+                started = null;
+                sessionStorage.removeItem("htUpdate");
+            }
+            const busy = !!u.running || !!started;
+
+            show("u-running", busy);
+            if (busy) {
+                const what = u.running || started.what;
+                el("u-running-title").textContent = what === "tracker" ? "Updating the head tracker …" :
+                    what === "all" ? "Updating the head tracker and the system …" : "Installing the system updates …";
+                el("u-step").textContent = u.step || "Starting …";
+            }
+
+            show("u-last", !!u.last.mode && !busy);
+            if (u.last.mode) {
+                el("u-last").className = "ht_article " + (u.last.result === "ok" ? "success-container" : "error-container");
+                el("u-last-icon").textContent = u.last.result === "ok" ? "check_circle" : "error";
+                el("u-last-text").textContent =
+                    (u.last.mode === "tracker" ? "Head tracker update" : u.last.mode === "all" ? "Update" : "System update") +
+                    (u.last.result === "ok" ? ": " : " did not work: ") + u.last.message +
+                    (u.last.time ? " (" + ago(u.last.time) + ")" : "");
+            }
+
+            const t = u.tracker;
+            if (!u.checked) {
+                // no check since the start or the last update: the installed version is not known yet
+                el("u-tracker").textContent = "Version " + u.version + " – not checked yet";
+            } else if (!t.installed) {
+                el("u-tracker").textContent = "Not installed from its package (a development setup): update it from the source code.";
+            } else {
+                el("u-tracker").textContent = "Version " + t.installed +
+                    (t.new ? " – version " + t.latest + " is available" :
+                     t.latest ? " – up to date" :
+                     t.error ? " – " + t.error : "");
+            }
+            offer("u-tracker", t.new && !busy);
+            el("u-tracker-box-text").textContent = "Install version " + t.latest;
+
+            const s = u.system;
+            el("u-system").textContent =
+                s.updates < 0 ? (s.error || "Not checked yet") :
+                s.updates === 0 ? "Up to date" :
+                s.updates + (s.updates === 1 ? " update" : " updates") +
+                (s.security > 0 ? ", " + s.security + " of them security fixes" : "");
+            offer("u-system", s.updates > 0 && !busy);
+            showInstall();
+
+            const checking = u.checking || Date.now() - checkAsked < 5000;
+            el("u-checked").textContent = checking ? "Checking now …" : u.checked ? ago(u.checked) : "Not yet";
+            el("u-check-btn").disabled = checking || busy;
+        }
+
+        async function updates() {
+            try {
+                const r = await fetch("/update", { cache: "no-store" });
+                if (!r.ok) throw new Error(r.status);
+                showUpdates(await r.json());
+            } catch (e) {
+                // no connection: during an update the tracker restarts
+                if (started) {
+                    show("u-running", true);
+                    el("u-step").textContent = "The tracker is restarting …";
+                }
+            }
+            const fast = started || Date.now() - checkAsked < 5000 ||
+                (current && (current.running || current.checking));
+            setTimeout(updates, fast ? 2000 : 30000);
+        }
+
+        async function startUpdate(what) {
+            el("u-error").hidden = true;
+            try {
+                const r = await fetch("/update/" + what, { method: "POST" });
+                const u = await r.json();
+                if (!u.started) throw new Error(u.error || r.status);
+                if (what !== "check") {
+                    started = { what, last: u.last.time };
+                    sessionStorage.setItem("htUpdate", JSON.stringify(started));
+                }
+                showUpdates(u);
+            } catch (e) {
+                el("u-error").textContent = "Could not start it: " + (e.message || e);
+                el("u-error").hidden = false;
+            }
+        }
+
+        const restartNote = "\n\nThe tracker restarts (with the read-only system twice) and is away for a few minutes. Do not unplug it meanwhile.";
+        el("u-tracker-box").addEventListener("change", showInstall);
+        el("u-system-box").addEventListener("change", showInstall);
+        el("u-install-btn").addEventListener("click", () => {
+            const what = picked();
+            const text = what === "all" ? "head tracker version " + current.tracker.latest + " and the system updates" :
+                         what === "tracker" ? "head tracker version " + current.tracker.latest : "the system updates";
+            if (what && confirm("Install " + text + "?" + restartNote))
+                startUpdate(what);
+        });
+        el("u-check-btn").addEventListener("click", () => { checkAsked = Date.now(); startUpdate("check"); });
+        updates();
+    })();
+    </script>

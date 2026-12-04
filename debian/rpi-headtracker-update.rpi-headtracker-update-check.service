@@ -1,6 +1,6 @@
 # Looks for updates (a newer head tracker release, Raspberry Pi OS updates) for
-# the Help page and the notice at the top of the pages. Started by its timer
-# and by "Check now" on the Help page.
+# the Config page and the notice at the top of the pages. Started by its timer
+# and by "Check now" on the Config page.
 [Unit]
 Description=RPi head tracker: look for updates
 Documentation=https://github.com/torstenknoefel/RPiUSBHeadTracker

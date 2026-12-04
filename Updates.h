@@ -3,7 +3,7 @@
 #include <map>
 #include <string>
 
-// Updates from the Help page (Debian package rpi-headtracker-update): what the
+// Updates from the Config page (Debian package rpi-headtracker-update): what the
 // last check found, whether an update runs, how the last one ended, and
 // starting a check or an update. The work is done as root by
 // update/headtracker-update.sh in systemd services; the program (user

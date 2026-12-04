@@ -63,3 +63,39 @@ document.addEventListener("DOMContentLoaded", () => {
     const centre = document.getElementById("centre");
     if (centre) centre.addEventListener("click", () => fetch("/centre", { method: "POST" }));
 });
+
+// A duration in words: "2 d 3 h", "4 h 12 min", "7 min"
+function htDuration(s) {
+    const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+    if (d > 0) return d + " d " + h + " h";
+    if (h > 0) return h + " h " + m + " min";
+    return m + " min";
+}
+
+// .ht_field (from BeerCSS .field with a suffix icon): the eye icon shows and
+// hides a password or PIN. Markup:
+//   <div class="field border label suffix ht_field"><input type="password" …><label …>…</label>
+//   <i role="button" tabindex="0" data-what="the PIN" title="Show the PIN" aria-label="Show the PIN">visibility</i></div>
+// BeerCSS's own script also switches the input's type when such an icon is
+// clicked: toggling here as well would switch it back. So the wanted state
+// is set after all click handlers have run.
+document.addEventListener("DOMContentLoaded", () => {
+    for (const eye of document.querySelectorAll(".ht_field > i[role=button]")) {
+        const input = eye.parentElement.querySelector("input");
+        const what = eye.dataset.what || "the password";
+        let shown = false;
+        const toggle = () => {
+            shown = !shown;
+            setTimeout(() => {
+                input.type = shown ? "text" : "password";
+                eye.textContent = shown ? "visibility_off" : "visibility";
+                eye.title = (shown ? "Hide " : "Show ") + what;
+                eye.setAttribute("aria-label", eye.title);
+            });
+        };
+        eye.addEventListener("click", toggle);
+        eye.addEventListener("keydown", e => {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+        });
+    }
+});

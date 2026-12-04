@@ -1,5 +1,5 @@
 #!/bin/sh
-# Updates for the head tracker, started from the Help page (Updates). Runs as
+# Updates for the head tracker, started from the Config page (Updates). Runs as
 # root, from systemd services the program (user "headtracker") may start:
 #
 #   headtracker-update.sh check            rpi-headtracker-update-check.service (also daily, by its timer):

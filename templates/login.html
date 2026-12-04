@@ -11,10 +11,11 @@
 
         <form method="post" action="/login" class="form-narrow">
             <input type="hidden" name="next" value="{{next}}">
-            <div class="field border label">
+            <div class="field border label suffix ht_field">
                 <input type="password" id="pin" name="pin" inputmode="numeric" autocomplete="current-password"
                        maxlength="8" placeholder=" " autofocus required>
                 <label for="pin">PIN</label>
+                <i role="button" tabindex="0" data-what="the PIN" title="Show the PIN" aria-label="Show the PIN">visibility</i>
             </div>
             {{#first}}<p>The PIN is <b>1234</b> until you choose your own; you choose it right after signing in.</p>{{/first}}
             <p>This device then stays signed in: the PIN is asked for again only after a year without use.</p>

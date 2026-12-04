@@ -23,21 +23,24 @@
         <form method="post" action="/pin" class="form-narrow">
             {{#first}}<p>Anyone on your network could sign in with <b>1234</b>. Please choose your own PIN of 4 to 8 digits.</p>{{/first}}
             {{^first}}
-            <div class="field border label">
+            <div class="field border label suffix ht_field">
                 <input type="password" id="current" name="current" inputmode="numeric" autocomplete="current-password"
                        maxlength="8" placeholder=" " required>
                 <label for="current">Current PIN</label>
+                <i role="button" tabindex="0" data-what="the PIN" title="Show the PIN" aria-label="Show the PIN">visibility</i>
             </div>
             {{/first}}
-            <div class="field border label">
+            <div class="field border label suffix ht_field">
                 <input type="password" id="pin" name="pin" inputmode="numeric" autocomplete="new-password"
                        minlength="4" maxlength="8" pattern="[0-9]{4,8}" placeholder=" " required {{#first}}autofocus{{/first}}>
                 <label for="pin">New PIN (4 to 8 digits)</label>
+                <i role="button" tabindex="0" data-what="the PIN" title="Show the PIN" aria-label="Show the PIN">visibility</i>
             </div>
-            <div class="field border label">
+            <div class="field border label suffix ht_field">
                 <input type="password" id="pin2" name="pin2" inputmode="numeric" autocomplete="new-password"
                        minlength="4" maxlength="8" pattern="[0-9]{4,8}" placeholder=" " required>
                 <label for="pin2">New PIN again</label>
+                <i role="button" tabindex="0" data-what="the PIN" title="Show the PIN" aria-label="Show the PIN">visibility</i>
             </div>
             <p>All other signed-in devices are signed out; this one stays signed in.</p>
             <p class="error-text">{{error}}</p>

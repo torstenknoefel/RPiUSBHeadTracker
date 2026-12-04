@@ -34,6 +34,12 @@ main article.border + article.border, main form + form, main article.border + fo
 .field:has(+ .ht_helper) { margin-block-end: 0; }
 .ht_helper { margin: 0.25rem 1rem 1.75rem !important; font-size: 0.8125rem; line-height: 1.4; opacity: 0.85; }
 
+/* .ht_field, from BeerCSS .field with a suffix icon: an eye icon that shows
+   and hides a password or PIN (the logic is in app.js). The icon lies above the
+   input (BeerCSS puts the input over the field's icons, so a click would land
+   in the input) and has a pointer like a button. */
+.ht_field > i[role=button] { cursor: pointer; z-index: 2; }
+
 /* .ht_article, from BeerCSS article (the card), used as a notice: a filled card
    in the container colour of a role (success-container, info-container,
    error-container …, see colors.css), icon and text side by side, no shadow,
@@ -311,9 +317,6 @@ nav.ht_nav .divider { margin-block: 0.5rem; }
 .list-head h2 { margin: 0; }
 .page-wifi article.border { margin-top: 0.5rem; }
 .page-wifi .actions { justify-content: flex-end; flex-wrap: wrap; }
-/* Eye icon in the password field: above the input (BeerCSS puts the input over
-   the field's icons), and a pointer like a button */
-#show-password { cursor: pointer; z-index: 2; }
 
 /* ---- Help: chips, expansion panels, tables, updates --------------------- */
 .help-chips { flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1rem 0; }
