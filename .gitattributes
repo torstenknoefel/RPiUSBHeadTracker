@@ -6,3 +6,9 @@
 wifi/*.conf text eol=lf
 debian/** text eol=lf
 image/** text eol=lf
+
+# 3D models and pictures are binary: no line-ending changes, no text diffs.
+*.stl binary
+*.3mf binary
+*.png binary
+*.jpg binary

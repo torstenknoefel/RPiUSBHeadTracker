@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>Tilt bolt and camera screws</title>
+  <defs>
+    <pattern id="hatchY" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#f0a030"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#d68512" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchR" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect width="8" height="8" fill="#e8705a"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#c9553f" stroke-width="3"/>
+    </pattern>
+    <pattern id="thread" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#b8bec2"/>
+      <line x1="0" y1="6" x2="6" y2="0" stroke="#8d9499" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="960" height="640" fill="#ffffff"/>
+
+  <text x="30" y="36" font-size="22" font-weight="600" fill="#222">Tilt bolt and camera screws</text>
+  <text x="30" y="60" font-size="14" fill="#555">Left: section through the tilt axis, seen from the front, to scale. Right: side section through the camera housing.</text>
+
+  <!-- ===== front section through the tilt axis (8 px per mm) ===== -->
+  <!-- clamp plate below -->
+  <rect x="50" y="420" width="560" height="30" fill="#8a8f93"/>
+  <text x="330" y="440" font-size="12" fill="#fff" text-anchor="middle">clamp plate</text>
+
+  <!-- fork: base and uprights -->
+  <path d="M73.2,420 V388 H149.2 V176 Q165.2,160 181.2,176 V388 H478.8 V176 Q494.8,160 510.8,176 V388 H586.8 V420 Z"
+        fill="url(#hatchY)" stroke="#a5650a" stroke-width="1.5"/>
+  <text x="330" y="410" font-size="12" fill="#7a4a06" text-anchor="middle">fork</text>
+
+  <!-- camera housing: bosses, walls, back plate seen behind -->
+  <rect x="226.8" y="162.8" width="206.4" height="197.3" fill="#f6c9bf"/>
+  <text x="330" y="320" font-size="12" fill="#9b3f2d" text-anchor="middle">back of the housing</text>
+  <path fill="url(#hatchR)" stroke="#9b3f2d" stroke-width="1.5"
+        d="M214,150 H446 V372.9 H402 V360.1 H433.2 V162.8 H226.8 V360.1 H258 V372.9 H214 Z"/>
+  <rect x="190" y="168" width="24" height="128" fill="url(#hatchR)" stroke="#9b3f2d" stroke-width="1.5"/>
+  <rect x="446" y="168" width="24" height="128" fill="url(#hatchR)" stroke="#9b3f2d" stroke-width="1.5"/>
+  <text x="330" y="354" font-size="11" fill="#9b3f2d" text-anchor="middle">ribbon leaves through the bottom</text>
+
+  <!-- serrations between bosses and uprights -->
+  <g fill="none" stroke="#7a4a06" stroke-width="1.2">
+    <polyline points="190,174 181.2,180 190,186 181.2,192 190,198 181.2,204 190,210 181.2,216 190,222 181.2,228 190,234 181.2,240 190,246 181.2,252 190,258 181.2,264 190,270 181.2,276 190,282 181.2,288 190,294"/>
+    <polyline points="470,174 478.8,180 470,186 478.8,192 470,198 478.8,204 470,210 478.8,216 470,222 478.8,228 470,234 478.8,240 470,246 478.8,252 470,258 478.8,264 470,270 478.8,276 470,282 478.8,288 470,294"/>
+  </g>
+
+  <!-- standoffs cut, with the M2 screws in them -->
+  <g fill="#e8705a" stroke="#9b3f2d" stroke-width="1.5">
+    <circle cx="246" cy="182" r="16"/><circle cx="414" cy="182" r="16"/>
+    <circle cx="246" cy="282" r="16"/><circle cx="414" cy="282" r="16"/>
+  </g>
+  <g fill="#b8bec2" stroke="#6c7378" stroke-width="1.2">
+    <circle cx="246" cy="182" r="8"/><circle cx="414" cy="182" r="8"/>
+    <circle cx="246" cy="282" r="8"/><circle cx="414" cy="282" r="8"/>
+  </g>
+
+  <!-- tilt bolt: head left, nut in a pocket on the right upright -->
+  <rect x="491.6" y="208.8" width="19.2" height="46.4" fill="#fff"/>
+  <rect x="149.2" y="220" width="360" height="24" fill="url(#thread)" stroke="#6c7378"/>
+  <rect x="125.2" y="210" width="24" height="44" rx="3" fill="#b8bec2" stroke="#6c7378" stroke-width="1.5"/>
+  <rect x="491.6" y="208.8" width="19.2" height="46.4" fill="#d9a520" stroke="#7a5a00" stroke-width="1.5"/>
+
+  <!-- badges -->
+  <g font-size="15" font-weight="700" fill="#fff" text-anchor="middle">
+    <line x1="137" y1="210" x2="110" y2="150" stroke="#c0392b" stroke-width="1.5"/>
+    <circle cx="106" cy="140" r="13" fill="#c0392b"/><text x="106" y="145">1</text>
+    <line x1="510" y1="232" x2="560" y2="232" stroke="#c0392b" stroke-width="1.5"/>
+    <circle cx="572" cy="232" r="13" fill="#c0392b"/><text x="572" y="237">2</text>
+    <line x1="420" y1="168" x2="460" y2="110" stroke="#c0392b" stroke-width="1.5"/>
+    <circle cx="466" cy="100" r="13" fill="#c0392b"/><text x="466" y="105">3</text>
+    <line x1="470" y1="190" x2="540" y2="140" stroke="#c0392b" stroke-width="1.5"/>
+    <circle cx="550" cy="132" r="13" fill="#c0392b"/><text x="550" y="137">4</text>
+  </g>
+
+  <!-- ===== side section through the housing (10 px per mm, tilt axis at 760,210) ===== -->
+  <text x="760" y="84" font-size="13" fill="#555" text-anchor="middle">side section through two screws</text>
+  <text x="705" y="102" font-size="12" fill="#555" text-anchor="middle">front</text>
+  <text x="815" y="102" font-size="12" fill="#555" text-anchor="middle">back</text>
+  <!-- top wall + back plate (no bottom wall in the middle: the ribbon leaves there) -->
+  <path fill="url(#hatchR)" stroke="#9b3f2d" stroke-width="1.5"
+        d="M725,107.5 H796 V386 H780 V123.5 H725 Z"/>
+  <!-- camera board, lens, connector -->
+  <rect x="725" y="127.5" width="10" height="238.6" fill="#2e8b57" stroke="#1d5c39"/>
+  <rect x="680" y="229" width="45" height="85" fill="#f2f2f2" stroke="#222" stroke-dasharray="4 3"/>
+  <text x="675" y="268" font-size="11" fill="#222" text-anchor="end">lens</text>
+  <text x="675" y="282" font-size="10" fill="#777" text-anchor="end">(behind)</text>
+  <rect x="735" y="328" width="22" height="34" fill="#444"/>
+  <!-- cover: front with the lens opening, rim on the housing's front edge, spacers -->
+  <path fill="url(#hatchY)" stroke="#a5650a" stroke-width="1.5"
+        d="M685,107.5 H725 V123.5 H705 V370 H725 V386 H685 Z"/>
+  <g fill="#f0a030" stroke="#a5650a" stroke-width="1.2">
+    <rect x="705" y="127.5" width="20" height="40"/>
+    <rect x="705" y="252.5" width="20" height="40"/>
+  </g>
+  <text x="695" y="404" font-size="12" fill="#7a4a06" text-anchor="middle">cover</text>
+  <!-- standoffs, thicker at the back around the head pockets -->
+  <g fill="#e8705a" stroke="#9b3f2d" stroke-width="1.2">
+    <rect x="735" y="127.5" width="45" height="40"/>
+    <rect x="735" y="252.5" width="45" height="40"/>
+    <rect x="760" y="120" width="20" height="55"/>
+    <rect x="760" y="245" width="20" height="55"/>
+  </g>
+  <g fill="#fff">
+    <rect x="771" y="126.5" width="25" height="42"/>
+    <rect x="771" y="251.5" width="25" height="42"/>
+  </g>
+  <!-- M2 screws from the back, threads cut into the cover's spacers -->
+  <g fill="url(#thread)" stroke="#6c7378">
+    <rect x="691" y="137.5" width="80" height="20"/>
+    <rect x="691" y="262.5" width="80" height="20"/>
+  </g>
+  <g fill="#b8bec2" stroke="#6c7378" stroke-width="1.5">
+    <rect x="771" y="128.5" width="16" height="38" rx="2"/>
+    <rect x="771" y="253.5" width="16" height="38" rx="2"/>
+  </g>
+  <!-- tilt bolt, between board and back plate -->
+  <circle cx="760" cy="210" r="15" fill="url(#thread)" stroke="#6c7378" stroke-width="1.5"/>
+  <text x="812" y="214" font-size="11" fill="#555">tilt bolt</text>
+  <!-- ribbon -->
+  <path d="M746,362 C746,400 770,410 790,440" fill="none" stroke="#7d5ba6" stroke-width="3" stroke-dasharray="6 4"/>
+  <text x="796" y="440" font-size="11" fill="#7d5ba6">ribbon</text>
+  <g font-size="15" font-weight="700" fill="#fff" text-anchor="middle">
+    <line x1="787" y1="147" x2="846" y2="140" stroke="#c0392b" stroke-width="1.5"/>
+    <circle cx="858" cy="138" r="13" fill="#c0392b"/><text x="858" y="143">3</text>
+    <line x1="787" y1="272" x2="846" y2="292" stroke="#c0392b" stroke-width="1.5"/>
+    <circle cx="858" cy="296" r="13" fill="#c0392b"/><text x="858" y="301">3</text>
+  </g>
+
+  <!-- legend -->
+  <g font-size="14" fill="#222">
+    <circle cx="44" cy="486" r="12" fill="#c0392b"/><text x="44" y="491" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+    <text x="66" y="482" font-weight="600">M3 × 45 bolt (1×): the tilt axis</text>
+    <text x="66" y="500" fill="#444">Goes in from the left, through the left upright, both housing bosses and the right upright.</text>
+
+    <circle cx="44" cy="530" r="12" fill="#c0392b"/><text x="44" y="535" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+    <text x="66" y="526" font-weight="600">M3 nut, in the hex pocket on the outside of the right upright</text>
+    <text x="66" y="544" fill="#444">Push it in before the bolt. Tighten the bolt to lock the angle, loosen it about one turn to tilt.</text>
+
+    <circle cx="44" cy="574" r="12" fill="#c0392b"/><text x="44" y="579" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+    <text x="66" y="570" font-weight="600">M2 × 8 screws (4×), from the back: housing, camera board and cover</text>
+    <text x="66" y="588" fill="#444">Through the standoffs and the board's holes into the cover's spacers, where they cut their own thread. Heads sink into the back.</text>
+
+    <circle cx="44" cy="618" r="12" fill="#c0392b"/><text x="44" y="623" fill="#fff" font-weight="700" text-anchor="middle">4</text>
+    <text x="66" y="614" font-weight="600">Teeth on both sides lock the angle in 6° steps</text>
+    <text x="66" y="632" fill="#444">Order: ribbon into the camera, camera and cover onto the housing (3), then nut (2) and bolt (1).</text>
+  </g>
+</svg>
