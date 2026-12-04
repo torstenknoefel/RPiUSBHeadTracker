@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>Camera fork screws and pan</title>
+  <defs>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#5f6366"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#74797c" stroke-width="3"/>
+    </pattern>
+    <pattern id="thread" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#b8bec2"/>
+      <line x1="0" y1="6" x2="6" y2="0" stroke="#8d9499" stroke-width="1"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="560" fill="#ffffff"/>
+
+  <text x="30" y="36" font-size="22" font-weight="600" fill="#222">Camera fork screws and pan</text>
+  <text x="30" y="60" font-size="14" fill="#555">Left: section through one fork screw, to scale. Right: the fork's right-hand flange seen from above.</text>
+
+  <!-- ===== section (12 px per mm, screw axis at x = 200) ===== -->
+  <!-- monitor -->
+  <rect x="20" y="360" width="370" height="34" fill="#c9d3d6"/>
+  <text x="200" y="382" font-size="13" fill="#4a5559" text-anchor="middle">monitor top</text>
+
+  <!-- clamp plate with hole and nut pocket from below -->
+  <path fill-rule="evenodd" fill="url(#hatch)" stroke="#333" stroke-width="1.5"
+        d="M20,300 H380 V360 H20 Z
+           M165.2,360 V318 H179.6 V300 H220.4 V318 H234.8 V360 Z"/>
+  <text x="300" y="336" font-size="12" fill="#fff" text-anchor="middle">clamp plate</text>
+
+  <!-- fork: flange with the slot, upright stub on the left -->
+  <g fill="#f0a030" stroke="#a5650a" stroke-width="1.5">
+    <path d="M32,300 H179.6 V252 H80 V140 H32 Z"/>
+    <path d="M220.4,300 H260 Q266,276 260,252 H220.4 Z"/>
+  </g>
+  <path d="M32,140 L44,132 L56,144 L68,132 L80,140" fill="none" stroke="#a5650a" stroke-width="1.5"/>
+  <text x="56" y="210" font-size="12" fill="#7a4a06" text-anchor="middle" transform="rotate(-90 56 210)">upright</text>
+  <text x="130" y="281" font-size="12" fill="#7a4a06" text-anchor="middle">fork flange</text>
+  <text x="200" y="272" font-size="10" fill="#7a4a06" text-anchor="middle">slot</text>
+
+  <!-- washer, screw, nut -->
+  <rect x="158" y="246" width="84" height="6" fill="#d0d4d7" stroke="#6c7378"/>
+  <rect x="182" y="246" width="36" height="96" fill="url(#thread)" stroke="#6c7378"/>
+  <rect x="167" y="210" width="66" height="36" rx="4" fill="#b8bec2" stroke="#6c7378" stroke-width="1.5"/>
+  <rect x="165.2" y="318" width="69.6" height="28.8" fill="#d9a520" stroke="#7a5a00" stroke-width="1.5"/>
+
+  <!-- badges -->
+  <g font-size="15" font-weight="700" fill="#fff" text-anchor="middle">
+    <line x1="233" y1="222" x2="290" y2="196" stroke="#c0392b" stroke-width="1.5"/>
+    <circle cx="300" cy="192" r="13" fill="#c0392b"/><text x="300" y="197">1</text>
+    <line x1="242" y1="249" x2="290" y2="236" stroke="#c0392b" stroke-width="1.5"/>
+    <circle cx="300" cy="232" r="13" fill="#c0392b"/><text x="300" y="237">2</text>
+    <line x1="234" y1="340" x2="290" y2="420" stroke="#c0392b" stroke-width="1.5"/>
+    <circle cx="298" cy="428" r="13" fill="#c0392b"/><text x="298" y="433">3</text>
+  </g>
+
+  <!-- ===== top view of the right flange (5 px per mm, yoke centre at 520,250) ===== -->
+  <rect x="600" y="110" width="200" height="280" fill="#d6d9db" stroke="#9aa0a4"/>
+  <text x="790" y="128" font-size="12" fill="#555" text-anchor="end">clamp plate</text>
+
+  <!-- pan axis -->
+  <circle cx="560" cy="250" r="4" fill="#c0392b"/>
+  <text x="545" y="275" font-size="12" fill="#c0392b" text-anchor="middle">pan axis</text>
+  <text x="545" y="290" font-size="12" fill="#c0392b" text-anchor="middle">(under the camera)</text>
+  <line x1="564" y1="250" x2="740" y2="250" stroke="#c0392b" stroke-dasharray="4 4"/>
+
+  <!-- flange (arc band) with the slot -->
+  <path d="M690.4,284.94 A135,135 0 0 0 690.4,215.06" fill="none" stroke="#f0a030" stroke-width="50" stroke-linecap="round"/>
+  <path d="M690.4,284.94 A135,135 0 0 0 690.4,215.06" fill="none" stroke="#a5650a" stroke-width="52" stroke-linecap="round" opacity="0.25"/>
+  <path d="M690.4,284.94 A135,135 0 0 0 690.4,215.06" fill="none" stroke="#f0a030" stroke-width="48" stroke-linecap="round"/>
+  <path d="M690.4,284.94 A135,135 0 0 0 690.4,215.06" fill="none" stroke="#ffffff" stroke-width="17" stroke-linecap="round"/>
+  <g transform="translate(40,0)">
+  <!-- upright footprint -->
+  <rect x="613" y="210" width="20" height="80" fill="#e08a16" stroke="#a5650a"/>
+  <text x="623" y="305" font-size="11" fill="#7a4a06" text-anchor="middle">upright</text>
+  <!-- screw head + washer in the slot -->
+  <circle cx="655" cy="250" r="17.5" fill="#d0d4d7" stroke="#6c7378"/>
+  <circle cx="655" cy="250" r="13.75" fill="#b8bec2" stroke="#6c7378" stroke-width="1.5"/>
+  <circle cx="655" cy="250" r="4" fill="#6c7378"/>
+  </g>
+  <!-- turn arrow -->
+  <path d="M752,168 A240,240 0 0 1 752,332" fill="none" stroke="#c0392b" stroke-width="2.5" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <text x="770" y="160" font-size="13" fill="#c0392b">±15°</text>
+
+  <!-- legend -->
+  <g font-size="14" fill="#222">
+    <circle cx="44" cy="452" r="12" fill="#c0392b"/><text x="44" y="457" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+    <text x="66" y="448" font-weight="600">M3 × 8 screw (2×), from above</text>
+    <text x="66" y="466" fill="#444">Through the curved slot in the fork's flange into the plate.</text>
+
+    <circle cx="44" cy="496" r="12" fill="#c0392b"/><text x="44" y="501" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+    <text x="66" y="492" font-weight="600">M3 washer under each head</text>
+    <text x="66" y="510" fill="#444">Spreads the clamping force over the slot.</text>
+
+    <circle cx="44" cy="540" r="12" fill="#c0392b"/><text x="44" y="545" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+    <text x="66" y="536" font-weight="600">M3 nut, in a pocket under the plate</text>
+    <text x="66" y="554" fill="#444">Push it in from the monitor side first. It sits deep enough to stay clear of the monitor.</text>
+
+    <text x="520" y="452" font-weight="600">To pan the camera</text>
+    <text x="520" y="472" fill="#444">Loosen both screws half a turn, turn the whole fork,</text>
+    <text x="520" y="490" fill="#444">tighten again. The camera points straight ahead when</text>
+    <text x="520" y="508" fill="#444">both screws sit in the middle of their slots.</text>
+  </g>
+</svg>

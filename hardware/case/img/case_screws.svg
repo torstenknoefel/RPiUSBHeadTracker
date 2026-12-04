@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>Case screws: aluminium case on the clamp</title>
+  <defs>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#5f6366"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#74797c" stroke-width="3"/>
+    </pattern>
+    <pattern id="alu" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect width="8" height="8" fill="#cfd5d9"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#b3bbc0" stroke-width="3"/>
+    </pattern>
+    <pattern id="thread" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#b8bec2"/>
+      <line x1="0" y1="6" x2="6" y2="0" stroke="#8d9499" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="960" height="520" fill="#ffffff"/>
+
+  <text x="30" y="36" font-size="22" font-weight="600" fill="#222">Case screws: aluminium case on the clamp</text>
+  <text x="30" y="60" font-size="14" fill="#555">Section through a rear and a front screw. Plate and screws to scale; the case is schematic.</text>
+
+  <!-- monitor -->
+  <rect x="40" y="400" width="440" height="36" fill="#c9d3d6"/>
+  <text x="260" y="424" font-size="13" fill="#4a5559" text-anchor="middle">monitor top</text>
+
+  <!-- clamp plate (8 px per mm): clearance hole d2.9, counterbore d5.2 x 3 mm from below -->
+  <path fill-rule="evenodd" fill="url(#hatch)" stroke="#333" stroke-width="1.5"
+        d="M50,360 H470 V400 H50 Z
+           M159.2,400 V376 H168.4 V360 H191.6 V376 H200.8 V400 Z
+           M359.2,400 V376 H368.4 V360 H391.6 V376 H400.8 V400 Z"/>
+  <text x="280" y="385" font-size="12" fill="#fff" text-anchor="middle">clamp plate</text>
+
+  <!-- aluminium case: bottom half -->
+  <path fill-rule="evenodd" fill="url(#alu)" stroke="#7d868c" stroke-width="1.5"
+        d="M60,360 V318 H460 V360 Z
+           M168.4,360 V318 H191.6 V360 Z
+           M368.4,360 V318 H391.6 V360 Z"/>
+  <text x="280" y="344" font-size="12" fill="#56606a" text-anchor="middle">case, bottom half</text>
+
+  <!-- Pi board, only reaches the rear screw -->
+  <rect x="100" y="306" width="226" height="12" fill="#2e8b57" stroke="#1d5c39"/>
+  <rect x="168.4" y="306" width="23.2" height="12" fill="#fff"/>
+  <text x="258" y="301" font-size="12" fill="#1d5c39" text-anchor="middle">Pi 4 board</text>
+
+  <!-- aluminium case: top half with posts, threaded holes -->
+  <path fill="url(#alu)" stroke="#7d868c" stroke-width="1.5"
+        d="M60,318 V120 H460 V318 H444 V140 H396 V318 H364 V140 H196 V306 H164 V140 H76 V318 Z"/>
+  <rect x="170" y="200" width="20" height="106" fill="#fff"/>
+  <rect x="370" y="200" width="20" height="118" fill="#fff"/>
+  <text x="280" y="134" font-size="12" fill="#56606a" text-anchor="middle">case, top half</text>
+
+  <!-- screws: rear (through the Pi) and front (outside the board) -->
+  <rect x="170" y="210" width="20" height="166" fill="url(#thread)" stroke="#6c7378"/>
+  <rect x="162" y="376" width="36" height="20" rx="3" fill="#b8bec2" stroke="#6c7378" stroke-width="1.5"/>
+  <rect x="370" y="210" width="20" height="166" fill="url(#thread)" stroke="#6c7378"/>
+  <rect x="362" y="376" width="36" height="20" rx="3" fill="#b8bec2" stroke="#6c7378" stroke-width="1.5"/>
+
+  <text x="180" y="94" font-size="12" fill="#555" text-anchor="middle">rear (USB-C/HDMI side)</text>
+  <text x="180" y="110" font-size="12" fill="#555" text-anchor="middle">5.5 mm from the edge</text>
+  <text x="380" y="94" font-size="12" fill="#555" text-anchor="middle">front (GPIO side)</text>
+  <text x="380" y="110" font-size="12" fill="#555" text-anchor="middle">3.5 mm from the edge</text>
+
+  <!-- badges -->
+  <g font-size="15" font-weight="700" fill="#fff" text-anchor="middle">
+    <line x1="198" y1="388" x2="236" y2="456" stroke="#c0392b" stroke-width="1.5"/>
+    <circle cx="242" cy="464" r="13" fill="#c0392b"/><text x="242" y="469">1</text>
+    <line x1="398" y1="388" x2="436" y2="456" stroke="#c0392b" stroke-width="1.5"/>
+    <circle cx="442" cy="464" r="13" fill="#c0392b"/><text x="442" y="469">2</text>
+    <line x1="200" y1="388" x2="120" y2="456" stroke="#c0392b" stroke-width="1.5"/>
+    <circle cx="112" cy="464" r="13" fill="#c0392b"/><text x="112" y="469">3</text>
+  </g>
+
+  <!-- legend -->
+  <g font-size="14" fill="#222">
+    <circle cx="524" cy="146" r="12" fill="#c0392b"/><text x="524" y="151" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+    <text x="546" y="142" font-weight="600">Rear M2.5 screws (2×): through the Pi</text>
+    <text x="546" y="162" fill="#444">From below through the plate, the case's bottom half</text>
+    <text x="546" y="180" fill="#444">and the Pi's mounting hole into the top half.</text>
+
+    <circle cx="524" cy="216" r="12" fill="#c0392b"/><text x="524" y="221" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+    <text x="546" y="212" font-weight="600">Front M2.5 screws (2×): outside the board</text>
+    <text x="546" y="232" fill="#444">Same way, but they pass beside the Pi board.</text>
+
+    <circle cx="524" cy="268" r="12" fill="#c0392b"/><text x="524" y="273" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+    <text x="546" y="264" font-weight="600">Counterbore under the plate</text>
+    <text x="546" y="284" fill="#444">The head sinks in, clear of the monitor. 2 mm of plate</text>
+    <text x="546" y="302" fill="#444">stays under the case, so each screw must be 2 mm</text>
+    <text x="546" y="320" fill="#444">longer than the case's own screws.</text>
+
+    <text x="524" y="370" font-weight="600">Order</text>
+    <text x="524" y="390" fill="#444">1. Pi into the case, ribbon out, case closed (no screws).</text>
+    <text x="524" y="408" fill="#444">2. Case onto the plate, USB-C/HDMI side to the back.</text>
+    <text x="524" y="426" fill="#444">3. The four longer screws in from below (1, 2).</text>
+  </g>
+</svg>
