@@ -8,13 +8,7 @@
 <body>
     {{^first}}{{> menu.html}}{{/first}}
     <main class="responsive">
-        <header class="brand-head">
-            <img src="/static/logo.svg" class="circle extra" alt="">
-            <div>
-                <h5>Head Tracker</h5>
-                <div>{{#first}}Choose your PIN{{/first}}{{^first}}Change PIN{{/first}}</div>
-            </div>
-        </header>
+        {{> brand.html}}
 
         {{#done}}
         <div class="form-narrow">

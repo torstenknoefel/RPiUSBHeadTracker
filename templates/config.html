@@ -8,6 +8,7 @@
     {{> menu.html}}
     <main class="responsive page-config">
         {{> statusbar.html}}
+        <h1>Configuration</h1>
         <div class="camera-box">
             <img src="/image" class="round" alt="Camera" id="camera">
             <svg id="overlay" viewBox="0 0 640 480" preserveAspectRatio="none"></svg>
@@ -22,8 +23,8 @@
 
         <!-- Face model and detection size: used right away, through /tracking -->
         <form id="face" onsubmit="return false">
-            <fieldset class="border round label">
-                <legend>Face detection <a href="/help#trouble" class="help-link" title="Help: no face found" aria-label="Help: no face found"><i aria-hidden="true">help</i></a></legend>
+            <article class="border">
+                <h2>Face detection <a href="/help#trouble" class="help-link" title="Help: no face found" aria-label="Help: no face found"><i aria-hidden="true">help</i></a></h2>
                 <p class="live-note small-text"><i class="small" aria-hidden="true">bolt</i>Changes are used right away.</p>
                 <div class="field border label">
                     <select id="track_model" name="track_model">
@@ -64,14 +65,14 @@
                     <i aria-hidden="true">arrow_drop_down</i>
                 </div>
                 <p class="ht_helper">All cores: a little faster on average, but more often a slow frame, because the camera and this web page need a core too. One core less: steadier. Not used by YuNet.</p>
-            </fieldset>
+            </article>
         </form>
 
         <!-- Camera: used after a restart -->
         <form action="/config" method="post">
             <input type="hidden" name="section" value="camera" />
-            <fieldset class="border round label">
-                <legend>Camera <a href="/help#trouble" class="help-link" title="Help: settings undone" aria-label="Help: settings undone"><i aria-hidden="true">help</i></a></legend>
+            <article class="border">
+                <h2>Camera <a href="/help#trouble" class="help-link" title="Help: settings undone" aria-label="Help: settings undone"><i aria-hidden="true">help</i></a></h2>
                 <p class="small-text">Used after a restart. <b>Try</b> restarts with them for {{trial_seconds}} seconds; press <b>Keep</b> in the bar at the top to stay with them.</p>
                 <div class="camera-size">
                     <div class="field border label">
@@ -105,34 +106,34 @@
                         <span>Save</span>
                     </button>
                 </nav>
-            </fieldset>
+            </article>
         </form>
 
         <!-- Wi-Fi: on its own page (also the hotspot's setup page) -->
-        <fieldset class="border round label">
-            <legend>Wi-Fi <a href="/help#wifi" class="help-link" title="Help: Wi-Fi" aria-label="Help: Wi-Fi"><i aria-hidden="true">help</i></a></legend>
+        <article class="border">
+            <h2>Wi-Fi <a href="/help#wifi" class="help-link" title="Help: Wi-Fi" aria-label="Help: Wi-Fi"><i aria-hidden="true">help</i></a></h2>
             <p class="small-text" id="wifi-now">–</p>
             <nav class="right-align">
                 <a class="button border" href="/setup"><i aria-hidden="true">wifi</i><span>Change Wi-Fi</span></a>
             </nav>
-        </fieldset>
+        </article>
 
         <!-- PIN and signed-in devices (see Auth.h); the list comes from /devices -->
-        <fieldset class="border round label" id="access">
-            <legend>Access <a href="/help#access" class="help-link" title="Help: PIN" aria-label="Help: PIN"><i aria-hidden="true">help</i></a></legend>
+        <article class="border" id="access">
+            <h2>Access <a href="/help#access" class="help-link" title="Help: PIN" aria-label="Help: PIN"><i aria-hidden="true">help</i></a></h2>
             <p class="small-text">This page asks for the PIN once per device. A device stays signed in until it is unused for a year, or until the PIN is changed.</p>
             <ul class="list border" id="devices"></ul>
             <nav class="right-align">
                 <form method="post" action="/logout"><button type="submit" class="border"><i aria-hidden="true">logout</i><span>Sign out</span></button></form>
                 <a class="button" href="/pin"><i aria-hidden="true">key</i><span>Change PIN</span></a>
             </nav>
-        </fieldset>
+        </article>
 
         <!-- Joystick device and web server: used after a restart -->
         <form action="/config" method="post">
             <input type="hidden" name="section" value="connection" />
-            <fieldset class="border round label">
-                <legend>Joystick device and web server <a href="/help#trouble" class="help-link" title="Help: problems" aria-label="Help: problems"><i aria-hidden="true">help</i></a></legend>
+            <article class="border">
+                <h2>Joystick device and web server <a href="/help#trouble" class="help-link" title="Help: problems" aria-label="Help: problems"><i aria-hidden="true">help</i></a></h2>
                 <p class="small-text">Used after a restart, like the camera values above.</p>
                 <details>
                     <summary class="small-text">Show (wrong values here can make the joystick or this web page unreachable)</summary>
@@ -165,7 +166,7 @@
                         <span>Save</span>
                     </button>
                 </nav>
-            </fieldset>
+            </article>
         </form>
     </main>
     <script>

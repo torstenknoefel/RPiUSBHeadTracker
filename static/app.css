@@ -2,13 +2,23 @@
    Sections: base, derived components (ht_<BeerCSS name>), own components, page parts.
    Colours only through the colour roles of colors.css. Page parts with general
    names are scoped by the page's class on <main> (page-adjust, page-config,
-   page-wifi); unique names (ids, .stick, .help-section …) need no scope. */
+   page-wifi); unique names (ids, .stick, .help-chips …) need no scope. */
 
 /* ==== Base ================================================================ */
 
 /* "hidden" always hides: BeerCSS gives buttons and other elements a display
    value of their own, which would otherwise win over the hidden attribute */
 [hidden] { display: none !important; }
+
+/* Headings in the Material 3 type scale. Each page has one title (h1, "headline
+   small", like BeerCSS's h5) and its cards have titles (h2, "title large");
+   BeerCSS's own h1 and h2 are display sizes. A help link "?" may follow the text. */
+main h1 { font-size: 1.75rem; margin-bottom: 16px; }
+main h2 { font-size: 1.375rem; margin: 0 0 12px 0; }
+main h1 .help-link i { font-size: 1.375rem; }
+
+/* Cards (BeerCSS article.border: Material 3 outlined card) one after the other */
+main article.border + article.border, main form + form, main article.border + form, main form + article.border { margin-top: 16px; }
 
 /* ==== Derived components (ht_<BeerCSS name>) ============================== */
 
@@ -27,6 +37,29 @@
 .ht_article > i { margin-top: 2px; flex: none; }
 .ht_article p { margin: 0 0 6px 0; line-height: 1.5; }
 .ht_article p:last-child { margin-bottom: 0; }
+
+/* .ht_details, from BeerCSS details/summary (which only removes the marker):
+   a Material 3 expansion panel. The summary is a heading row with a leading
+   icon and a chevron that turns when open; the text below sits in .body.
+   On a surface-container card. Markup:
+   <details class="ht_details"><summary><i>flag</i>Title<i class="chev">expand_more</i></summary><div class="body">…</div></details> */
+.ht_details { margin: 0 0 12px 0; border-radius: 12px; background: var(--surface-container); }
+.ht_details > summary {
+    list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px; font-size: 1.125rem; font-weight: 500;
+}
+.ht_details > summary::-webkit-details-marker { display: none; }
+.ht_details > summary > i:first-child { color: var(--primary); }
+.ht_details > summary .chev { margin-left: auto; transition: transform 0.2s; }
+.ht_details[open] > summary .chev { transform: rotate(180deg); }
+.ht_details .body { padding: 0 16px 16px 52px; }
+.ht_details .body p, .ht_details .body li { line-height: 1.5; }
+.ht_details .body ol, .ht_details .body ul { margin: 0 0 12px 0; padding-left: 20px; }
+.ht_details .body li { margin: 0 0 6px 0; }
+.ht_details h6 { margin: 16px 0 6px 0; font-size: 1rem; }
+@media (max-width: 600px) {
+    .ht_details .body { padding-left: 16px; }
+}
 
 /* ==== Own components ====================================================== */
 
@@ -81,7 +114,6 @@ input[type=range] { accent-color: var(--primary); }
 /* Small "?" next to a heading: opens the matching part of the Help page */
 .help-link { display: inline-flex; vertical-align: middle; text-decoration: none; }
 .help-link i { font-size: 1.125rem; color: var(--primary); }
-h5 .help-link i { font-size: 1.375rem; }
 
 /* "Changes are used right away" line above live settings (Adjust, Config) */
 .live-note { display: flex; align-items: center; gap: 6px; opacity: 0.85; margin: 0 0 12px 0; }
@@ -89,7 +121,7 @@ h5 .help-link i { font-size: 1.375rem; }
 /* Brand header of the pages without the menu (sign in, PIN, Wi-Fi portal):
    logo, "Head Tracker", what the page is for */
 .brand-head { display: flex; align-items: center; gap: 16px; margin: 16px 0 24px 0; }
-.brand-head h5 { margin: 0; }
+.brand-head h1 { margin: 0; }
 /* A short form on its own page (sign in, PIN) */
 .form-narrow { max-width: 420px; }
 
@@ -221,11 +253,8 @@ h5 .help-link i { font-size: 1.375rem; }
 /* side by side: no gap above (BeerCSS puts one between fields that follow each other) */
 .camera-size > .field { flex: 1 1 140px; margin-top: 0 !important; }
 .camera-size { margin-top: 16px; }
-.page-config fieldset { margin-top: 16px; }
-/* Access: fit a phone. A fieldset is otherwise at least as wide as its
-   content, and the device lines did not wrap. On a phone the device's
+/* Access: fit a phone. The device lines wrap, and on a phone the device's
    Sign out button shows only its icon. */
-#access { min-width: 0; }
 #devices li { white-space: normal; }
 #devices li .max { min-width: 0; overflow-wrap: anywhere; }
 #devices li button { flex: none; }
@@ -255,28 +284,13 @@ h5 .help-link i { font-size: 1.375rem; }
 .networks .empty { padding: 16px; }
 .list-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0; }
 .list-head h6 { margin: 0; }
-.page-wifi fieldset { margin-top: 8px; }
+.page-wifi article.border { margin-top: 8px; }
 .page-wifi .actions { justify-content: flex-end; flex-wrap: wrap; }
 
 /* ---- Help: chips, expansion panels, tables, updates --------------------- */
 .help-chips { flex-wrap: wrap; gap: 8px; margin: 0 0 16px 0; }
 .help-chips .chip { margin: 0; }
 
-/* Expansion panels (Material 3): a heading row that opens the text below */
-.help-section { margin: 0 0 12px 0; border-radius: 12px; background: var(--surface-container); }
-.help-section > summary {
-    list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px;
-    padding: 12px 16px; font-size: 1.125rem; font-weight: 500;
-}
-.help-section > summary::-webkit-details-marker { display: none; }
-.help-section > summary > i:first-child { color: var(--primary); }
-.help-section > summary .chev { margin-left: auto; transition: transform 0.2s; }
-.help-section[open] > summary .chev { transform: rotate(180deg); }
-.help-section .body { padding: 0 16px 16px 52px; }
-.help-section .body p, .help-section .body li { line-height: 1.5; }
-.help-section .body ol, .help-section .body ul { margin: 0 0 12px 0; padding-left: 20px; }
-.help-section .body li { margin: 0 0 6px 0; }
-.help-section h6 { margin: 16px 0 6px 0; font-size: 1rem; }
 
 .tips td { padding: 6px 12px 6px 0; vertical-align: top; }
 .tips td:first-child { width: 40%; }
@@ -287,6 +301,5 @@ h5 .help-link i { font-size: 1.375rem; }
 .upd .checkbox { margin: 6px 0 0 0; }
 .upd-install { margin: 0 0 12px 0; }
 @media (max-width: 600px) {
-    .help-section .body { padding-left: 16px; }
     .tips td:first-child { width: auto; }
 }
