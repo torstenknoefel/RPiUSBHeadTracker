@@ -8,6 +8,7 @@
     {{> menu.html}}
     <main class="responsive">
         {{> statusbar.html}}
+        <h1>Help</h1>
 
         <nav class="help-chips">
             <a class="chip" href="#quick"><i aria-hidden="true">flag</i><span>Quick start</span></a>
@@ -21,7 +22,7 @@
             <a class="chip" href="#about"><i aria-hidden="true">info</i><span>About</span></a>
         </nav>
 
-        <details class="help-section" id="quick" open>
+        <details class="ht_details" id="quick" open>
             <summary><i aria-hidden="true">flag</i>Quick start<i class="chev" aria-hidden="true">expand_more</i></summary>
             <div class="body">
                 <ol>
@@ -34,7 +35,7 @@
             </div>
         </details>
 
-        <details class="help-section" id="sim">
+        <details class="ht_details" id="sim">
             <summary><i aria-hidden="true">sports_motorsports</i>In your sim<i class="chev" aria-hidden="true">expand_more</i></summary>
             <div class="body">
                 <p>To the PC the tracker is an ordinary USB game controller with two axes:</p>
@@ -52,7 +53,7 @@
             </div>
         </details>
 
-        <details class="help-section" id="screen">
+        <details class="ht_details" id="screen">
             <summary><i aria-hidden="true">dashboard</i>What you see<i class="chev" aria-hidden="true">expand_more</i></summary>
             <div class="body">
                 <h6>The bar at the top, left: the tracker</h6>
@@ -77,7 +78,7 @@
             </div>
         </details>
 
-        <details class="help-section" id="tuning">
+        <details class="ht_details" id="tuning">
             <summary><i aria-hidden="true">tune</i>Tuning<i class="chev" aria-hidden="true">expand_more</i></summary>
             <div class="body">
                 <p>All of these are on <a href="/adjust" class="link">Adjust</a> and work right away. Watch the dot on the graph while you move your head. Press <b>Save</b> in the bar when you like it.</p>
@@ -96,7 +97,7 @@
             </div>
         </details>
 
-        <details class="help-section" id="wifi">
+        <details class="ht_details" id="wifi">
             <summary><i aria-hidden="true">wifi</i>Wi-Fi<i class="chev" aria-hidden="true">expand_more</i></summary>
             <div class="body">
                 <p>When the tracker is on no Wi-Fi network – the first time, or when the known network is gone – it opens its own Wi-Fi called <b>HeadTracker-…</b> (open, no password).</p>
@@ -111,7 +112,7 @@
             </div>
         </details>
 
-        <details class="help-section" id="access">
+        <details class="ht_details" id="access">
             <summary><i aria-hidden="true">key</i>PIN and sign-in<i class="chev" aria-hidden="true">expand_more</i></summary>
             <div class="body">
                 <p>These pages ask for a PIN, so that others on your network cannot change the tracker. Each device (phone, PC) asks only once: it then stays signed in until it is unused for a year.</p>
@@ -127,7 +128,7 @@
         </details>
 
         <!-- Only with the update package (rpi-headtracker-update); filled from /update -->
-        <details class="help-section" id="updates" style="display: none">
+        <details class="ht_details" id="updates" style="display: none">
             <summary><i aria-hidden="true">system_update_alt</i>Updates<i class="chev" aria-hidden="true">expand_more</i></summary>
             <div class="body">
                 <article class="ht_article info-container" id="u-running" style="display: none">
@@ -167,7 +168,7 @@
             </div>
         </details>
 
-        <details class="help-section" id="trouble">
+        <details class="ht_details" id="trouble">
             <summary><i aria-hidden="true">build</i>Problems<i class="chev" aria-hidden="true">expand_more</i></summary>
             <div class="body">
                 <h6>No face found</h6>
@@ -201,7 +202,7 @@
             </div>
         </details>
 
-        <details class="help-section" id="about">
+        <details class="ht_details" id="about">
             <summary><i aria-hidden="true">info</i>About this tracker<i class="chev" aria-hidden="true">expand_more</i></summary>
             <div class="body">
                 <table class="about">

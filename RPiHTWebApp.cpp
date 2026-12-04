@@ -665,6 +665,7 @@ public:
         {
           auto page = crow::mustache::load("portal.html");
           crow::mustache::context ctx({ {"title", "Head Tracker Wi-Fi"} });
+          ctx["brand_subtitle"] = "Wi-Fi setup";
           ctx["v"] = RPIHT_VERSION;  // "?v=" on the shared files (head.html)
           ctx["hostname"] = host_name();
           ctx["portal"] = "1";
@@ -764,6 +765,7 @@ public:
           }
           auto page = crow::mustache::load("login.html");
           crow::mustache::context ctx({ {"title", "Sign in"} });
+          ctx["brand_subtitle"] = "Sign in";
           ctx["v"] = RPIHT_VERSION;  // "?v=" on the shared files (head.html)
           ctx["next"] = next;
           ctx["error"] = error;
@@ -802,6 +804,7 @@ public:
           }
           auto page = crow::mustache::load("pin.html");
           crow::mustache::context ctx({ {"title", "PIN"} });
+          ctx["brand_subtitle"] = first ? "Choose your PIN" : "Change PIN";
           ctx["v"] = RPIHT_VERSION;  // "?v=" on the shared files (head.html)
           ctx["first"] = first;
           ctx["error"] = error;

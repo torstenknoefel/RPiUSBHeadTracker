@@ -19,6 +19,11 @@ rpi-headtracker (0.4.2) unstable; urgency=medium
     and result; the status bar on the Material 3 container colours; classes
     for the extra colour roles (.success-container, .warning-container,
     .info-container …). No mixed colours left.
+  * Web pages, step 4: sections as Material 3 outlined cards (BeerCSS
+    article) instead of form outlines; one page title (h1) per page, card
+    titles as h2 in the Material 3 sizes; Help panels as .ht_details (from
+    BeerCSS details/summary); the brand header of sign in, PIN and portal
+    as one partial (brand.html).
   * Update result: "1 package" instead of "1 packages".
   * Removed unused files (old test pages, example template, RPiHTWebServer.cpp).
 

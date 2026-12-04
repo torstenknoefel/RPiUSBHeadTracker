@@ -7,13 +7,7 @@
 </head>
 <body>
     <main class="responsive">
-        <header class="brand-head">
-            <img src="/static/logo.svg" class="circle extra" alt="">
-            <div>
-                <h5>Head Tracker</h5>
-                <div>Sign in</div>
-            </div>
-        </header>
+        {{> brand.html}}
 
         <form method="post" action="/login" class="form-narrow">
             <input type="hidden" name="next" value="{{next}}">
