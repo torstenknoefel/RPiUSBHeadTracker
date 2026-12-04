@@ -189,7 +189,7 @@ templates/
 3. **Notices and colour role classes** (done in 0.4.2, Material 3 container colours chosen): one notice component; the status bar, update notice, update result and Wi-Fi notice use it.
 4. **Cards and headings** (done in 0.4.2): sections as `article` cards with `h1` (page) / `h2` (card) in BeerCSS sizes; real forms stay fieldsets inside them; the brand header as a partial.
 5. **Lists** (done in 0.4.2): Wi-Fi networks as `ul.list`, same look as the device list.
-6. **Adjust:** M3 sliders and switches; the help texts as `field-help`; the button emphasis on Config and Adjust (one filled button per group).
+6. **Adjust** (done in 0.4.2): M3 sliders and switches; the help texts as `field-help`; the button emphasis on Config and Adjust (one filled button per group).
 7. **Typography pass:** `.small-text` only for captions; check line lengths and spacing on a phone.
 
 Steps 1 and 2 are pure quality work with no visible change except the bug fixes. Steps 3–7 change the look a little, towards Material 3, and are best reviewed by you on the phone after each step.
