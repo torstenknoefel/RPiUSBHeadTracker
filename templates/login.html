@@ -32,12 +32,19 @@
             <p class="error-text" id="error">{{error}}</p>
             <p class="small-text" id="wait-text" style="display: none">Too many wrong PINs. Please wait <b id="wait">{{wait}}</b> seconds.</p>
             <nav>
-                <button type="submit" id="sign-in"><i>login</i><span>Sign in</span></button>
+                <button type="submit" id="sign-in"><i aria-hidden="true">login</i><span>Sign in</span></button>
             </nav>
             <p class="small-text">Forgot the PIN? Put a file named <code>reset-pin</code> on the SD card's boot partition (readable on any PC) and start the tracker with it: the PIN is 1234 again, and every device has to sign in again.</p>
         </form>
     </main>
     <script>
+        // A part of the page asked for ("/help#updates"): the browser keeps it in
+        // this address but never sends it to the tracker, so it goes into "next"
+        document.querySelector("form").addEventListener("submit", () => {
+            const next = document.querySelector("input[name=next]");
+            if (location.hash && !next.value.includes("#")) next.value += location.hash;
+        });
+
         // Too many wrong PINs: count down, then allow the next try
         let left = parseInt("{{wait}}", 10) || 0;
         const button = document.getElementById("sign-in");

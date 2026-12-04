@@ -53,19 +53,19 @@
         {{> statusbar.html}}
 
         <nav class="help-chips">
-            <a class="chip" href="#quick"><i>flag</i><span>Quick start</span></a>
-            <a class="chip" href="#sim"><i>sports_motorsports</i><span>In your sim</span></a>
-            <a class="chip" href="#screen"><i>dashboard</i><span>What you see</span></a>
-            <a class="chip" href="#tuning"><i>tune</i><span>Tuning</span></a>
-            <a class="chip" href="#wifi"><i>wifi</i><span>Wi-Fi</span></a>
-            <a class="chip" href="#access"><i>key</i><span>PIN</span></a>
-            <a class="chip" href="#updates" id="updates-chip" style="display: none"><i>system_update_alt</i><span>Updates</span></a>
-            <a class="chip" href="#trouble"><i>build</i><span>Problems</span></a>
-            <a class="chip" href="#about"><i>info</i><span>About</span></a>
+            <a class="chip" href="#quick"><i aria-hidden="true">flag</i><span>Quick start</span></a>
+            <a class="chip" href="#sim"><i aria-hidden="true">sports_motorsports</i><span>In your sim</span></a>
+            <a class="chip" href="#screen"><i aria-hidden="true">dashboard</i><span>What you see</span></a>
+            <a class="chip" href="#tuning"><i aria-hidden="true">tune</i><span>Tuning</span></a>
+            <a class="chip" href="#wifi"><i aria-hidden="true">wifi</i><span>Wi-Fi</span></a>
+            <a class="chip" href="#access"><i aria-hidden="true">key</i><span>PIN</span></a>
+            <a class="chip" href="#updates" id="updates-chip" style="display: none"><i aria-hidden="true">system_update_alt</i><span>Updates</span></a>
+            <a class="chip" href="#trouble"><i aria-hidden="true">build</i><span>Problems</span></a>
+            <a class="chip" href="#about"><i aria-hidden="true">info</i><span>About</span></a>
         </nav>
 
         <details class="help-section" id="quick" open>
-            <summary><i>flag</i>Quick start<i class="chev">expand_more</i></summary>
+            <summary><i aria-hidden="true">flag</i>Quick start<i class="chev" aria-hidden="true">expand_more</i></summary>
             <div class="body">
                 <ol>
                     <li><b>Aim the camera.</b> Open <a href="/config" class="link">Config</a> and move the camera until your whole face is in the picture and the green box follows it. The bar at the top then says <b>Tracking your head</b> with a green flag.</li>
@@ -78,7 +78,7 @@
         </details>
 
         <details class="help-section" id="sim">
-            <summary><i>sports_motorsports</i>In your sim<i class="chev">expand_more</i></summary>
+            <summary><i aria-hidden="true">sports_motorsports</i>In your sim<i class="chev" aria-hidden="true">expand_more</i></summary>
             <div class="body">
                 <p>To the PC the tracker is an ordinary USB game controller with two axes:</p>
                 <ul>
@@ -96,17 +96,17 @@
         </details>
 
         <details class="help-section" id="screen">
-            <summary><i>dashboard</i>What you see<i class="chev">expand_more</i></summary>
+            <summary><i aria-hidden="true">dashboard</i>What you see<i class="chev" aria-hidden="true">expand_more</i></summary>
             <div class="body">
                 <h6>The bar at the top, left: the tracker</h6>
                 <ul>
-                    <li><i class="fill small" style="color: var(--success)">flag</i> <b>Tracking your head</b> – everything works.</li>
-                    <li><i class="fill small" style="color: var(--warning)">flag</i> <b>Setting the centre …</b> – look straight at the screen for a moment.</li>
-                    <li><i class="fill small" style="color: var(--error)">flag</i> <b>No face found</b> – the joystick holds its position for a moment, then goes back to the middle; see <a href="#trouble" class="link">Problems</a>.</li>
+                    <li><i class="fill small" style="color: var(--success)" aria-hidden="true">flag</i> <b>Tracking your head</b> – everything works.</li>
+                    <li><i class="fill small" style="color: var(--warning)" aria-hidden="true">flag</i> <b>Setting the centre …</b> – look straight at the screen for a moment.</li>
+                    <li><i class="fill small" style="color: var(--error)" aria-hidden="true">flag</i> <b>No face found</b> – the joystick holds its position for a moment, then goes back to the middle; see <a href="#trouble" class="link">Problems</a>.</li>
                 </ul>
                 <h6>The bar at the top, right: the settings</h6>
                 <ul>
-                    <li><i class="small" style="color: var(--success)">sports_score</i> <b>Settings saved and in use</b> – nothing to do.</li>
+                    <li><i class="small" style="color: var(--success)" aria-hidden="true">sports_score</i> <b>Settings saved and in use</b> – nothing to do.</li>
                     <li><b>Yellow</b> – you changed something that is not saved yet, or that needs a restart. The buttons say what you can do: <b>Save</b>, <b>Back to saved</b> or <b>Try now</b>.</li>
                     <li><b>Blue</b> – the program restarts or tries new settings. Press <b>Keep</b> within {{trial_seconds}} seconds, or the last working settings come back.</li>
                     <li><b>Red</b> – a change was undone (the bar says why), or there is no connection.</li>
@@ -121,7 +121,7 @@
         </details>
 
         <details class="help-section" id="tuning">
-            <summary><i>tune</i>Tuning<i class="chev">expand_more</i></summary>
+            <summary><i aria-hidden="true">tune</i>Tuning<i class="chev" aria-hidden="true">expand_more</i></summary>
             <div class="body">
                 <p>All of these are on <a href="/adjust" class="link">Adjust</a> and work right away. Watch the dot on the graph while you move your head. Press <b>Save</b> in the bar when you like it.</p>
                 <table class="tips">
@@ -140,7 +140,7 @@
         </details>
 
         <details class="help-section" id="wifi">
-            <summary><i>wifi</i>Wi-Fi<i class="chev">expand_more</i></summary>
+            <summary><i aria-hidden="true">wifi</i>Wi-Fi<i class="chev" aria-hidden="true">expand_more</i></summary>
             <div class="body">
                 <p>When the tracker is on no Wi-Fi network – the first time, or when the known network is gone – it opens its own Wi-Fi called <b>HeadTracker-…</b> (open, no password).</p>
                 <ol>
@@ -155,7 +155,7 @@
         </details>
 
         <details class="help-section" id="access">
-            <summary><i>key</i>PIN and sign-in<i class="chev">expand_more</i></summary>
+            <summary><i aria-hidden="true">key</i>PIN and sign-in<i class="chev" aria-hidden="true">expand_more</i></summary>
             <div class="body">
                 <p>These pages ask for a PIN, so that others on your network cannot change the tracker. Each device (phone, PC) asks only once: it then stays signed in until it is unused for a year.</p>
                 <ul>
@@ -171,7 +171,7 @@
 
         <!-- Only with the update package (rpi-headtracker-update); filled from /update -->
         <details class="help-section" id="updates" style="display: none">
-            <summary><i>system_update_alt</i>Updates<i class="chev">expand_more</i></summary>
+            <summary><i aria-hidden="true">system_update_alt</i>Updates<i class="chev" aria-hidden="true">expand_more</i></summary>
             <div class="body">
                 <div class="upd-running" id="u-running" style="display: none">
                     <progress class="circle small"></progress>
@@ -182,7 +182,7 @@
                     </div>
                 </div>
                 <div class="upd-last" id="u-last" style="display: none">
-                    <i id="u-last-icon">check_circle</i><span id="u-last-text"></span>
+                    <i id="u-last-icon" aria-hidden="true">check_circle</i><span id="u-last-text"></span>
                 </div>
                 <table class="about upd">
                     <tr>
@@ -198,12 +198,12 @@
                     <tr>
                         <td class="readout-label">Last checked</td>
                         <td><span id="u-checked">–</span><br>
-                            <button class="small border" id="u-check-btn"><i>refresh</i><span>Check now</span></button></td>
+                            <button class="small border" id="u-check-btn"><i aria-hidden="true">refresh</i><span>Check now</span></button></td>
                     </tr>
                 </table>
                 <!-- One button for what is ticked above: both in one go need only one restart cycle -->
                 <nav class="upd-install" id="u-install-row" style="display: none">
-                    <button id="u-install-btn"><i>download</i><span id="u-install-text">Install</span></button>
+                    <button id="u-install-btn"><i aria-hidden="true">download</i><span id="u-install-text">Install</span></button>
                 </nav>
                 <p id="u-error" class="upd-error" style="display: none"></p>
                 <p>The tracker checks for updates shortly after it starts and then once a day; the bar at the top of the pages shows when there is one. New updates are ticked; untick what you do not want now. <b>Install</b> installs the ticked ones together, takes a few minutes and restarts the tracker: not while you drive. The system updates include the security fixes of Raspberry Pi OS.</p>
@@ -211,7 +211,7 @@
         </details>
 
         <details class="help-section" id="trouble">
-            <summary><i>build</i>Problems<i class="chev">expand_more</i></summary>
+            <summary><i aria-hidden="true">build</i>Problems<i class="chev" aria-hidden="true">expand_more</i></summary>
             <div class="body">
                 <h6>No face found</h6>
                 <ul>
@@ -245,7 +245,7 @@
         </details>
 
         <details class="help-section" id="about">
-            <summary><i>info</i>About this tracker<i class="chev">expand_more</i></summary>
+            <summary><i aria-hidden="true">info</i>About this tracker<i class="chev" aria-hidden="true">expand_more</i></summary>
             <div class="body">
                 <table class="about">
                     <tr><td class="readout-label">Version</td><td id="i-version">–</td></tr>

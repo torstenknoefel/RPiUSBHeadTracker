@@ -23,8 +23,8 @@
 
         {{#done}}
         <div class="pin-box">
-            <p><i>check_circle</i> The new PIN is set. Other devices that were signed in have to sign in again with it.</p>
-            <nav><a class="button" href="{{#first}}/{{/first}}{{^first}}/config#access{{/first}}"><i>arrow_forward</i><span>Continue</span></a></nav>
+            <p><i aria-hidden="true">check_circle</i> The new PIN is set. Other devices that were signed in have to sign in again with it.</p>
+            <nav><a class="button" href="{{#first}}/{{/first}}{{^first}}/config#access{{/first}}"><i aria-hidden="true">arrow_forward</i><span>Continue</span></a></nav>
         </div>
         {{/done}}
         {{^done}}
@@ -50,8 +50,8 @@
             <p class="small-text">All other signed-in devices are signed out; this one stays signed in.</p>
             <p class="error-text">{{error}}</p>
             <nav>
-                {{^first}}<a class="button border" href="/config#access"><i>close</i><span>Cancel</span></a>{{/first}}
-                <button type="submit"><i>key</i><span>Set PIN</span></button>
+                {{^first}}<a class="button border" href="/config#access"><i aria-hidden="true">close</i><span>Cancel</span></a>{{/first}}
+                <button type="submit"><i aria-hidden="true">key</i><span>Set PIN</span></button>
             </nav>
         </form>
         {{/done}}

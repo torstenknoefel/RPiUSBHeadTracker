@@ -9,20 +9,20 @@
         </nav>
     </header>
     <a href="/">
-        <i>home</i>
+        <i aria-hidden="true">home</i>
         <div>Status</div>
     </a>
     <a href="/adjust">
-        <i>tune</i>
+        <i aria-hidden="true">tune</i>
         <div>Adjust</div>
     </a>
     <a href="/config">
-        <i>settings</i>
+        <i aria-hidden="true">settings</i>
         <div>Config</div>
     </a>
     <div class="divider"></div>
     <a href="/help">
-        <i>help</i>
+        <i aria-hidden="true">help</i>
         <div>Help</div>
     </a>
 </nav>
@@ -32,35 +32,50 @@
             <img src="/static/logo.svg" class="circle extra" alt="">
         </header>
         <a href="/">
-            <i>home</i>
+            <i aria-hidden="true">home</i>
             <div>Status</div>
         </a>
         <a href="/adjust">
-            <i>tune</i>
+            <i aria-hidden="true">tune</i>
             <div>Adjust</div>
         </a>
         <a href="/config">
-            <i>settings</i>
+            <i aria-hidden="true">settings</i>
             <div>Config</div>
         </a>
         <div class="divider"></div>
         <a href="/help">
-            <i>help</i>
+            <i aria-hidden="true">help</i>
             <div>Help</div>
         </a>
     </nav>
 
     <nav class="bottom s">
         <a href="/">
-            <i>home</i>
+            <i aria-hidden="true">home</i>
         </a>
         <a href="/adjust">
-            <i>tune</i>
+            <i aria-hidden="true">tune</i>
         </a>
         <a href="/config">
-            <i>settings</i>
+            <i aria-hidden="true">settings</i>
         </a>
         <a href="/help">
-            <i>help</i>
+            <i aria-hidden="true">help</i>
         </a>
     </nav>
+
+    <script>
+        // Material 3 navigation shows where you are: the link of this page gets
+        // BeerCSS's "active" marker (in all three menus: drawer, rail, bottom bar).
+        // Wi-Fi setup and Change PIN are opened from Config, so Config is marked there.
+        (() => {
+            const here = { "/setup": "/config", "/pin": "/config" }[location.pathname] || location.pathname;
+            for (const a of document.querySelectorAll("nav.left a[href], nav.bottom a[href]")) {
+                if (a.getAttribute("href") === here) {
+                    a.classList.add("active");
+                    a.setAttribute("aria-current", "page");
+                }
+            }
+        })();
+    </script>

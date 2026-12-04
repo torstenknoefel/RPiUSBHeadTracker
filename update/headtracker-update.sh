@@ -183,7 +183,7 @@ install_system() {
   fi
   n=$(grep -c '^Setting up ' "$RUN/apt-output")
   apt-get -q clean
-  echo "System updated ($n packages)"
+  if [ "$n" = 1 ]; then echo "System updated (1 package)"; else echo "System updated ($n packages)"; fi
 }
 
 # run_update <mode>: installs (tracker, system or all), writes the result; true if it worked

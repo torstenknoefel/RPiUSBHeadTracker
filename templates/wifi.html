@@ -3,8 +3,6 @@
      (the page on the tracker's own Wi-Fi, nothing else on it). The page sets
      "hostname", "port" and, for the portal, "portal" = 1. -->
     <style>
-        /* "hidden" must win over the display values below */
-        [hidden] { display: none !important; }
         /* Help text under a field, in the normal flow (see config.html) */
         .field:has(+ .field-help) { margin-block-end: 0; }
         .field-help { margin: 0.25rem 1rem 1.75rem !important; font-size: 0.8125rem; line-height: 1.4; opacity: 0.85; }
@@ -36,22 +34,22 @@
         .actions { justify-content: flex-end; flex-wrap: wrap; }
     </style>
         <div class="wifi-now" id="now">
-            <i id="now-icon">wifi_find</i>
+            <i id="now-icon" aria-hidden="true">wifi_find</i>
             <div class="what">
                 <div id="now-title">Looking at the Wi-Fi …</div>
                 <div class="small-text" id="now-detail"></div>
             </div>
             <button class="border" id="forget" hidden title="The tracker forgets this network; without another known network it opens its own Wi-Fi">
-                <i>wifi_off</i><span>Forget</span>
+                <i aria-hidden="true">wifi_off</i><span>Forget</span>
             </button>
         </div>
 
-        <div class="notice" id="notice" hidden><i id="notice-icon">info</i><div id="notice-text"></div></div>
+        <div class="notice" id="notice" hidden><i id="notice-icon" aria-hidden="true">info</i><div id="notice-text"></div></div>
 
         <div id="chooser">
             <div class="list-head">
                 <h6>Networks nearby</h6>
-                <button class="border small" id="rescan" title="Search for networks again"><i>refresh</i><span>Search again</span></button>
+                <button class="border small" id="rescan" title="Search for networks again"><i aria-hidden="true">refresh</i><span>Search again</span></button>
             </div>
             <ul class="networks" id="networks"><li class="empty small-text">Searching …</li></ul>
 
@@ -69,7 +67,7 @@
                         <i id="show-password" role="button" tabindex="0" title="Show the password" aria-label="Show the password" style="cursor:pointer; z-index:2">visibility</i>
                     </div>
                     <nav class="actions">
-                        <button type="submit" id="join-button"><i>wifi</i><span>Join</span></button>
+                        <button type="submit" id="join-button"><i aria-hidden="true">wifi</i><span>Join</span></button>
                     </nav>
                 </fieldset>
             </form>
@@ -179,12 +177,16 @@
                 b.setAttribute("aria-pressed", "false");
                 const i = document.createElement("i");
                 i.textContent = strength(n.signal);
+                i.setAttribute("aria-hidden", "true");
                 const name = document.createElement("span");
                 name.className = "name";
                 name.textContent = n.ssid;
                 const sec = document.createElement("i");
                 sec.textContent = n.open ? "lock_open" : "lock";
                 sec.title = n.open ? "Open network" : n.security;
+                // read out as words, not as the icon's name
+                sec.setAttribute("role", "img");
+                sec.setAttribute("aria-label", sec.title);
                 b.append(i, name, sec);
                 if (!n.usable) {
                     b.disabled = true;

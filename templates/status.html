@@ -4,7 +4,7 @@
 <head>
     {{> head.html}}
 </head>
-<body class="dark">
+<body>
     {{> menu.html}}
     <style>
         .status-grid { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
@@ -35,14 +35,14 @@
     <main class="responsive">
         {{> statusbar.html}}
         <div class="home">
-        <h5>Head tracker <a href="/help#screen" class="help-link" title="Help: what you see" aria-label="Help: what you see"><i>help</i></a></h5>
+        <h5>Head tracker <a href="/help#screen" class="help-link" title="Help: what you see" aria-label="Help: what you see"><i aria-hidden="true">help</i></a></h5>
         <div class="status-grid">
             <!-- The joystick box with the Centre button right under it -->
             <div class="stick-col">
                 <div class="stick" title="Joystick position"><div class="dot" id="dot"></div></div>
                 <nav class="centre-row">
                     <button id="centre" title="Look straight at the screen, then press">
-                        <i>center_focus_strong</i>
+                        <i aria-hidden="true">center_focus_strong</i>
                         <span>Centre</span>
                     </button>
                 </nav>

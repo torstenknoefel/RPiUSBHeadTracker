@@ -28,9 +28,10 @@
             height: 100%;
             pointer-events: none;
         }
-        #overlay rect { fill: none; stroke: #4caf50; stroke-width: 2; }
+        #overlay rect { fill: none; stroke: var(--success); stroke-width: 2; }
+        /* white on purpose: drawn on the camera picture, not on a theme surface */
         #overlay rect.search { stroke: #ffffff; stroke-opacity: 0.6; stroke-dasharray: 8 6; }
-        #overlay circle { fill: #ff5252; }
+        #overlay circle { fill: var(--error); }
 
         /* Help text under a field, in the normal flow: it takes the room it needs
            at any width. (BeerCSS's .helper hangs below the field without taking
@@ -66,7 +67,7 @@
         </div>
         <nav class="camera-actions">
             <button id="centre" title="Look straight at the screen, then press">
-                <i>center_focus_strong</i>
+                <i aria-hidden="true">center_focus_strong</i>
                 <span>Centre</span>
             </button>
         </nav>
@@ -75,16 +76,16 @@
         <!-- Face model and detection size: used right away, through /tracking -->
         <form id="face" onsubmit="return false">
             <fieldset class="border round label">
-                <legend>Face detection <a href="/help#trouble" class="help-link" title="Help: no face found" aria-label="Help: no face found"><i>help</i></a></legend>
-                <p class="live-note small-text"><i class="small">bolt</i>Changes are used right away.</p>
+                <legend>Face detection <a href="/help#trouble" class="help-link" title="Help: no face found" aria-label="Help: no face found"><i aria-hidden="true">help</i></a></legend>
+                <p class="live-note small-text"><i class="small" aria-hidden="true">bolt</i>Changes are used right away.</p>
                 <div class="field border label">
                     <select id="track_model" name="track_model">
                         {{#track_model_options}}
                         <option value="{{value}}" {{selected}} {{disabled}}>{{text}}</option>
                         {{/track_model_options}}
                     </select>
-                    <label>Face model</label>
-                    <i>arrow_drop_down</i>
+                    <label for="track_model">Face model</label>
+                    <i aria-hidden="true">arrow_drop_down</i>
                 </div>
                 <p class="field-help">NeuralNet measures nodding much better and is steadier, but keeps the processor busier. The centre is set again after a change.</p>
                 <div class="field border label" id="detect_field">
@@ -93,8 +94,8 @@
                         <option value="{{value}}" {{selected}}>{{text}}</option>
                         {{/track_detect_options}}
                     </select>
-                    <label>Face detection size (YuNet)</label>
-                    <i>arrow_drop_down</i>
+                    <label for="track_detect_width">Face detection size (YuNet)</label>
+                    <i aria-hidden="true">arrow_drop_down</i>
                 </div>
                 <p class="field-help">Larger = steadier, above all up/down, but more processing time (see the Status page). Not used by NeuralNet.</p>
                 <div class="field border label" id="crop_field">
@@ -102,8 +103,8 @@
                         <option value="true" {{track_face_crop_on}}>Around the face – faster (default)</option>
                         <option value="false" {{track_face_crop_off}}>Whole picture</option>
                     </select>
-                    <label>Face search (YuNet)</label>
-                    <i>arrow_drop_down</i>
+                    <label for="track_face_crop">Face search (YuNet)</label>
+                    <i aria-hidden="true">arrow_drop_down</i>
                 </div>
                 <p class="field-help">Around the face: once the face is found, only the area around it is searched (dashed frame in the picture). As steady, with less than half the processing time. A face that fills much of the picture is searched in the whole picture anyway. Not used by NeuralNet.</p>
                 <div class="field border label" id="threads_field">
@@ -112,8 +113,8 @@
                         <option value="{{value}}" {{selected}}>{{text}}</option>
                         {{/track_threads_options}}
                     </select>
-                    <label>Processor cores (NeuralNet)</label>
-                    <i>arrow_drop_down</i>
+                    <label for="track_threads">Processor cores (NeuralNet)</label>
+                    <i aria-hidden="true">arrow_drop_down</i>
                 </div>
                 <p class="field-help">All cores: a little faster on average, but more often a slow frame, because the camera and this web page need a core too. One core less: steadier. Not used by YuNet.</p>
             </fieldset>
@@ -123,20 +124,20 @@
         <form action="/config" method="post">
             <input type="hidden" name="section" value="camera" />
             <fieldset class="border round label">
-                <legend>Camera <a href="/help#trouble" class="help-link" title="Help: settings undone" aria-label="Help: settings undone"><i>help</i></a></legend>
+                <legend>Camera <a href="/help#trouble" class="help-link" title="Help: settings undone" aria-label="Help: settings undone"><i aria-hidden="true">help</i></a></legend>
                 <p class="small-text">Used after a restart. <b>Try</b> restarts with them for {{trial_seconds}} seconds; press <b>Keep</b> in the bar at the top to stay with them.</p>
                 <div class="camera-size">
                     <div class="field border label">
                         <input type="number" id="cam_width" name="cam_width" value="{{cam_width}}" placeholder=" " />
-                        <label>Width</label>
+                        <label for="cam_width">Width</label>
                     </div>
                     <div class="field border label">
                         <input type="number" id="cam_height" name="cam_height" value="{{cam_height}}" placeholder=" " />
-                        <label>Height</label>
+                        <label for="cam_height">Height</label>
                     </div>
                     <div class="field border label">
                         <input type="number" id="cam_frate" name="cam_framerate" value="{{cam_framerate}}" placeholder=" " />
-                        <label>Frames per second</label>
+                        <label for="cam_frate">Frames per second</label>
                     </div>
                 </div>
                 <label class="checkbox">
@@ -145,15 +146,15 @@
                 </label>
                 <nav>
                     <button type="reset" class="border" title="Put back the values this page showed when it was loaded">
-                        <i>undo</i>
+                        <i aria-hidden="true">undo</i>
                         <span>Undo</span>
                     </button>
                     <button type="submit" name="action" value="Try" title="Restart with these values for {{trial_seconds}} seconds">
-                        <i>restart_alt</i>
+                        <i aria-hidden="true">restart_alt</i>
                         <span>Try</span>
                     </button>
                     <button type="submit" name="action" value="Save" title="Write these values to the config file; they are used from the next start">
-                        <i>save</i>
+                        <i aria-hidden="true">save</i>
                         <span>Save</span>
                     </button>
                 </nav>
@@ -162,21 +163,21 @@
 
         <!-- Wi-Fi: on its own page (also the hotspot's setup page) -->
         <fieldset class="border round label">
-            <legend>Wi-Fi <a href="/help#wifi" class="help-link" title="Help: Wi-Fi" aria-label="Help: Wi-Fi"><i>help</i></a></legend>
+            <legend>Wi-Fi <a href="/help#wifi" class="help-link" title="Help: Wi-Fi" aria-label="Help: Wi-Fi"><i aria-hidden="true">help</i></a></legend>
             <p class="small-text" id="wifi-now">–</p>
             <nav class="right-align">
-                <a class="button border" href="/setup"><i>wifi</i><span>Change Wi-Fi</span></a>
+                <a class="button border" href="/setup"><i aria-hidden="true">wifi</i><span>Change Wi-Fi</span></a>
             </nav>
         </fieldset>
 
         <!-- PIN and signed-in devices (see Auth.h); the list comes from /devices -->
         <fieldset class="border round label" id="access">
-            <legend>Access <a href="/help#access" class="help-link" title="Help: PIN" aria-label="Help: PIN"><i>help</i></a></legend>
+            <legend>Access <a href="/help#access" class="help-link" title="Help: PIN" aria-label="Help: PIN"><i aria-hidden="true">help</i></a></legend>
             <p class="small-text">This page asks for the PIN once per device. A device stays signed in until it is unused for a year, or until the PIN is changed.</p>
             <ul class="list border" id="devices"></ul>
             <nav class="right-align">
-                <form method="post" action="/logout"><button type="submit" class="border"><i>logout</i><span>Sign out</span></button></form>
-                <a class="button" href="/pin"><i>key</i><span>Change PIN</span></a>
+                <form method="post" action="/logout"><button type="submit" class="border"><i aria-hidden="true">logout</i><span>Sign out</span></button></form>
+                <a class="button" href="/pin"><i aria-hidden="true">key</i><span>Change PIN</span></a>
             </nav>
         </fieldset>
 
@@ -184,36 +185,36 @@
         <form action="/config" method="post">
             <input type="hidden" name="section" value="connection" />
             <fieldset class="border round label">
-                <legend>Joystick device and web server <a href="/help#trouble" class="help-link" title="Help: problems" aria-label="Help: problems"><i>help</i></a></legend>
+                <legend>Joystick device and web server <a href="/help#trouble" class="help-link" title="Help: problems" aria-label="Help: problems"><i aria-hidden="true">help</i></a></legend>
                 <p class="small-text">Used after a restart, like the camera values above.</p>
                 <details>
                     <summary class="small-text">Show (wrong values here can make the joystick or this web page unreachable)</summary>
                     <div class="field border label">
                         <input type="text" id="device" name="device" value="{{device}}" placeholder=" " />
-                        <label>Joystick device</label>
+                        <label for="device">Joystick device</label>
                     </div>
                     <div class="field border label">
                         <input type="text" id="ip" name="ip" value="{{ip}}" placeholder=" " />
-                        <label>Web server address</label>
+                        <label for="ip">Web server address</label>
                     </div>
                     <div class="field border label">
                         <input type="number" id="port" name="port" value="{{port}}" placeholder=" " />
-                        <label>Web server port</label>
+                        <label for="port">Web server port</label>
                     </div>
                     <p class="field-help">After a change, open the web page at the new port.</p>
                 </details>
 
                 <nav>
                     <button type="reset" class="border" title="Put back the values this page showed when it was loaded">
-                        <i>undo</i>
+                        <i aria-hidden="true">undo</i>
                         <span>Undo</span>
                     </button>
                     <button type="submit" name="action" value="Try" title="Restart with these values for {{trial_seconds}} seconds">
-                        <i>restart_alt</i>
+                        <i aria-hidden="true">restart_alt</i>
                         <span>Try</span>
                     </button>
                     <button type="submit" name="action" value="Save" title="Write these values to the config file; they are used from the next start">
-                        <i>save</i>
+                        <i aria-hidden="true">save</i>
                         <span>Save</span>
                     </button>
                 </nav>
@@ -250,6 +251,7 @@
                     const li = document.createElement("li");
                     const icon = document.createElement("i");
                     icon.textContent = /Android|iPhone/.test(d.name) ? "smartphone" : /iPad/.test(d.name) ? "tablet" : "computer";
+                    icon.setAttribute("aria-hidden", "true");
                     const text = document.createElement("div");
                     text.className = "max";
                     const name = document.createElement("div");
@@ -261,7 +263,7 @@
                     const out = document.createElement("button");
                     out.className = "border small";
                     out.title = "Sign out this device";
-                    out.innerHTML = "<i>logout</i><span>Sign out</span>";
+                    out.innerHTML = '<i aria-hidden="true">logout</i><span>Sign out</span>';
                     out.addEventListener("click", async () => {
                         const s = await fetch("/devices/" + encodeURIComponent(d.id) + "/signout", { method: "POST" });
                         if (s.ok && (await s.json()).this) location.href = "/login";

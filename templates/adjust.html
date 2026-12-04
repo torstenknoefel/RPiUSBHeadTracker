@@ -7,10 +7,6 @@
 <body>
     {{> menu.html}}
     <style>
-        /* Room for the help text under a field before the next field's label
-           (BeerCSS leaves 2rem below every field; the help text needs more) */
-        .field:has(> .helper) { margin-bottom: 3.25rem; }
-
         .graphs { display: flex; flex-wrap: wrap; gap: 16px 32px; margin: 8px 0 0 0; }
         .graph { flex: 1 1 260px; max-width: 360px; }
         .graph .setting { margin-top: 12px; }
@@ -40,8 +36,8 @@
         <!-- Head tracking: every change is used right away (no restart) -->
         <form id="tracking" onsubmit="return false">
             <fieldset class="border round label">
-                <legend>Head tracking <a href="/help#tuning" class="help-link" title="Help: tuning" aria-label="Help: tuning"><i>help</i></a></legend>
-                <p class="live-note small-text"><i class="small">bolt</i>Changes are used right away. Move your head and watch the dot on the line.</p>
+                <legend>Head tracking <a href="/help#tuning" class="help-link" title="Help: tuning" aria-label="Help: tuning"><i aria-hidden="true">help</i></a></legend>
+                <p class="live-note small-text"><i class="small" aria-hidden="true">bolt</i>Changes are used right away. Move your head and watch the dot on the line.</p>
 
                 <!-- Each graph with its range right below it: side by side on wide
                      screens, one after the other on narrow ones -->
@@ -68,7 +64,7 @@
 
                 <nav class="graph-actions">
                     <button type="button" id="centre" title="Look straight at the screen, then press">
-                        <i>center_focus_strong</i>
+                        <i aria-hidden="true">center_focus_strong</i>
                         <span>Centre</span>
                     </button>
                 </nav>
@@ -108,7 +104,7 @@
 
                 <nav>
                     <button type="button" class="border" id="defaults">
-                        <i>settings_backup_restore</i>
+                        <i aria-hidden="true">settings_backup_restore</i>
                         <span>Defaults</span>
                     </button>
                 </nav>
