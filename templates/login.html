@@ -16,14 +16,14 @@
                        maxlength="8" placeholder=" " autofocus required>
                 <label for="pin">PIN</label>
             </div>
-            {{#first}}<p class="small-text">The PIN is <b>1234</b> until you choose your own; you choose it right after signing in.</p>{{/first}}
-            <p class="small-text">This device then stays signed in: the PIN is asked for again only after a year without use.</p>
+            {{#first}}<p>The PIN is <b>1234</b> until you choose your own; you choose it right after signing in.</p>{{/first}}
+            <p>This device then stays signed in: the PIN is asked for again only after a year without use.</p>
             <p class="error-text" id="error">{{error}}</p>
-            <p class="small-text" id="wait-text" style="display: none">Too many wrong PINs. Please wait <b id="wait">{{wait}}</b> seconds.</p>
+            <p id="wait-text" style="display: none">Too many wrong PINs. Please wait <b id="wait">{{wait}}</b> seconds.</p>
             <nav>
                 <button type="submit" id="sign-in"><i aria-hidden="true">login</i><span>Sign in</span></button>
             </nav>
-            <p class="small-text">Forgot the PIN? Put a file named <code>reset-pin</code> on the SD card's boot partition (readable on any PC) and start the tracker with it: the PIN is 1234 again, and every device has to sign in again.</p>
+            <p>Forgot the PIN? Put a file named <code>reset-pin</code> on the SD card's boot partition (readable on any PC) and start the tracker with it: the PIN is 1234 again, and every device has to sign in again.</p>
         </form>
     </main>
     <script>

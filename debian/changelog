@@ -31,6 +31,9 @@ rpi-headtracker (0.4.2) unstable; urgency=medium
     BeerCSS (filled track; app.js runs BeerCSS ui() after loading), help
     texts as .ht_helper; on Config "Try" is a tonal button, so each group
     has one filled button (Save).
+  * Web pages, step 7: explanations in the normal body size (small text only
+    for captions), running text at most about 75 characters per line on
+    wide screens, the menu's brand text no longer read as headings.
   * Update result: "1 package" instead of "1 packages".
   * Removed unused files (old test pages, example template, RPiHTWebServer.cpp).
 

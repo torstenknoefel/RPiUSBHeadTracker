@@ -19,7 +19,7 @@
                 <span>Centre</span>
             </button>
         </nav>
-        <p class="small-text">Aim the camera so that your whole face is in the picture. The green box shows where the tracker finds the face; with the YuNet face model, red points mark the eyes, nose tip and mouth corners.</p>
+        <p>Aim the camera so that your whole face is in the picture. The green box shows where the tracker finds the face; with the YuNet face model, red points mark the eyes, nose tip and mouth corners.</p>
 
         <!-- Face model and detection size: used right away, through /tracking -->
         <form id="face" onsubmit="return false">
@@ -73,7 +73,7 @@
             <input type="hidden" name="section" value="camera" />
             <article class="border">
                 <h2>Camera <a href="/help#trouble" class="help-link" title="Help: settings undone" aria-label="Help: settings undone"><i aria-hidden="true">help</i></a></h2>
-                <p class="small-text">Used after a restart. <b>Try</b> restarts with them for {{trial_seconds}} seconds; press <b>Keep</b> in the bar at the top to stay with them.</p>
+                <p>Used after a restart. <b>Try</b> restarts with them for {{trial_seconds}} seconds; press <b>Keep</b> in the bar at the top to stay with them.</p>
                 <div class="camera-size">
                     <div class="field border label">
                         <input type="number" id="cam_width" name="cam_width" value="{{cam_width}}" placeholder=" " />
@@ -112,7 +112,7 @@
         <!-- Wi-Fi: on its own page (also the hotspot's setup page) -->
         <article class="border">
             <h2>Wi-Fi <a href="/help#wifi" class="help-link" title="Help: Wi-Fi" aria-label="Help: Wi-Fi"><i aria-hidden="true">help</i></a></h2>
-            <p class="small-text" id="wifi-now">–</p>
+            <p id="wifi-now">–</p>
             <nav class="right-align">
                 <a class="button border" href="/setup"><i aria-hidden="true">wifi</i><span>Change Wi-Fi</span></a>
             </nav>
@@ -121,7 +121,7 @@
         <!-- PIN and signed-in devices (see Auth.h); the list comes from /devices -->
         <article class="border" id="access">
             <h2>Access <a href="/help#access" class="help-link" title="Help: PIN" aria-label="Help: PIN"><i aria-hidden="true">help</i></a></h2>
-            <p class="small-text">This page asks for the PIN once per device. A device stays signed in until it is unused for a year, or until the PIN is changed.</p>
+            <p>This page asks for the PIN once per device. A device stays signed in until it is unused for a year, or until the PIN is changed.</p>
             <ul class="list border" id="devices"></ul>
             <nav class="right-align">
                 <form method="post" action="/logout"><button type="submit" class="border"><i aria-hidden="true">logout</i><span>Sign out</span></button></form>
@@ -134,9 +134,9 @@
             <input type="hidden" name="section" value="connection" />
             <article class="border">
                 <h2>Joystick device and web server <a href="/help#trouble" class="help-link" title="Help: problems" aria-label="Help: problems"><i aria-hidden="true">help</i></a></h2>
-                <p class="small-text">Used after a restart, like the camera values above.</p>
+                <p>Used after a restart, like the camera values above.</p>
                 <details>
-                    <summary class="small-text">Show (wrong values here can make the joystick or this web page unreachable)</summary>
+                    <summary>Show (wrong values here can make the joystick or this web page unreachable)</summary>
                     <div class="field border label">
                         <input type="text" id="device" name="device" value="{{device}}" placeholder=" " />
                         <label for="device">Joystick device</label>

@@ -17,6 +17,11 @@ main h1 { font-size: 1.75rem; margin-bottom: 16px; }
 main h2 { font-size: 1.375rem; margin: 0 0 12px 0; }
 main h1 .help-link i { font-size: 1.375rem; }
 
+/* Running text: explanations in the normal body size (BeerCSS .small-text only
+   for captions such as dates and detail lines), at most about 75 characters
+   per line on wide screens, so the eye finds the next line (Material 3: 40–80) */
+main p, .ht_details .body li { max-inline-size: 75ch; }
+
 /* Cards (BeerCSS article.border: Material 3 outlined card) one after the other */
 main article.border + article.border, main form + form, main article.border + form, main form + article.border { margin-top: 16px; }
 
