@@ -6,49 +6,6 @@
 </head>
 <body>
     {{> menu.html}}
-    <style>
-        .help-chips { flex-wrap: wrap; gap: 8px; margin: 0 0 16px 0; }
-        .help-chips .chip { margin: 0; }
-
-        /* Expansion panels (Material 3): a heading row that opens the text below */
-        .help-section { margin: 0 0 12px 0; border-radius: 12px; background: var(--surface-container); }
-        .help-section > summary {
-            list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px;
-            padding: 12px 16px; font-size: 1.125rem; font-weight: 500;
-        }
-        .help-section > summary::-webkit-details-marker { display: none; }
-        .help-section > summary > i:first-child { color: var(--primary); }
-        .help-section > summary .chev { margin-left: auto; transition: transform 0.2s; }
-        .help-section[open] > summary .chev { transform: rotate(180deg); }
-        .help-section .body { padding: 0 16px 16px 52px; }
-        .help-section .body p, .help-section .body li { line-height: 1.5; }
-        .help-section .body ol, .help-section .body ul { margin: 0 0 12px 0; padding-left: 20px; }
-        .help-section .body li { margin: 0 0 6px 0; }
-        .help-section h6 { margin: 16px 0 6px 0; font-size: 1rem; }
-
-        .tips td { padding: 6px 12px 6px 0; vertical-align: top; }
-        .tips td:first-child { width: 40%; }
-        .about td { padding: 4px 16px 4px 0; vertical-align: top; }
-        .about td:last-child { overflow-wrap: anywhere; }
-        .upd td { padding-bottom: 12px; }
-        .upd button { margin: 6px 0 0 0; }
-        .upd .checkbox { margin: 6px 0 0 0; }
-        .upd-install { margin: 0 0 12px 0; }
-        .upd-running, .upd-last {
-            display: flex; align-items: flex-start; gap: 12px; margin: 0 0 16px 0;
-            padding: 12px; border-radius: 8px;
-        }
-        .upd-running { background: color-mix(in srgb, var(--info) 16%, transparent); }
-        .upd-last.ok { background: color-mix(in srgb, var(--success) 16%, transparent); }
-        .upd-last.ok > i { color: var(--success); }
-        .upd-last.failed { background: color-mix(in srgb, var(--error) 16%, transparent); }
-        .upd-last.failed > i { color: var(--error); }
-        .upd-error { color: var(--error); }
-        @media (max-width: 600px) {
-            .help-section .body { padding-left: 16px; }
-            .tips td:first-child { width: auto; }
-        }
-    </style>
     <main class="responsive">
         {{> statusbar.html}}
 

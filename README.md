@@ -498,7 +498,7 @@ GitHub Actions (`.github/workflows/ci.yml`) builds the program and runs these te
 | `QueryParser.*` | Reads the values sent by the Config form. |
 | `Auth.*`, `headtracker-pin-reset.sh` | PIN login for the web page: PIN hash, device tokens, the wait after wrong PINs; the reset for a forgotten PIN. |
 | `WebGuard.*` | Keeps other web sites away from the web page (Host and Origin checks). |
-| `templates/`, `static/` | Web pages and style sheets. |
+| `templates/`, `static/` | Web pages; `static/colors.css` (colour scheme), `static/app.css` (all own styles, see `docs/ui-refactoring-concept.md`), `static/app.js` (shared page script). |
 | `headtracker_device.sh` | Creates the USB joystick. |
 | `install_service.sh`, `service/` | Start at boot and after a crash (systemd). |
 | `debian/`, `.github/workflows/package.yml` | Debian packages and the workflow that builds them (and the image). |

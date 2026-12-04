@@ -9,6 +9,11 @@ rpi-headtracker (0.4.2) unstable; urgency=medium
       linked to their labels;
     - colours of the camera overlay and status bar from the theme;
     - static/app.css for the shared styles (first: the hidden rule).
+  * Web pages, step 2: all page styles in static/app.css (instead of a
+    <style> block per page), colors.css only the colour scheme; the shared
+    script in static/app.js; both loaded with "?v=<version>", so a browser
+    takes the new files after an update. Shared parts: .ht_helper (from
+    BeerCSS .helper), .live-note, .brand-head, .form-narrow. No visible change.
   * Update result: "1 package" instead of "1 packages".
   * Removed unused files (old test pages, example template, RPiHTWebServer.cpp).
 

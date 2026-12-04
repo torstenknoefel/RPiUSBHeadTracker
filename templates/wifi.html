@@ -2,37 +2,6 @@
      one. Shared by setup.html (the normal page, with the menu) and portal.html
      (the page on the tracker's own Wi-Fi, nothing else on it). The page sets
      "hostname", "port" and, for the portal, "portal" = 1. -->
-    <style>
-        /* Help text under a field, in the normal flow (see config.html) */
-        .field:has(+ .field-help) { margin-block-end: 0; }
-        .field-help { margin: 0.25rem 1rem 1.75rem !important; font-size: 0.8125rem; line-height: 1.4; opacity: 0.85; }
-        .wifi-now { display: flex; align-items: center; gap: 16px; padding: 16px; margin: 0 0 16px 0;
-                    border-radius: 12px; background: var(--surface-container); }
-        .wifi-now > i { font-size: 2rem; color: var(--primary); }
-        .wifi-now .what { flex: 1 1 auto; min-width: 0; }
-        .wifi-now .what > div:first-child { font-size: 1.125rem; font-weight: 500; overflow-wrap: anywhere; }
-        .notice { display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; margin: 0 0 16px 0; border-radius: 12px; }
-        .notice > i { margin-top: 2px; }
-        .notice.error { background: var(--error-container); color: var(--on-error-container); }
-        .notice.success { background: var(--success-container); color: var(--on-success-container); }
-        .notice.info { background: var(--info-container); color: var(--on-info-container); }
-        .notice p { margin: 0 0 6px 0; line-height: 1.5; }
-        .notice p:last-child { margin-bottom: 0; }
-        .networks { list-style: none; margin: 0 0 16px 0; padding: 0; border-radius: 12px; overflow: hidden;
-                    background: var(--surface-container); }
-        .networks li + li { border-top: 1px solid var(--outline-variant); }
-        .networks button.net { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center;
-                               gap: 16px; padding: 12px 16px; cursor: pointer; }
-        .networks button.net:hover, .networks button.net:focus-visible { background: var(--surface-container-highest); }
-        .networks button.net[aria-pressed="true"] { background: var(--secondary-container); color: var(--on-secondary-container); }
-        .networks button.net[disabled] { opacity: 0.5; cursor: default; }
-        .networks .name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
-        .networks .empty { padding: 16px; }
-        .list-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0; }
-        .list-head h6 { margin: 0; }
-        fieldset { margin-top: 8px; }
-        .actions { justify-content: flex-end; flex-wrap: wrap; }
-    </style>
         <div class="wifi-now" id="now">
             <i id="now-icon" aria-hidden="true">wifi_find</i>
             <div class="what">
@@ -60,7 +29,7 @@
                         <input type="text" id="ssid" name="ssid" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false" required maxlength="32">
                         <label for="ssid">Network name</label>
                     </div>
-                    <p class="field-help">Pick it above, or type the name of a hidden network.</p>
+                    <p class="ht_helper">Pick it above, or type the name of a hidden network.</p>
                     <div class="field border label suffix" id="password-field">
                         <input type="password" id="password" name="password" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64">
                         <label for="password">Password</label>

@@ -1,9 +1,299 @@
 /* The head tracker's own styles on top of BeerCSS (see docs/ui-refactoring-concept.md).
    Sections: base, derived components (ht_<BeerCSS name>), own components, page parts.
-   Colours only through the colour roles of colors.css. */
+   Colours only through the colour roles of colors.css. Page parts with general
+   names are scoped by the page's class on <main> (page-adjust, page-config,
+   page-wifi); unique names (ids, .stick, .help-section …) need no scope. */
 
-/* ---- Base ---------------------------------------------------------------- */
+/* ==== Base ================================================================ */
 
 /* "hidden" always hides: BeerCSS gives buttons and other elements a display
    value of their own, which would otherwise win over the hidden attribute */
 [hidden] { display: none !important; }
+
+/* ==== Derived components (ht_<BeerCSS name>) ============================== */
+
+/* .ht_helper, from BeerCSS .helper (the help text under a field). BeerCSS's
+   .helper hangs below the field without taking room, so on a phone a longer
+   text ran into the next field. This one is in the normal flow and takes the
+   room it needs at any width. Markup: <div class="field">…</div><p class="ht_helper">…</p> */
+.field:has(+ .ht_helper) { margin-block-end: 0; }
+.ht_helper { margin: 0.25rem 1rem 1.75rem !important; font-size: 0.8125rem; line-height: 1.4; opacity: 0.85; }
+
+/* ==== Own components ====================================================== */
+
+/* Carbon menu (drawer, rail, bottom bar): a dark surface in both themes, so
+   always the dark scheme's colours on it and the text stays readable */
+nav.l {
+    background-image: url('/static/carbon-tile.png');
+    background-size: 40%;
+}
+nav.m {
+    background-image: url('/static/carbon-tile.png');
+    background-size: 80%;
+}
+nav.s {
+    background-image: url('/static/carbon-tile.png');
+    background-size: 7%;
+}
+nav.l, nav.m, nav.s {
+    --on-surface:#ede0dd;
+    --on-surface-variant:#d8c2be;
+    --outline-variant:#534340;
+    --secondary-container:#5d3f3a;
+    --on-secondary-container:#ffdad4;
+    color: var(--on-surface);
+}
+
+/* Plain range inputs (Adjust page) in the theme colour */
+input[type=range] { accent-color: var(--primary); }
+
+/* Number readouts in the brand typeface (Material 3 "display" role) */
+.readout {
+    font-family: "Barlow Condensed", Roboto, sans-serif;
+    font-style: italic;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0;
+}
+.readout.upright { font-style: normal; }
+
+/* Labels next to the readouts: same typeface, upright and in capitals, like
+   the labels on a timing screen (Material 3 "label" role, brand typeface) */
+.readout-label {
+    font-family: "Barlow Condensed", Roboto, sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 1.125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--on-surface-variant);
+}
+
+/* Small "?" next to a heading: opens the matching part of the Help page */
+.help-link { display: inline-flex; vertical-align: middle; text-decoration: none; }
+.help-link i { font-size: 1.125rem; color: var(--primary); }
+h5 .help-link i { font-size: 1.375rem; }
+
+/* "Changes are used right away" line above live settings (Adjust, Config) */
+.live-note { display: flex; align-items: center; gap: 6px; opacity: 0.85; margin: 0 0 12px 0; }
+
+/* Brand header of the pages without the menu (sign in, PIN, Wi-Fi portal):
+   logo, "Head Tracker", what the page is for */
+.brand-head { display: flex; align-items: center; gap: 16px; margin: 16px 0 24px 0; }
+.brand-head h5 { margin: 0; }
+/* A short form on its own page (sign in, PIN) */
+.form-narrow { max-width: 420px; }
+
+/* ---- Status bar (statusbar.html, top of every page with the menu) ------- */
+.topbar { display: flex; gap: 8px; margin: 0 0 16px 0; }
+.topbar > div {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+    padding: 8px 12px; border-radius: 8px;
+    background: color-mix(in srgb, var(--bar-color, var(--outline)) 16%, transparent);
+}
+.topbar > div > i { color: var(--bar-color, var(--outline)); }
+
+/* flex: 1 1 0 = both parts the same width, whatever their text */
+.track-state, .statusbar { flex: 1 1 0; min-width: 0; }
+.topbar > .track-state { flex-wrap: nowrap; font-weight: 500; border-left: 6px solid var(--bar-color, var(--outline)); }
+.track-state span { min-width: 0; }
+.track-state.ts-ok { --bar-color: var(--success); }
+.track-state.ts-wait { --bar-color: var(--warning); }
+.track-state.ts-error { --bar-color: var(--error); }
+
+.statusbar { justify-content: flex-end; text-align: right; border-right: 6px solid var(--bar-color, var(--outline)); }
+.statusbar .sb-text { flex: 1 1 0; min-width: 0; }
+.statusbar .sb-text b { display: block; }
+.statusbar .sb-text small { opacity: 0.8; }
+.statusbar nav { order: 3; flex-basis: 100%; justify-content: flex-end; margin: 0; gap: 8px; flex-wrap: wrap; }
+.statusbar nav:not(:has(button:not([style*="none"]))) { display: none; }
+.statusbar button { margin: 0; }
+/* own class names: BeerCSS already styles "error" */
+.statusbar.sb-ok { --bar-color: var(--success); }
+.statusbar.sb-changed { --bar-color: var(--warning); }
+.statusbar.sb-busy { --bar-color: var(--info); }
+.statusbar.sb-error { --bar-color: var(--error); }
+.upd-note {
+    display: flex; align-items: center; gap: 8px; margin: -8px 0 16px 0; padding: 6px 12px;
+    border-radius: 8px; background: color-mix(in srgb, var(--info) 16%, transparent);
+}
+.upd-note > i { color: var(--info); }
+/* Phones: the same row, just tighter */
+@media (max-width: 600px) {
+    .topbar { gap: 6px; }
+    .topbar > div { padding: 6px 8px; gap: 6px; font-size: 0.875rem; }
+    .statusbar .sb-text small { font-size: 0.75rem; }
+    /* only restarts and trials need the detail (countdown) on a phone */
+    .statusbar:not(.sb-busy) .sb-text small { display: none; }
+    /* icon buttons: the label stays as tooltip and for screen readers */
+    .statusbar button > span { display: none; }
+    .statusbar button { padding: 0 8px; }
+}
+
+/* ==== Page parts ========================================================== */
+
+/* ---- Status (home page): joystick box, Centre button, readouts ---------- */
+.status-grid { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+.stick {
+    position: relative; width: 200px; height: 200px; flex: none;
+    border: 2px solid var(--outline); border-radius: 12px;
+}
+.stick::before, .stick::after { content: ""; position: absolute; background: var(--outline-variant); }
+.stick::before { left: 50%; top: 0; bottom: 0; width: 1px; }
+.stick::after { top: 50%; left: 0; right: 0; height: 1px; }
+.stick .dot {
+    position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%;
+    background: var(--primary); left: 50%; top: 50%; z-index: 1;
+}
+.stick-col { display: flex; flex-direction: column; align-items: center; gap: 12px; flex: none; }
+.stick-col .centre-row { justify-content: center; margin: 0; }
+.values { width: auto; min-width: 260px; }
+.values td { padding: 4px 8px; }
+.values td:first-child { padding-right: 16px; }
+.values td:last-child { text-align: right; font-size: 1.375rem; line-height: 1.75rem; }
+/* Phones: everything in the middle */
+@media (max-width: 600px) {
+    .home { text-align: center; }
+    .home .status-grid, .home nav { justify-content: center; }
+    .home .values { margin: 0 auto; }
+}
+
+/* ---- Adjust: graphs and settings ---------------------------------------- */
+.page-adjust .graphs { display: flex; flex-wrap: wrap; gap: 16px 32px; margin: 8px 0 0 0; }
+.page-adjust .graph { flex: 1 1 260px; max-width: 360px; }
+.page-adjust .graph .setting { margin-top: 12px; }
+/* Centre button in the middle under the two graphs */
+.page-adjust .graph-actions { max-width: 752px; justify-content: center; margin: 0 0 24px 0; }
+.page-adjust .graph svg { width: 100%; height: auto; display: block; }
+.page-adjust .graph h6 { margin: 0 0 4px 0; font-size: 1rem; }
+.page-adjust .graph .axis { stroke: var(--outline); stroke-width: 1; }
+.page-adjust .graph .grid { stroke: var(--outline-variant); stroke-width: 1; stroke-dasharray: 3 3; }
+.page-adjust .graph .dead { fill: var(--outline-variant); opacity: 0.5; }
+.page-adjust .graph .curve { fill: none; stroke: var(--primary); stroke-width: 2.5; }
+.page-adjust .graph .dot { fill: var(--tertiary); }
+.page-adjust .graph text { fill: var(--on-surface-variant); font-size: 11px; }
+
+.page-adjust .setting { margin: 0 0 18px 0; }
+.page-adjust .setting .head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.page-adjust .setting .value { font-size: 1.375rem; white-space: nowrap; }
+.page-adjust .setting input[type=range] { width: 100%; }
+.page-adjust .setting .help { font-size: 0.85rem; opacity: 0.8; margin-top: 2px; }
+.page-adjust .switches { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 8px 0 16px 0; }
+.page-adjust .switches label { display: flex; align-items: center; gap: 12px; }
+
+/* ---- Config: camera picture, settings, signed-in devices ---------------- */
+/* Show the whole camera picture: full width up to the camera's own size,
+   height from the picture's aspect ratio, nothing cropped. */
+.camera-box {
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+}
+#camera {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+/* Face box and points from the tracker, drawn over the picture */
+#overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+#overlay rect { fill: none; stroke: var(--success); stroke-width: 2; }
+/* white on purpose: drawn on the camera picture, not on a theme surface */
+#overlay rect.search { stroke: #ffffff; stroke-opacity: 0.6; stroke-dasharray: 8 6; }
+#overlay circle { fill: var(--error); }
+.camera-size { display: flex; flex-wrap: wrap; gap: 0 16px; }
+/* side by side: no gap above (BeerCSS puts one between fields that follow each other) */
+.camera-size > .field { flex: 1 1 140px; margin-top: 0 !important; }
+.camera-size { margin-top: 16px; }
+.page-config fieldset { margin-top: 16px; }
+/* Access: fit a phone. A fieldset is otherwise at least as wide as its
+   content, and the device lines did not wrap. On a phone the device's
+   Sign out button shows only its icon. */
+#access { min-width: 0; }
+#devices li { white-space: normal; }
+#devices li .max { min-width: 0; overflow-wrap: anywhere; }
+#devices li button { flex: none; }
+#access nav { flex-wrap: wrap; }
+@media (max-width: 600px) {
+    #devices li button span { display: none; }
+    #devices li button { padding: 0 12px; }
+}
+/* Centre button in the middle under the picture */
+.camera-actions { max-width: 640px; justify-content: center; }
+
+/* ---- Wi-Fi (setup page and hotspot portal) ------------------------------ */
+.wifi-now { display: flex; align-items: center; gap: 16px; padding: 16px; margin: 0 0 16px 0;
+        border-radius: 12px; background: var(--surface-container); }
+.wifi-now > i { font-size: 2rem; color: var(--primary); }
+.wifi-now .what { flex: 1 1 auto; min-width: 0; }
+.wifi-now .what > div:first-child { font-size: 1.125rem; font-weight: 500; overflow-wrap: anywhere; }
+.page-wifi .notice { display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; margin: 0 0 16px 0; border-radius: 12px; }
+.page-wifi .notice > i { margin-top: 2px; }
+.page-wifi .notice.error { background: var(--error-container); color: var(--on-error-container); }
+.page-wifi .notice.success { background: var(--success-container); color: var(--on-success-container); }
+.page-wifi .notice.info { background: var(--info-container); color: var(--on-info-container); }
+.page-wifi .notice p { margin: 0 0 6px 0; line-height: 1.5; }
+.page-wifi .notice p:last-child { margin-bottom: 0; }
+.networks { list-style: none; margin: 0 0 16px 0; padding: 0; border-radius: 12px; overflow: hidden;
+        background: var(--surface-container); }
+.networks li + li { border-top: 1px solid var(--outline-variant); }
+.networks button.net { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center;
+                   gap: 16px; padding: 12px 16px; cursor: pointer; }
+.networks button.net:hover, .networks button.net:focus-visible { background: var(--surface-container-highest); }
+.networks button.net[aria-pressed="true"] { background: var(--secondary-container); color: var(--on-secondary-container); }
+.networks button.net[disabled] { opacity: 0.5; cursor: default; }
+.networks .name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.networks .empty { padding: 16px; }
+.list-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0; }
+.list-head h6 { margin: 0; }
+.page-wifi fieldset { margin-top: 8px; }
+.page-wifi .actions { justify-content: flex-end; flex-wrap: wrap; }
+
+/* ---- Help: chips, expansion panels, tables, updates --------------------- */
+.help-chips { flex-wrap: wrap; gap: 8px; margin: 0 0 16px 0; }
+.help-chips .chip { margin: 0; }
+
+/* Expansion panels (Material 3): a heading row that opens the text below */
+.help-section { margin: 0 0 12px 0; border-radius: 12px; background: var(--surface-container); }
+.help-section > summary {
+    list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px; font-size: 1.125rem; font-weight: 500;
+}
+.help-section > summary::-webkit-details-marker { display: none; }
+.help-section > summary > i:first-child { color: var(--primary); }
+.help-section > summary .chev { margin-left: auto; transition: transform 0.2s; }
+.help-section[open] > summary .chev { transform: rotate(180deg); }
+.help-section .body { padding: 0 16px 16px 52px; }
+.help-section .body p, .help-section .body li { line-height: 1.5; }
+.help-section .body ol, .help-section .body ul { margin: 0 0 12px 0; padding-left: 20px; }
+.help-section .body li { margin: 0 0 6px 0; }
+.help-section h6 { margin: 16px 0 6px 0; font-size: 1rem; }
+
+.tips td { padding: 6px 12px 6px 0; vertical-align: top; }
+.tips td:first-child { width: 40%; }
+.about td { padding: 4px 16px 4px 0; vertical-align: top; }
+.about td:last-child { overflow-wrap: anywhere; }
+.upd td { padding-bottom: 12px; }
+.upd button { margin: 6px 0 0 0; }
+.upd .checkbox { margin: 6px 0 0 0; }
+.upd-install { margin: 0 0 12px 0; }
+.upd-running, .upd-last {
+    display: flex; align-items: flex-start; gap: 12px; margin: 0 0 16px 0;
+    padding: 12px; border-radius: 8px;
+}
+.upd-running { background: color-mix(in srgb, var(--info) 16%, transparent); }
+.upd-last.ok { background: color-mix(in srgb, var(--success) 16%, transparent); }
+.upd-last.ok > i { color: var(--success); }
+.upd-last.failed { background: color-mix(in srgb, var(--error) 16%, transparent); }
+.upd-last.failed > i { color: var(--error); }
+.upd-error { color: var(--error); }
+@media (max-width: 600px) {
+    .help-section .body { padding-left: 16px; }
+    .tips td:first-child { width: auto; }
+}

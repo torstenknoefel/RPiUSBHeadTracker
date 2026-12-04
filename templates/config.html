@@ -6,60 +6,7 @@
 </head>
 <body>
     {{> menu.html}}
-    <style>
-        /* Show the whole camera picture: full width up to the camera's own size,
-           height from the picture's aspect ratio, nothing cropped. */
-        .camera-box {
-            position: relative;
-            width: 100%;
-            max-width: 640px;
-        }
-        #camera {
-            display: block;
-            width: 100%;
-            height: auto;
-            object-fit: contain;
-        }
-        /* Face box and points from the tracker, drawn over the picture */
-        #overlay {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-        }
-        #overlay rect { fill: none; stroke: var(--success); stroke-width: 2; }
-        /* white on purpose: drawn on the camera picture, not on a theme surface */
-        #overlay rect.search { stroke: #ffffff; stroke-opacity: 0.6; stroke-dasharray: 8 6; }
-        #overlay circle { fill: var(--error); }
-
-        /* Help text under a field, in the normal flow: it takes the room it needs
-           at any width. (BeerCSS's .helper hangs below the field without taking
-           room, so on a phone the longer texts ran into the next field.) */
-        .field:has(+ .field-help) { margin-block-end: 0; }
-        .field-help { margin: 0.25rem 1rem 1.75rem !important; font-size: 0.8125rem; line-height: 1.4; opacity: 0.85; }
-        .live-note { display: flex; align-items: center; gap: 6px; opacity: 0.85; margin: 0 0 12px 0; }
-        .camera-size { display: flex; flex-wrap: wrap; gap: 0 16px; }
-        /* side by side: no gap above (BeerCSS puts one between fields that follow each other) */
-        .camera-size > .field { flex: 1 1 140px; margin-top: 0 !important; }
-        .camera-size { margin-top: 16px; }
-        fieldset { margin-top: 16px; }
-        /* Access: fit a phone. A fieldset is otherwise at least as wide as its
-           content, and the device lines did not wrap. On a phone the device's
-           Sign out button shows only its icon. */
-        #access { min-width: 0; }
-        #devices li { white-space: normal; }
-        #devices li .max { min-width: 0; overflow-wrap: anywhere; }
-        #devices li button { flex: none; }
-        #access nav { flex-wrap: wrap; }
-        @media (max-width: 600px) {
-            #devices li button span { display: none; }
-            #devices li button { padding: 0 12px; }
-        }
-        /* Centre button in the middle under the picture */
-        .camera-actions { max-width: 640px; justify-content: center; }
-    </style>
-    <main class="responsive">
+    <main class="responsive page-config">
         {{> statusbar.html}}
         <div class="camera-box">
             <img src="/image" class="round" alt="Camera" id="camera">
@@ -87,7 +34,7 @@
                     <label for="track_model">Face model</label>
                     <i aria-hidden="true">arrow_drop_down</i>
                 </div>
-                <p class="field-help">NeuralNet measures nodding much better and is steadier, but keeps the processor busier. The centre is set again after a change.</p>
+                <p class="ht_helper">NeuralNet measures nodding much better and is steadier, but keeps the processor busier. The centre is set again after a change.</p>
                 <div class="field border label" id="detect_field">
                     <select id="track_detect_width" name="track_detect_width">
                         {{#track_detect_options}}
@@ -97,7 +44,7 @@
                     <label for="track_detect_width">Face detection size (YuNet)</label>
                     <i aria-hidden="true">arrow_drop_down</i>
                 </div>
-                <p class="field-help">Larger = steadier, above all up/down, but more processing time (see the Status page). Not used by NeuralNet.</p>
+                <p class="ht_helper">Larger = steadier, above all up/down, but more processing time (see the Status page). Not used by NeuralNet.</p>
                 <div class="field border label" id="crop_field">
                     <select id="track_face_crop" name="track_face_crop">
                         <option value="true" {{track_face_crop_on}}>Around the face – faster (default)</option>
@@ -106,7 +53,7 @@
                     <label for="track_face_crop">Face search (YuNet)</label>
                     <i aria-hidden="true">arrow_drop_down</i>
                 </div>
-                <p class="field-help">Around the face: once the face is found, only the area around it is searched (dashed frame in the picture). As steady, with less than half the processing time. A face that fills much of the picture is searched in the whole picture anyway. Not used by NeuralNet.</p>
+                <p class="ht_helper">Around the face: once the face is found, only the area around it is searched (dashed frame in the picture). As steady, with less than half the processing time. A face that fills much of the picture is searched in the whole picture anyway. Not used by NeuralNet.</p>
                 <div class="field border label" id="threads_field">
                     <select id="track_threads" name="track_threads">
                         {{#track_threads_options}}
@@ -116,7 +63,7 @@
                     <label for="track_threads">Processor cores (NeuralNet)</label>
                     <i aria-hidden="true">arrow_drop_down</i>
                 </div>
-                <p class="field-help">All cores: a little faster on average, but more often a slow frame, because the camera and this web page need a core too. One core less: steadier. Not used by YuNet.</p>
+                <p class="ht_helper">All cores: a little faster on average, but more often a slow frame, because the camera and this web page need a core too. One core less: steadier. Not used by YuNet.</p>
             </fieldset>
         </form>
 
@@ -201,7 +148,7 @@
                         <input type="number" id="port" name="port" value="{{port}}" placeholder=" " />
                         <label for="port">Web server port</label>
                     </div>
-                    <p class="field-help">After a change, open the web page at the new port.</p>
+                    <p class="ht_helper">After a change, open the web page at the new port.</p>
                 </details>
 
                 <nav>
