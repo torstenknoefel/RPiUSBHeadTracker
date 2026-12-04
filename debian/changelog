@@ -27,6 +27,10 @@ rpi-headtracker (0.4.2) unstable; urgency=medium
   * Web pages, step 5: the Wi-Fi networks nearby as a Material 3 list
     (BeerCSS .list, like the signed-in devices on Config) with .ht_list for
     rows you pick: picked row, rows that cannot be picked, long names wrap.
+  * Web pages, step 6: Adjust with the Material 3 slider and switch of
+    BeerCSS (filled track; app.js runs BeerCSS ui() after loading), help
+    texts as .ht_helper; on Config "Try" is a tonal button, so each group
+    has one filled button (Save).
   * Update result: "1 package" instead of "1 packages".
   * Removed unused files (old test pages, example template, RPiHTWebServer.cpp).
 

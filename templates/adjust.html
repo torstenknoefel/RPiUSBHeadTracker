@@ -24,8 +24,8 @@
                         <svg id="graph_x" viewBox="0 0 300 170" aria-label="Head turn to joystick X"></svg>
                         <div class="setting">
                             <div class="head"><label class="readout-label" for="track_range_x">Range left/right</label><span class="value readout" id="track_range_x_v"></span></div>
-                            <input type="range" id="track_range_x" name="track_range_x" min="2" max="60" step="0.5" value="{{track_range_x}}" />
-                            <div class="help">Head turn for full joystick deflection. Smaller = more sensitive.</div>
+                            <label class="slider"><input type="range" id="track_range_x" name="track_range_x" min="2" max="60" step="0.5" value="{{track_range_x}}" /><span></span></label>
+                            <p class="ht_helper">Head turn for full joystick deflection. Smaller = more sensitive.</p>
                         </div>
                     </div>
                     <div class="graph">
@@ -33,8 +33,8 @@
                         <svg id="graph_y" viewBox="0 0 300 170" aria-label="Head tilt to joystick Y"></svg>
                         <div class="setting">
                             <div class="head"><label class="readout-label" for="track_range_y">Range up/down</label><span class="value readout" id="track_range_y_v"></span></div>
-                            <input type="range" id="track_range_y" name="track_range_y" min="2" max="60" step="0.5" value="{{track_range_y}}" />
-                            <div class="help">Head tilt for full joystick deflection. With YuNet nods measure smaller than turns, so this is usually lower; with NeuralNet about the same as left/right.</div>
+                            <label class="slider"><input type="range" id="track_range_y" name="track_range_y" min="2" max="60" step="0.5" value="{{track_range_y}}" /><span></span></label>
+                            <p class="ht_helper">Head tilt for full joystick deflection. With YuNet nods measure smaller than turns, so this is usually lower; with NeuralNet about the same as left/right.</p>
                         </div>
                     </div>
                 </div>
@@ -47,34 +47,28 @@
                 </nav>
                 <div class="setting">
                     <div class="head"><label class="readout-label" for="track_deadzone">Dead zone</label><span class="value readout" id="track_deadzone_v"></span></div>
-                    <input type="range" id="track_deadzone" name="track_deadzone" min="0" max="10" step="0.1" value="{{track_deadzone}}" />
-                    <div class="help">Movements this small around the centre give 0 (grey band in the graphs).</div>
+                    <label class="slider"><input type="range" id="track_deadzone" name="track_deadzone" min="0" max="10" step="0.1" value="{{track_deadzone}}" /><span></span></label>
+                    <p class="ht_helper">Movements this small around the centre give 0 (grey band in the graphs).</p>
                 </div>
                 <div class="setting">
                     <div class="head"><label class="readout-label" for="track_curve">Curve</label><span class="value readout" id="track_curve_v"></span></div>
-                    <input type="range" id="track_curve" name="track_curve" min="0.3" max="3" step="0.1" value="{{track_curve}}" />
-                    <div class="help">1 = straight line. Above 1: finer near the centre, faster towards the edge.</div>
+                    <label class="slider"><input type="range" id="track_curve" name="track_curve" min="0.3" max="3" step="0.1" value="{{track_curve}}" /><span></span></label>
+                    <p class="ht_helper">1 = straight line. Above 1: finer near the centre, faster towards the edge.</p>
                 </div>
                 <div class="setting">
                     <div class="head"><label class="readout-label" for="track_smoothing">Smoothing</label><span class="value readout" id="track_smoothing_v"></span></div>
-                    <input type="range" id="track_smoothing" name="track_smoothing" min="0.05" max="5" step="0.05" value="{{track_smoothing}}" />
-                    <div class="help">Lower = calmer when you hold still, but more lag. Default 1 Hz.</div>
+                    <label class="slider"><input type="range" id="track_smoothing" name="track_smoothing" min="0.05" max="5" step="0.05" value="{{track_smoothing}}" /><span></span></label>
+                    <p class="ht_helper">Lower = calmer when you hold still, but more lag. Default 1 Hz.</p>
                 </div>
                 <div class="setting">
                     <div class="head"><label class="readout-label" for="track_speed">Follow speed</label><span class="value readout" id="track_speed_v"></span></div>
-                    <input type="range" id="track_speed" name="track_speed" min="0" max="0.5" step="0.01" value="{{track_speed}}" />
-                    <div class="help">Higher = less lag on fast head movements. Default 0.05.</div>
+                    <label class="slider"><input type="range" id="track_speed" name="track_speed" min="0" max="0.5" step="0.01" value="{{track_speed}}" /><span></span></label>
+                    <p class="ht_helper">Higher = less lag on fast head movements. Default 0.05.</p>
                 </div>
 
                 <div class="switches">
-                    <label class="switch-row">
-                        <span class="switch"><input type="checkbox" id="track_invert_x" name="track_invert_x" {{track_invert_x}} /><span></span></span>
-                        <span>Invert left/right</span>
-                    </label>
-                    <label class="switch-row">
-                        <span class="switch"><input type="checkbox" id="track_invert_y" name="track_invert_y" {{track_invert_y}} /><span></span></span>
-                        <span>Invert up/down</span>
-                    </label>
+                    <div class="switch-row"><label class="switch"><input type="checkbox" id="track_invert_x" name="track_invert_x" {{track_invert_x}} /><span></span></label><label for="track_invert_x">Invert left/right</label></div>
+                    <div class="switch-row"><label class="switch"><input type="checkbox" id="track_invert_y" name="track_invert_y" {{track_invert_y}} /><span></span></label><label for="track_invert_y">Invert up/down</label></div>
                 </div>
 
                 <p class="small-text">Face model, face detection size and the camera are set on the <a href="/config" class="link">Config</a> page, next to the camera picture.</p>
@@ -187,6 +181,7 @@
             for (const id of sliders) el(id).value = defaults[id];
             el("track_invert_x").checked = defaults.track_invert_x;
             el("track_invert_y").checked = defaults.track_invert_y;
+            if (typeof window.ui === "function") window.ui();  // BeerCSS: the sliders' filled track
             showValues();
             send();
         });
