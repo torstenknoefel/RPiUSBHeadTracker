@@ -10,10 +10,10 @@ if (POLICY CMP0141)
 endif()
 
 # The version shown on the Help page; release tags must match it (vX.Y.Z)
-project (RPiUSBHeadTracker VERSION 0.4.1 LANGUAGES CXX)
+project (RPiUSBHeadTracker VERSION 0.4.2 LANGUAGES CXX)
 add_compile_definitions(ASIO_STANDALONE)
 # Add source to this project's executable.
-add_executable (RPiUSBHeadTracker "RPiUSBHeadTracker.cpp" "RPiUSBHeadTracker.h" "USBJoystick.h" "USBJoystick.cpp" "RPiHTWebServer.cpp" "RPiHTConfig.h" "RPiHTConfig.cpp" "RPiHTWebApp.h" "RPiHTWebApp.cpp" "QueryParser.h" "QueryParser.cpp"  "RPiHTCam.cpp" "RPiHTCam.h" "CmdParser.h" "HeadTracker.h" "HeadTracker.cpp" "TrackerSettings.h" "TrackerSettings.cpp" "Trial.h" "Trial.cpp" "HeadPose.h" "HeadPose.cpp" "NeuralPose.h" "NeuralPose.cpp" "NeuralPoseMath.h" "NeuralPoseMath.cpp" "JoystickMapping.h" "JoystickMapping.cpp" "OneEuroFilter.h" "Command.h" "Command.cpp" "WifiSetup.h" "WifiSetup.cpp" "Updates.h" "Updates.cpp" "WebGuard.h" "WebGuard.cpp" "Auth.h" "Auth.cpp")
+add_executable (RPiUSBHeadTracker "RPiUSBHeadTracker.cpp" "RPiUSBHeadTracker.h" "USBJoystick.h" "USBJoystick.cpp" "RPiHTConfig.h" "RPiHTConfig.cpp" "RPiHTWebApp.h" "RPiHTWebApp.cpp" "QueryParser.h" "QueryParser.cpp"  "RPiHTCam.cpp" "RPiHTCam.h" "CmdParser.h" "HeadTracker.h" "HeadTracker.cpp" "TrackerSettings.h" "TrackerSettings.cpp" "Trial.h" "Trial.cpp" "HeadPose.h" "HeadPose.cpp" "NeuralPose.h" "NeuralPose.cpp" "NeuralPoseMath.h" "NeuralPoseMath.cpp" "JoystickMapping.h" "JoystickMapping.cpp" "OneEuroFilter.h" "Command.h" "Command.cpp" "WifiSetup.h" "WifiSetup.cpp" "Updates.h" "Updates.cpp" "WebGuard.h" "WebGuard.cpp" "Auth.h" "Auth.cpp")
 
 if (CMAKE_VERSION VERSION_GREATER 3.12)
   set_property(TARGET RPiUSBHeadTracker PROPERTY CXX_STANDARD 20)
@@ -238,8 +238,8 @@ set(RPIHT_LIB_DIR "lib/rpi-headtracker")
 set_target_properties(${PROJECT_NAME} PROPERTIES INSTALL_RPATH "$ORIGIN/../${RPIHT_LIB_DIR}")
 install(TARGETS ${PROJECT_NAME} RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")
 install(DIRECTORY templates/ DESTINATION "${RPIHT_SHARE_DIR}/templates"
-        FILES_MATCHING PATTERN "*.html" PATTERN "example_chat.html" EXCLUDE)
-install(FILES static/colors.css static/fonts.css static/logo.svg static/carbon-tile.png
+        FILES_MATCHING PATTERN "*.html")
+install(FILES static/colors.css static/app.css static/fonts.css static/logo.svg static/carbon-tile.png
         DESTINATION "${RPIHT_SHARE_DIR}/static")
 install(DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/static/vendor" DESTINATION "${RPIHT_SHARE_DIR}/static")
 install(DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/models" DESTINATION "${RPIHT_SHARE_DIR}")

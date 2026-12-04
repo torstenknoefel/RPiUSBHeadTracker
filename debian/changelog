@@ -1,3 +1,19 @@
+rpi-headtracker (0.4.2) unstable; urgency=medium
+
+  * Web pages, step 1 of the BeerCSS/Material 3 clean-up
+    (docs/ui-refactoring-concept.md):
+    - the home page follows the light/dark setting (it was always dark);
+    - the menu marks the current page (Material 3 active indicator);
+    - after signing in, a page opens at the part asked for (/help#updates);
+    - icons are hidden from screen readers, and the Config fields are
+      linked to their labels;
+    - colours of the camera overlay and status bar from the theme;
+    - static/app.css for the shared styles (first: the hidden rule).
+  * Update result: "1 package" instead of "1 packages".
+  * Removed unused files (old test pages, example template, RPiHTWebServer.cpp).
+
+ -- Torsten Knoefel <35496159+torstenknoefel@users.noreply.github.com>  Fri, 04 Dec 2026 12:00:00 +0000
+
 rpi-headtracker (0.4.1) unstable; urgency=medium
 
   * Home page: the Centre button sits right under the joystick box.

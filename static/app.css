@@ -1,0 +1,9 @@
+/* The head tracker's own styles on top of BeerCSS (see docs/ui-refactoring-concept.md).
+   Sections: base, derived components (ht_<BeerCSS name>), own components, page parts.
+   Colours only through the colour roles of colors.css. */
+
+/* ---- Base ---------------------------------------------------------------- */
+
+/* "hidden" always hides: BeerCSS gives buttons and other elements a display
+   value of their own, which would otherwise win over the hidden attribute */
+[hidden] { display: none !important; }
