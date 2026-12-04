@@ -29,6 +29,10 @@ document.addEventListener("DOMContentLoaded", () => {
 // BeerCSS sets up some components (the Material 3 slider's filled track) only
 // when its ui() runs; it does not run by itself when the page has loaded.
 // (Pages that change such values from a script call ui() again.)
-document.addEventListener("DOMContentLoaded", () => {
+// BeerCSS's script may not be ready when the page has loaded (on a first,
+// uncached load it was not), so wait for it a little.
+function beerUi(tries = 60) {
     if (typeof window.ui === "function") window.ui();
-});
+    else if (tries > 0) setTimeout(() => beerUi(tries - 1), 50);
+}
+window.addEventListener("load", () => beerUi());
