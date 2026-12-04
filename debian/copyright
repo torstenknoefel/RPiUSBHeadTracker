@@ -7,14 +7,12 @@ Comment: The package contains files that CMake downloads at build time (pinned,
  (compiled into the program), ONNX Runtime (ready-built library), the face
  models, BeerCSS with the Material Symbols fonts, and Barlow Condensed.
  .
- OPEN POINTS before passing the package on: the project itself has no
- licence yet, and LCCV has no licence file in its repository.
+ OPEN POINT before passing the package on: LCCV has no licence file in its
+ repository.
 
 Files: *
 Copyright: 2024-2026 Torsten Knoefel
-License: not-yet-chosen
- No licence has been chosen for this project yet; until then all rights are
- reserved by the author.
+License: MIT
 
 Files: usr/lib/rpi-headtracker/libonnxruntime.so.1
 Copyright: Microsoft Corporation
