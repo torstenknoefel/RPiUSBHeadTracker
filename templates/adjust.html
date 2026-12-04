@@ -6,31 +6,7 @@
 </head>
 <body>
     {{> menu.html}}
-    <style>
-        .graphs { display: flex; flex-wrap: wrap; gap: 16px 32px; margin: 8px 0 0 0; }
-        .graph { flex: 1 1 260px; max-width: 360px; }
-        .graph .setting { margin-top: 12px; }
-        /* Centre button in the middle under the two graphs */
-        .graph-actions { max-width: 752px; justify-content: center; margin: 0 0 24px 0; }
-        .graph svg { width: 100%; height: auto; display: block; }
-        .graph h6 { margin: 0 0 4px 0; font-size: 1rem; }
-        .graph .axis { stroke: var(--outline); stroke-width: 1; }
-        .graph .grid { stroke: var(--outline-variant); stroke-width: 1; stroke-dasharray: 3 3; }
-        .graph .dead { fill: var(--outline-variant); opacity: 0.5; }
-        .graph .curve { fill: none; stroke: var(--primary); stroke-width: 2.5; }
-        .graph .dot { fill: var(--tertiary); }
-        .graph text { fill: var(--on-surface-variant); font-size: 11px; }
-
-        .setting { margin: 0 0 18px 0; }
-        .setting .head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-        .setting .value { font-size: 1.375rem; white-space: nowrap; }
-        .setting input[type=range] { width: 100%; }
-        .setting .help { font-size: 0.85rem; opacity: 0.8; margin-top: 2px; }
-        .switches { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 8px 0 16px 0; }
-        .switches label { display: flex; align-items: center; gap: 12px; }
-        .live-note { display: flex; align-items: center; gap: 6px; opacity: 0.85; margin: 0 0 12px 0; }
-    </style>
-    <main class="responsive">
+    <main class="responsive page-adjust">
         {{> statusbar.html}}
 
         <!-- Head tracking: every change is used right away (no restart) -->

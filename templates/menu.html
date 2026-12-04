@@ -64,18 +64,3 @@
             <i aria-hidden="true">help</i>
         </a>
     </nav>
-
-    <script>
-        // Material 3 navigation shows where you are: the link of this page gets
-        // BeerCSS's "active" marker (in all three menus: drawer, rail, bottom bar).
-        // Wi-Fi setup and Change PIN are opened from Config, so Config is marked there.
-        (() => {
-            const here = { "/setup": "/config", "/pin": "/config" }[location.pathname] || location.pathname;
-            for (const a of document.querySelectorAll("nav.left a[href], nav.bottom a[href]")) {
-                if (a.getAttribute("href") === here) {
-                    a.classList.add("active");
-                    a.setAttribute("aria-current", "page");
-                }
-            }
-        })();
-    </script>

@@ -239,7 +239,7 @@ set_target_properties(${PROJECT_NAME} PROPERTIES INSTALL_RPATH "$ORIGIN/../${RPI
 install(TARGETS ${PROJECT_NAME} RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")
 install(DIRECTORY templates/ DESTINATION "${RPIHT_SHARE_DIR}/templates"
         FILES_MATCHING PATTERN "*.html")
-install(FILES static/colors.css static/app.css static/fonts.css static/logo.svg static/carbon-tile.png
+install(FILES static/colors.css static/app.css static/app.js static/fonts.css static/logo.svg static/carbon-tile.png
         DESTINATION "${RPIHT_SHARE_DIR}/static")
 install(DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/static/vendor" DESTINATION "${RPIHT_SHARE_DIR}/static")
 install(DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/models" DESTINATION "${RPIHT_SHARE_DIR}")

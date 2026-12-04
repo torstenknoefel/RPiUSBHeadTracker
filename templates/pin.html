@@ -4,16 +4,11 @@
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml">
 <head>
     {{> head.html}}
-    <style>
-        .pin-head { display: flex; align-items: center; gap: 16px; margin: 16px 0 24px 0; }
-        .pin-head h5 { margin: 0; }
-        .pin-box { max-width: 420px; }
-    </style>
 </head>
 <body>
     {{^first}}{{> menu.html}}{{/first}}
     <main class="responsive">
-        <header class="pin-head">
+        <header class="brand-head">
             <img src="/static/logo.svg" class="circle extra" alt="">
             <div>
                 <h5>Head Tracker</h5>
@@ -22,13 +17,13 @@
         </header>
 
         {{#done}}
-        <div class="pin-box">
+        <div class="form-narrow">
             <p><i aria-hidden="true">check_circle</i> The new PIN is set. Other devices that were signed in have to sign in again with it.</p>
             <nav><a class="button" href="{{#first}}/{{/first}}{{^first}}/config#access{{/first}}"><i aria-hidden="true">arrow_forward</i><span>Continue</span></a></nav>
         </div>
         {{/done}}
         {{^done}}
-        <form method="post" action="/pin" class="pin-box">
+        <form method="post" action="/pin" class="form-narrow">
             {{#first}}<p>Anyone on your network could sign in with <b>1234</b>. Please choose your own PIN of 4 to 8 digits.</p>{{/first}}
             {{^first}}
             <div class="field border label">

@@ -185,7 +185,7 @@ templates/
 ### 4.4 Steps (each one PR, each checked in the browser)
 
 1. **Bugs and groundwork** (done in 0.4.2), small and visible: B1 (home page theme), B2 (active menu item), global `[hidden]` rule, fixed colours → roles, `aria-hidden` on icons, `for=` on labels. Remove the unused files.
-2. **`app.css` and `app.js`:** move all `<style>` blocks and the shared JavaScript out of the templates, without changing the look. Measure: the same screenshots before and after, at 375 px and 1280 px, light and dark.
+2. **`app.css` and `app.js`** (done in 0.4.2): move all `<style>` blocks and the shared JavaScript out of the templates, without changing the look. Done: all styles, the sign-out redirect and the menu marker; the shared state poller and Centre button are left for a later step, because they change how the pages behave. Measure: the same screenshots before and after, at 375 px and 1280 px, light and dark.
 3. **Notices and colour role classes:** one notice component; the status bar, update notice, update result and Wi-Fi notice use it.
 4. **Cards and headings:** sections as `article` cards with `h1` (page) / `h2` (card) in BeerCSS sizes; real forms stay fieldsets inside them; the brand header as a partial.
 5. **Lists:** Wi-Fi networks as `ul.list`, same look as the device list.

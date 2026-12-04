@@ -570,6 +570,7 @@ public:
     {
       auto page = crow::mustache::load("status.html");
       crow::mustache::context ctx({ {"title","Status"}});
+      ctx["v"] = RPIHT_VERSION;  // "?v=" on the shared files (head.html)
       return page.render(ctx);
     });
 
@@ -595,6 +596,7 @@ public:
         {
           auto page = crow::mustache::load("help.html");
           crow::mustache::context ctx({ {"title", "Help"} });
+          ctx["v"] = RPIHT_VERSION;  // "?v=" on the shared files (head.html)
           ctx["trial_seconds"] = int(trial_.timeout().count());
           ctx["hostname"] = host_name();
           {
@@ -642,6 +644,7 @@ public:
         {
           auto page = crow::mustache::load("setup.html");
           crow::mustache::context ctx({ {"title", "Wi-Fi"} });
+          ctx["v"] = RPIHT_VERSION;  // "?v=" on the shared files (head.html)
           ctx["hostname"] = host_name();
           {
             std::lock_guard<std::mutex> lock(mtx_);
@@ -662,6 +665,7 @@ public:
         {
           auto page = crow::mustache::load("portal.html");
           crow::mustache::context ctx({ {"title", "Head Tracker Wi-Fi"} });
+          ctx["v"] = RPIHT_VERSION;  // "?v=" on the shared files (head.html)
           ctx["hostname"] = host_name();
           ctx["portal"] = "1";
           {
@@ -760,6 +764,7 @@ public:
           }
           auto page = crow::mustache::load("login.html");
           crow::mustache::context ctx({ {"title", "Sign in"} });
+          ctx["v"] = RPIHT_VERSION;  // "?v=" on the shared files (head.html)
           ctx["next"] = next;
           ctx["error"] = error;
           ctx["wait"] = int(wait);
@@ -797,6 +802,7 @@ public:
           }
           auto page = crow::mustache::load("pin.html");
           crow::mustache::context ctx({ {"title", "PIN"} });
+          ctx["v"] = RPIHT_VERSION;  // "?v=" on the shared files (head.html)
           ctx["first"] = first;
           ctx["error"] = error;
           ctx["done"] = done;
@@ -964,6 +970,7 @@ private:
                                   {"track_face_crop_on", data.track_face_crop ? "selected" : ""},
                                   {"track_face_crop_off", data.track_face_crop ? "" : "selected"},
                                 });
+    ctx["v"] = RPIHT_VERSION;  // "?v=" on the shared files (head.html)
     ctx["track_detect_options"] = detect_options(data);
     ctx["track_model_options"] = model_options(data);
     ctx["track_threads_options"] = thread_options(data);

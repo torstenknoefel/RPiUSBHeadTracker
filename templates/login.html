@@ -4,15 +4,10 @@
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml">
 <head>
     {{> head.html}}
-    <style>
-        .login-head { display: flex; align-items: center; gap: 16px; margin: 16px 0 24px 0; }
-        .login-head h5 { margin: 0; }
-        .login-box { max-width: 420px; }
-    </style>
 </head>
 <body>
     <main class="responsive">
-        <header class="login-head">
+        <header class="brand-head">
             <img src="/static/logo.svg" class="circle extra" alt="">
             <div>
                 <h5>Head Tracker</h5>
@@ -20,7 +15,7 @@
             </div>
         </header>
 
-        <form method="post" action="/login" class="login-box">
+        <form method="post" action="/login" class="form-narrow">
             <input type="hidden" name="next" value="{{next}}">
             <div class="field border label">
                 <input type="password" id="pin" name="pin" inputmode="numeric" autocomplete="current-password"
